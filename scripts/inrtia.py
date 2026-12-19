@@ -257,40 +257,74 @@ def quotes(symbols):
     return out
 
 
-def pick_contract(t, direction, cfg, sess):
-    exps = aslist(((tradier("/markets/options/expirations", symbol=t) or {}).get("expirations") or {}).get("date"))
-    cands = []
-    for e in exps:
-        dte = (s2d(e) - sess).days
-        if cfg["dte_min"] <= dte <= cfg["dte_max"]:
-            cands.append((e, dte))
-    if not cands:
+def bs_delta(S, K, T, v, call):
+    if S <= 0 or K <= 0 or v <= 0 or T <= 0:
         return None
+    d1 = (math.log(S / K) + 0.5 * v * v * T) / (v * math.sqrt(T))
+    n = 0.5 * (1 + math.erf(d1 / math.sqrt(2)))
+    return n if call else n - 1
+
+
+def pick_contract(t, direction, cfg, sess, live, spot=None, rv=None):
+    """Best contract for the setup, plus a short note on why others were rejected.
+    live=False (market closed): quotes may be blank, so use the last price with an assumed spread and mark it estimated."""
+    why = {}
+    note = lambda k: why.__setitem__(k, why.get(k, 0) + 1)
+    exps = aslist(((tradier("/markets/options/expirations", symbol=t) or {}).get("expirations") or {}).get("date"))
+    cands = [(e, (s2d(e) - sess).days) for e in exps if isinstance(e, str)]
+    cands = [c for c in cands if cfg["dte_min"] <= c[1] <= cfg["dte_max"]]
+    if not cands:
+        return None, f"No expiry {cfg['dte_min']}–{cfg['dte_max']} days out"
     want = "call" if direction > 0 else "put"
     best = None
     for e, dte in cands[:2]:
         ch = tradier("/markets/options/chains", symbol=t, expiration=e, greeks="true")
-        for o in aslist(((ch or {}).get("options") or {}).get("option")):
+        opts = aslist(((ch or {}).get("options") or {}).get("option"))
+        if not opts:
+            note("chain unavailable")
+        for o in opts:
             if o.get("option_type") != want:
                 continue
             bid, ask = num(o.get("bid")), num(o.get("ask"))
             g = o.get("greeks") or {}
+            iv = num(g.get("mid_iv") or g.get("smv_vol"))
             delta = num(g.get("delta"), None) if g.get("delta") is not None else None
-            if bid <= 0 or ask <= 0 or delta is None:
-                continue
-            mid = (bid + ask) / 2
-            spr = (ask - bid) / mid
+            K = num(o.get("strike"))
+            if delta is None and spot:
+                delta = bs_delta(spot, K, (dte + 0.5) / 365, iv or (rv or 0.5) * 1.2, want == "call")
+            if delta is None:
+                note("no delta"); continue
+            if not (cfg["delta_min"] <= abs(delta) <= cfg["delta_max"]):
+                note("delta out of range"); continue
             oi = int(num(o.get("open_interest")))
-            if not (cfg["delta_min"] <= abs(delta) <= cfg["delta_max"]) or spr > cfg["max_spread"] or oi < cfg["min_open_interest"]:
-                continue
+            if oi < cfg["min_open_interest"]:
+                note("open interest too low"); continue
+            estimated = False
+            if bid > 0 and ask > 0:
+                mid = (bid + ask) / 2
+                spr = (ask - bid) / mid
+                if spr > cfg["max_spread"] and (live or spr > 0.5):
+                    note("spread too wide"); continue
+                if spr > cfg["max_spread"]:  # closed market: stale quotes, use mid with assumed spread
+                    estimated, bid, ask, spr = True, mid * 0.98, mid * 1.02, 0.04
+            elif live:
+                note("no live quote"); continue
+            else:
+                px = num(o.get("last")) or num(o.get("close")) or num(o.get("prevclose"))
+                if px <= 0:
+                    note("no price"); continue
+                estimated, bid, ask, spr = True, px * 0.98, px * 1.02, 0.04
             rank = spr * 4 + abs(abs(delta) - cfg["delta_target"])
             if best is None or rank < best[0]:
-                best = (rank, {"symbol": o.get("symbol"), "strike": num(o.get("strike")), "type": want, "exp": e, "dte": dte,
-                               "bid": bid, "ask": ask, "spread": round(spr, 4), "delta": round(delta, 3),
+                best = (rank, {"symbol": o.get("symbol"), "strike": K, "type": want, "exp": e, "dte": dte,
+                               "bid": round(bid, 2), "ask": round(ask, 2), "spread": round(spr, 4), "delta": round(delta, 3),
                                "gamma": round(num(g.get("gamma")), 4), "theta": round(num(g.get("theta")), 4),
-                               "vega": round(num(g.get("vega")), 4), "iv": round(num(g.get("mid_iv") or g.get("smv_vol")), 4),
-                               "oi": oi, "volume": int(num(o.get("volume")))})
-    return best[1] if best else None
+                               "vega": round(num(g.get("vega")), 4), "iv": round(iv, 4), "oi": oi,
+                               "volume": int(num(o.get("volume"))), "estimated": estimated})
+    if best:
+        return best[1], None
+    top = sorted(why.items(), key=lambda kv: -kv[1])[:2]
+    return None, "; ".join(f"{k} ({v})" for k, v in top) or "no contracts returned"
 
 
 def plan(c, cfg):
@@ -340,7 +374,7 @@ def features(t, sess, mood, prices, gap):
     comm = [m[2] for m in ms]
     base = statistics.mean(comm[-21:-1]) if len(comm) > 2 else comm[-1]
     base = max(base, 1)
-    ratio, ratio_prev = comm[-1] / base, comm[-2] / base
+    ratio, ratio_prev = min(comm[-1] / base, 10.0), min(comm[-2] / base, 10.0)  # capped: thin history inflates ratios
     accel = ratio - ratio_prev
     s = ms[-1][1]
     s_prev = next((m[1] for m in reversed(ms[:-1]) if m[1] is not None), s)
@@ -476,7 +510,8 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
     in_window = state == "open" and sess == NOW.date() and hm(cfg["entry_after"]) <= mins <= hm(cfg["entry_until"])
     for e in items[:10]:
         if e["setup"] and not e["ambig"] and e["score"] >= cfg["min_score"] - 10:
-            c = pick_contract(e["t"], e["dir"], cfg, sess)
+            c, why = pick_contract(e["t"], e["dir"], cfg, sess, state == "open", e.get("last") or e["close"], e["rv"])
+            e["contract_note"] = why
             if c:
                 e["contract"], e["plan"] = c, plan(c, cfg)
                 e["iv_rv"] = round(c["iv"] / e["rv"], 2) if c["iv"] and e["rv"] else None
