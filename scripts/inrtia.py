@@ -1,0 +1,671 @@
+#!/usr/bin/env python3
+"""INRTIA data engine.
+
+Runs on a schedule in GitHub Actions (see .github/workflows/inrtia.yml).
+Standard library only. Each run:
+  1. collects Reddit buzz (ApeWisdom) and WallStreetBets mood (Tradestie)
+  2. pulls prices and option chains from Tradier (needs TRADIER_TOKEN)
+  3. ranks setups for the next/current session and picks a contract
+  4. updates the forward paper test with real option quotes
+  5. once a day after the close, re-runs the historical study
+Everything is written to data/*.json, which index.html reads.
+
+Point-in-time rule: a signal for session D only uses mood and prices from
+dates before D, plus the opening move on D itself.
+"""
+import json, math, os, statistics, sys, time, urllib.error, urllib.parse, urllib.request
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+ET = ZoneInfo("America/New_York")
+UA = {"User-Agent": "INRTIA personal research (non-commercial)", "Accept": "application/json"}
+TOKEN = os.environ.get("TRADIER_TOKEN", "").strip()
+SANDBOX = os.environ.get("TRADIER_ENV", "").strip().lower() == "sandbox"
+BASE = "https://sandbox.tradier.com/v1" if SANDBOX else "https://api.tradier.com/v1"
+CORE = ["NVDA", "TSLA", "AMD", "MU", "AAPL", "MSFT", "META", "AMZN", "GOOGL", "PLTR", "SMCI", "COIN", "MSTR", "AVGO",
+        "NFLX", "SHOP", "SNOW", "CRWD", "ARM", "HOOD", "SOFI", "RIVN", "UBER", "INTC", "ORCL", "TSM", "NET", "DDOG", "AFRM", "RBLX"]
+DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.08, "max_iv_rv": 1.4,
+               "max_positions": 3, "max_trades_per_day": 5, "max_daily_loss": 500, "max_spread": 0.06,
+               "dte_min": 7, "dte_max": 14, "delta_min": 0.45, "delta_max": 0.65, "delta_target": 0.55,
+               "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
+               "entry_after": "09:45", "entry_until": "15:00", "flat_by": "15:50", "watchlist_extra": []}
+NOW = dt.datetime.now(ET)
+
+
+# ---------------------------------------------------------------- helpers
+def log(*a):
+    print("[inrtia]", *a, flush=True)
+
+
+def load(name, default):
+    try:
+        with open(os.path.join(DATA, name)) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save(name, obj):
+    p = os.path.join(DATA, name)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w") as f:
+        json.dump(obj, f, separators=(",", ":"), sort_keys=True)
+    os.replace(p + ".tmp", p)
+
+
+def num(x, d=0.0):
+    try:
+        v = float(x)
+        return v if math.isfinite(v) else d
+    except Exception:
+        return d
+
+
+def aslist(x):
+    return [] if x is None else x if isinstance(x, list) else [x]
+
+
+def get(url, headers=None, tries=3):
+    h = dict(UA)
+    h.update(headers or {})
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=25) as r:
+                body = r.read().decode("utf-8")
+                return json.loads(body) if body.strip() else None
+        except urllib.error.HTTPError as e:
+            log("HTTP", e.code, url.split("?")[0])
+            if e.code in (400, 401, 403, 404):
+                return None
+        except Exception as e:
+            log("ERR", type(e).__name__, url.split("?")[0])
+        time.sleep(2 * (i + 1))
+    return None
+
+
+def tradier(path, **q):
+    if not TOKEN:
+        return None
+    url = BASE + path + ("?" + urllib.parse.urlencode(q) if q else "")
+    return get(url, {"Authorization": "Bearer " + TOKEN})
+
+
+def d2s(d):
+    return d.strftime("%Y-%m-%d")
+
+
+def s2d(s):
+    return dt.date.fromisoformat(s)
+
+
+def hm(s):
+    h, m = s.split(":")
+    return int(h) * 60 + int(m)
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return [None, None]
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return [round(c - h, 4), round(c + h, 4)]
+
+
+# ---------------------------------------------------------------- market clock
+def market_clock():
+    """Returns (state, session_date, gap_known). state: premarket/open/postmarket/closed."""
+    today = NOW.date()
+    days = {}
+    for m in {(today.year, today.month), ((today + dt.timedelta(days=20)).year, (today + dt.timedelta(days=20)).month)}:
+        cal = tradier("/markets/calendar", month=f"{m[1]:02d}", year=m[0])
+        for d in aslist(((cal or {}).get("calendar") or {}).get("days", {}).get("day")):
+            days[d.get("date")] = d.get("status")
+    clk = (tradier("/markets/clock") or {}).get("clock") or {}
+    state = clk.get("state")
+    is_open = lambda d: days.get(d2s(d)) == "open" if days else d.weekday() < 5
+    mins = NOW.hour * 60 + NOW.minute
+    if not state:
+        if not is_open(today):
+            state = "closed"
+        else:
+            state = "premarket" if 240 <= mins < 570 else "open" if 570 <= mins < 960 else "postmarket" if 960 <= mins < 1200 else "closed"
+    if is_open(today) and state in ("premarket", "open") or (is_open(today) and mins < 240):
+        sess = today
+    else:
+        sess = today + dt.timedelta(days=1)
+        while not is_open(sess):
+            sess += dt.timedelta(days=1)
+    return state, sess, state == "open" and sess == today
+
+
+# ---------------------------------------------------------------- Reddit sources
+def collect_apewisdom():
+    out = {}
+    for page in (1, 2, 3):
+        url = "https://apewisdom.io/api/v1.0/filter/all-stocks" + ("" if page == 1 else f"/page/{page}")
+        d = get(url)
+        if not d or not d.get("results"):
+            break
+        for r in d["results"]:
+            t = str(r.get("ticker", "")).upper().strip()
+            if t and num(r.get("mentions")) >= 3:
+                out[t] = [int(num(r.get("mentions"))), int(num(r.get("mentions_24h_ago"))), int(num(r.get("upvotes"))), int(num(r.get("rank")))]
+        if page >= int(num(d.get("pages"), 1)):
+            break
+    return out
+
+
+COMMUNITIES = ["wallstreetbets", "stocks", "options", "investing", "Daytrading", "WallStreetbetsELITE"]
+
+
+def collect_communities():
+    """How many independent communities mention each ticker now vs 24h ago (contagion)."""
+    now, before = {}, {}
+    for c in COMMUNITIES:
+        d = get(f"https://apewisdom.io/api/v1.0/filter/{c}")
+        for r in (d or {}).get("results") or []:
+            t = str(r.get("ticker", "")).upper().strip()
+            if num(r.get("mentions")) >= 3:
+                now[t] = now.get(t, 0) + 1
+            if num(r.get("mentions_24h_ago")) >= 3:
+                before[t] = before.get(t, 0) + 1
+    return {t: [now.get(t, 0), before.get(t, 0)] for t in set(now) | set(before)}
+
+
+def tradestie(day):
+    d = get("https://tradestie.com/api/v1/apps/reddit?" + urllib.parse.urlencode({"date": d2s(day)}))
+    if not isinstance(d, list):
+        return None
+    out = {}
+    for r in d:
+        t = str(r.get("ticker", "")).upper().strip()
+        if t:
+            out[t] = [round(num(r.get("sentiment_score")), 4), int(num(r.get("no_of_comments")))]
+    return out
+
+
+def load_mood():
+    mood = {}
+    if os.path.isdir(os.path.join(DATA, "mood")):
+        for f in sorted(os.listdir(os.path.join(DATA, "mood"))):
+            if f.endswith(".json"):
+                mood.update(load("mood/" + f, {}))
+    return mood
+
+
+def update_mood(mood, budget=45):
+    """Stores finished days only (yesterday and earlier). Backfills up to 400 days, `budget` calls per run."""
+    yesterday = NOW.date() - dt.timedelta(days=1)
+    want = [yesterday - dt.timedelta(days=i) for i in range(400)]
+    missing = [d for d in want if d2s(d) not in mood][:budget]
+    changed = set()
+    for i, d in enumerate(missing):
+        r = tradestie(d)
+        if r is not None:
+            mood[d2s(d)] = r
+            changed.add(d.year)
+        if i < len(missing) - 1:
+            time.sleep(3.2)  # anonymous quota is 20 requests per minute
+    for y in changed:
+        save(f"mood/{y}.json", {k: v for k, v in mood.items() if k.startswith(str(y))})
+    if missing:
+        log(f"mood: fetched {len(missing)} day(s); {len(mood)} days stored")
+    return mood
+
+
+def update_buzz(ape, state):
+    """Keeps two snapshots per day (premarket and after close) so the repo stays small."""
+    if not ape:
+        return
+    key = NOW.strftime("%Y-%m")
+    buzz = load(f"buzz/{key}.json", {})
+    day = buzz.setdefault(d2s(NOW.date()), {})
+    mins = NOW.hour * 60 + NOW.minute
+    slot = "pre" if (state == "premarket" or (state == "open" and mins < 600)) else "post" if state in ("postmarket", "closed") and mins >= 960 else None
+    if slot and slot not in day:
+        day[slot] = ape
+        day[slot + "_at"] = NOW.strftime("%H:%M")
+        save(f"buzz/{key}.json", buzz)
+
+
+# ---------------------------------------------------------------- prices & options
+_hist = {}
+
+
+def history(t, start):
+    if t in _hist:
+        return _hist[t]
+    d = tradier("/markets/history", symbol=t, interval="daily", start=d2s(start), end=d2s(NOW.date()))
+    rows = []
+    for r in aslist(((d or {}).get("history") or {}).get("day")):
+        if r.get("close") is not None and r.get("open") is not None:
+            rows.append((r["date"], num(r["open"]), num(r["high"]), num(r["low"]), num(r["close"]), num(r.get("volume"))))
+    _hist[t] = rows
+    return rows
+
+
+def quotes(symbols):
+    out = {}
+    for i in range(0, len(symbols), 100):
+        d = tradier("/markets/quotes", symbols=",".join(symbols[i:i + 100]))
+        for q in aslist(((d or {}).get("quotes") or {}).get("quote")):
+            out[q.get("symbol")] = q
+    return out
+
+
+def pick_contract(t, direction, cfg, sess):
+    exps = aslist(((tradier("/markets/options/expirations", symbol=t) or {}).get("expirations") or {}).get("date"))
+    cands = []
+    for e in exps:
+        dte = (s2d(e) - sess).days
+        if cfg["dte_min"] <= dte <= cfg["dte_max"]:
+            cands.append((e, dte))
+    if not cands:
+        return None
+    want = "call" if direction > 0 else "put"
+    best = None
+    for e, dte in cands[:2]:
+        ch = tradier("/markets/options/chains", symbol=t, expiration=e, greeks="true")
+        for o in aslist(((ch or {}).get("options") or {}).get("option")):
+            if o.get("option_type") != want:
+                continue
+            bid, ask = num(o.get("bid")), num(o.get("ask"))
+            g = o.get("greeks") or {}
+            delta = num(g.get("delta"), None) if g.get("delta") is not None else None
+            if bid <= 0 or ask <= 0 or delta is None:
+                continue
+            mid = (bid + ask) / 2
+            spr = (ask - bid) / mid
+            oi = int(num(o.get("open_interest")))
+            if not (cfg["delta_min"] <= abs(delta) <= cfg["delta_max"]) or spr > cfg["max_spread"] or oi < cfg["min_open_interest"]:
+                continue
+            rank = spr * 4 + abs(abs(delta) - cfg["delta_target"])
+            if best is None or rank < best[0]:
+                best = (rank, {"symbol": o.get("symbol"), "strike": num(o.get("strike")), "type": want, "exp": e, "dte": dte,
+                               "bid": bid, "ask": ask, "spread": round(spr, 4), "delta": round(delta, 3),
+                               "gamma": round(num(g.get("gamma")), 4), "theta": round(num(g.get("theta")), 4),
+                               "vega": round(num(g.get("vega")), 4), "iv": round(num(g.get("mid_iv") or g.get("smv_vol")), 4),
+                               "oi": oi, "volume": int(num(o.get("volume")))})
+    return best[1] if best else None
+
+
+def plan(c, cfg):
+    entry = c["ask"]
+    n = int(cfg["size"] // (entry * 100)) if entry > 0 else 0
+    cost = entry * 100 * n
+    comm = cfg["commission_per_contract"] * n * 2
+    return {"n": n, "entry": round(entry, 2), "cost": round(cost, 2), "tp": round(entry * (1 + cfg["tp"]), 2),
+            "sl": round(entry * (1 - cfg["sl"]), 2), "win": round(cost * cfg["tp"] - comm, 2),
+            "loss": round(cost * cfg["sl"] + comm, 2), "max_loss": round(cost + comm / 2, 2)}
+
+
+# ---------------------------------------------------------------- features & setups
+_mcache = {}
+
+
+def _mood_index(mood):
+    key = id(mood), len(mood)
+    if _mcache.get("key") != key:
+        days = sorted(d for d in mood if mood[d])
+        stats = {d: (statistics.median(v[0] for v in mood[d].values()), min(v[1] for v in mood[d].values())) for d in days}
+        _mcache.update(key=key, days=days, stats=stats)
+    return _mcache["days"], _mcache["stats"]
+
+
+def mood_series(mood, t, before, k=30):
+    """Last k stored days of (date, relative mood, comments, in_top50) for ticker t, dates < before."""
+    import bisect
+    days, stats = _mood_index(mood)
+    i = bisect.bisect_left(days, before)
+    out = []
+    for d in reversed(days[max(0, i - k):i]):
+        day = mood[d]
+        med, floor_c = stats[d]
+        if t in day:
+            out.append((d, max(-1.0, min(1.0, (day[t][0] - med) / 0.15)), day[t][1], True))
+        else:
+            out.append((d, None, floor_c * 0.5, False))  # below the top 50: comments unknown, use half the cut-off
+    return out[::-1]
+
+
+def features(t, sess, mood, prices, gap):
+    ms = mood_series(mood, t, d2s(sess), 30)
+    px = [r for r in prices if r[0] < d2s(sess)]
+    if len(ms) < 8 or len(px) < 12 or not ms[-1][3]:
+        return None
+    comm = [m[2] for m in ms]
+    base = statistics.mean(comm[-21:-1]) if len(comm) > 2 else comm[-1]
+    base = max(base, 1)
+    ratio, ratio_prev = comm[-1] / base, comm[-2] / base
+    accel = ratio - ratio_prev
+    s = ms[-1][1]
+    s_prev = next((m[1] for m in reversed(ms[:-1]) if m[1] is not None), s)
+    closes = [r[4] for r in px]
+    mom5 = closes[-1] / closes[-6] - 1
+    mom_prev = closes[-2] / closes[-7] - 1
+    mom10 = closes[-1] / closes[-11] - 1
+    ret1 = closes[-1] / closes[-2] - 1
+    age = 0
+    for c in reversed(comm):
+        if c / base > 1.4:
+            age += 1
+        else:
+            break
+    fear = 0
+    for m in reversed(ms):
+        if m[1] is not None and m[1] < -0.3:
+            fear += 1
+        else:
+            break
+    low3 = min(closes[-4:-1])
+    rets = [closes[i] / closes[i - 1] - 1 for i in range(len(closes) - 20, len(closes))]
+    dsd = statistics.pstdev(rets) or 0.02
+    lc = [math.log(max(c, 1)) for c in comm[-4:]]
+    slope, slope_prev = lc[-1] - lc[-2], lc[-2] - lc[-3]
+    priced = abs(mom5) / (dsd * math.sqrt(5))  # 5-day move in standard deviations
+    div = s - math.tanh(mom5 / (dsd * math.sqrt(5)))
+    exh = max(0.0, min(1.0, abs(s) * min(age, 6) / 6 * (1.3 if accel < 0 else 0.6)))
+    f = {"t": t, "s": round(s, 3), "vel": round(s - s_prev, 3), "ratio": round(ratio, 3), "accel": round(accel, 3),
+         "comments": int(comm[-1]), "mom5": round(mom5, 4), "mom_prev": round(mom_prev, 4), "mom10": round(mom10, 4),
+         "ret1": round(ret1, 4), "age": age, "fear": fear, "close": closes[-1], "low3": low3, "gap": gap,
+         "AAI": round(50 + 50 * math.tanh(math.log(max(ratio, 0.01)) + accel)), "CSD": round(50 + 50 * math.tanh(div)),
+         "PEI": round(100 * exh), "exh": exh, "avg_vol": statistics.mean(r[5] for r in px[-20:]),
+         "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2),
+         "rv": round(dsd * math.sqrt(252), 4)}
+    f["state"] = state_of(f)
+    f["phase"] = phase_of(f)
+    return f
+
+
+PHASES = ["Dormancy", "Emergence", "Acceleration", "Euphoria", "Exhaustion"]
+
+
+def phase_of(f):
+    """FOMO cycle phase from buzz level, buzz acceleration, mood intensity and how long the run has lasted."""
+    r, a, s, age = f["ratio"], f["buzz_accel"], abs(f["s"]), f["age"]
+    if r >= 1.4 and age >= 2 and (f["buzz_slope"] < 0 or (f["vel"] * (1 if f["s"] > 0 else -1)) < -0.15):
+        return "Exhaustion"
+    if (r >= 2.5 and age >= 3) or (s >= 0.7 and r >= 1.8):
+        return "Euphoria"
+    if r >= 1.5 and f["buzz_slope"] > 0 and a >= 0 and age <= 5:
+        return "Acceleration"
+    if r >= 1.15 and f["buzz_slope"] > 0:
+        return "Emergence"
+    return "Dormancy"
+
+
+def state_of(f):
+    s, r = f["s"], f["ratio"]
+    if s < -0.7 and r > 2: return "Capitulation"
+    if s < -0.5: return "Panic" if r > 1.5 else "Fear"
+    if s < -0.2: return "Uncertainty"
+    if s > 0.3 and f["mom10"] < -0.06: return "Denial"
+    if s > 0.7 and r > 2: return "Euphoria"
+    if s > 0.5 and r > 1.5: return "FOMO"
+    if s > 0.5 and f["accel"] > 0: return "Excitement"
+    if s > 0.4 and r < 0.9: return "Complacency"
+    if s > 0.2: return "Anticipation" if f["accel"] > 0 else "Optimism"
+    if r > 1.3: return "Curiosity"
+    return "Uncertainty"
+
+
+def setups(f, thr=1.2):
+    o = []
+    if f["phase"] in ("Emergence", "Acceleration") and f["ratio"] >= thr and f["priced"] < 1.5:
+        if f["s"] > 0.15 and f["vel"] >= 0: o.append(("FOMO", 1))
+        elif f["s"] < -0.15 and f["vel"] <= 0: o.append(("FEAR CASCADE", -1))
+    if f["AAI"] >= 68 and f["s"] > 0.2 and abs(f["mom5"]) < 0.03 and f["ratio"] >= thr: o.append(("IGNITION", 1))
+    if f["ratio"] >= thr and abs(f["s"]) > 0.2 and abs(f["mom5"]) > 0.03 and (f["s"] > 0) == (f["mom5"] > 0):
+        o.append(("CONTINUATION", 1 if f["mom5"] > 0 else -1))
+    if f["fear"] >= 3 and f["ret1"] > 0 and f["close"] > f["low3"]: o.append(("RECOVERY", 1))
+    if f["s"] > 0.5 and f["accel"] < 0 and f["mom5"] < f["mom_prev"] and f["age"] >= 2: o.append(("EXHAUSTION", -1))
+    if f["s"] > 0.3 and f["mom10"] < -0.06: o.append(("DENIAL", -1))
+    if f["s"] < -0.6 and f["ratio"] >= max(thr, 1.8) and f["ret1"] < -0.03: o.append(("CAPITULATION", 1))
+    return o
+
+
+def evaluate(f):
+    su = setups(f)
+    dirs = {d for _, d in su}
+    ambig = len(dirs) > 1
+    setup, direction = (su[0] if su and not ambig else (None, 0))
+    score = 0
+    if setup:
+        extra = (f["exh"] if setup == "EXHAUSTION" else
+                 max(0, min(1, 0.5 + f["buzz_accel"])) * max(0, 1 - f["priced"] / 1.5) if setup in ("FOMO", "FEAR CASCADE") else
+                 min(1, abs(f["mom5"]) / 0.08 + 0.3))
+        score = round(100 * max(0, min(1, 0.35 * min(1, abs(f["AAI"] - 50) / 50) + 0.25 * abs(f["s"]) + 0.2 * min(1, f["ratio"] / 3) + 0.2 * extra)))
+    confirm = None if f["gap"] is None else (direction != 0 and abs(f["gap"]) > 0.001 and (f["gap"] > 0) == (direction > 0))
+    return {**f, "setup": setup, "dir": direction, "ambig": ambig, "others": [s for s, _ in su], "score": score, "confirm": confirm}
+
+
+# ---------------------------------------------------------------- signals
+def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
+    universe = list(dict.fromkeys(CORE + [t.upper() for t in cfg.get("watchlist_extra", [])]))
+    last_mood_day = max((d for d in mood if d < d2s(sess)), default=None)
+    if last_mood_day:
+        universe += [t for t in mood[last_mood_day] if t not in universe]
+    q = quotes(universe) if TOKEN else {}
+    start = sess - dt.timedelta(days=60)
+    items = []
+    for t in universe:
+        qt = q.get(t) or {}
+        if TOKEN and (not qt or qt.get("type") not in (None, "stock", "etf")):
+            continue
+        prices = history(t, start) if TOKEN else []
+        gap = None
+        if gap_known and qt.get("open") and qt.get("prevclose"):
+            gap = num(qt["open"]) / num(qt["prevclose"]) - 1
+        f = features(t, sess, mood, prices, gap)
+        if not f:
+            continue
+        if f["close"] < 5 or f["avg_vol"] < 1_000_000:
+            continue
+        e = evaluate(f)
+        a = ape.get(t)
+        e["reddit_mentions"], e["reddit_mentions_24h"] = (a[0], a[1]) if a else (None, None)
+        e["communities"], e["communities_24h"] = comm.get(t, [0, 0])
+        e["last"] = num(qt.get("last")) or None
+        items.append(e)
+    items.sort(key=lambda x: (x["setup"] is None or x["ambig"], -x["score"]))
+    mins = NOW.hour * 60 + NOW.minute
+    in_window = state == "open" and sess == NOW.date() and hm(cfg["entry_after"]) <= mins <= hm(cfg["entry_until"])
+    for e in items[:10]:
+        if e["setup"] and not e["ambig"] and e["score"] >= cfg["min_score"] - 10:
+            c = pick_contract(e["t"], e["dir"], cfg, sess)
+            if c:
+                e["contract"], e["plan"] = c, plan(c, cfg)
+                e["iv_rv"] = round(c["iv"] / e["rv"], 2) if c["iv"] and e["rv"] else None
+    for e in items:
+        ok = e["setup"] and not e["ambig"]
+        has_c = bool(e.get("plan") and e["plan"]["n"] > 0)
+        cheap = e.get("iv_rv") is None or e["iv_rv"] <= cfg["max_iv_rv"]
+        e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE") or e["priced"] < 1.5)),
+                       "confirm": e["confirm"], "contract": has_c}
+        has_c = has_c and e["checks"]["not_priced"]
+        if not ok:
+            e["status"] = "skip"
+        elif e["score"] >= cfg["min_score"] and has_c and e["confirm"] is True and in_window:
+            e["status"] = "go"
+        elif e["score"] >= cfg["min_score"] and has_c and e["confirm"] is None:
+            e["status"] = "prep"
+        else:
+            e["status"] = "wait"
+        for k in ("exh", "avg_vol", "low3"):
+            e.pop(k, None)
+    order = {"go": 0, "prep": 1, "wait": 2, "skip": 3}
+    items.sort(key=lambda x: (order[x["status"]], -x["score"]))
+    return items
+
+
+# ---------------------------------------------------------------- forward paper test
+def forward(cfg, items, ape, state, sess):
+    fw = load("forward.json", {"open": [], "closed": []})
+    if not TOKEN:
+        return fw
+    today = d2s(NOW.date())
+    mins = NOW.hour * 60 + NOW.minute
+    if fw["open"]:
+        q = quotes([p["symbol"] for p in fw["open"]])
+        still = []
+        for p in fw["open"]:
+            qt = q.get(p["symbol"]) or {}
+            bid = num(qt.get("bid"), None) if qt.get("bid") is not None else None
+            reason = None
+            if bid is not None and state == "open":
+                p["bid"], p["checked"] = bid, NOW.strftime("%Y-%m-%d %H:%M")
+                p["peak"] = max(p.get("peak", 0), bid)
+                rr = bid / p["entry"] - 1
+                held = (NOW - dt.datetime.fromisoformat(p["opened"])).total_seconds() / 60
+                if not p.get("armed") and rr <= -cfg["sl"]:
+                    reason = "Stop"
+                elif cfg["mode"] == "strict" and rr >= cfg["tp"]:
+                    reason = "Target"
+                elif cfg["mode"] != "strict" and (p.get("armed") or rr >= cfg["tp"]):
+                    p["armed"] = True
+                    if bid <= p["peak"] * (1 - cfg["trail"]):
+                        reason = "Trailing stop"
+                a = ape.get(p["t"])
+                heat = round(a[0] / max(a[1], 1), 3) if a else None
+                if heat is not None:
+                    if p.get("armed") and p.get("heat") is not None and heat < p["heat"] * 0.9:
+                        reason = reason or "Buzz peaked"
+                    p["heat"] = heat if p.get("heat") is None else max(p["heat"], heat)
+                if not reason and held >= cfg["hold_minutes"]:
+                    reason = "Time limit"
+                if not reason and mins >= hm(cfg["flat_by"]):
+                    reason = "End of day"
+            elif state != "open" and p["opened"][:10] < today:
+                reason = "Market closed before exit"  # should not happen: positions are flat by the close
+                bid = p.get("bid", p["entry"])
+            if reason:
+                pnl = (bid - p["entry"]) * 100 * p["n"] - cfg["commission_per_contract"] * p["n"] * 2
+                p.update({"exit": bid, "closed": NOW.isoformat(timespec="minutes"), "reason": reason, "pnl": round(pnl, 2),
+                          "ret": round(pnl / (p["entry"] * 100 * p["n"]), 4)})
+                fw["closed"].append(p)
+            else:
+                still.append(p)
+        fw["open"] = still
+    if state == "open" and sess == NOW.date():
+        done_today = [p for p in fw["closed"] + fw["open"] if p["opened"][:10] == today]
+        realized = sum(p["pnl"] for p in fw["closed"] if p["opened"][:10] == today)
+        for e in items:
+            if e["status"] != "go":
+                continue
+            if len(fw["open"]) >= cfg["max_positions"] or len(done_today) >= cfg["max_trades_per_day"] or -realized >= cfg["max_daily_loss"]:
+                break
+            if any(p["t"] == e["t"] for p in done_today):
+                continue
+            c, pl = e["contract"], e["plan"]
+            p = {"t": e["t"], "dir": e["dir"], "setup": e["setup"], "state": e["state"], "phase": e["phase"], "score": e["score"], "symbol": c["symbol"],
+                 "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": pl["n"], "entry": c["ask"], "bid": c["bid"],
+                 "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}
+            fw["open"].append(p)
+            done_today.append(p)
+            log("forward: opened", p["t"], p["symbol"], p["n"], "@", p["entry"])
+    fw["closed"] = fw["closed"][-2000:]
+    return fw
+
+
+# ---------------------------------------------------------------- historical study (stock direction only)
+def research(cfg, mood):
+    days = sorted(mood)
+    if len(days) < 40 or not TOKEN:
+        return None
+    counts = {}
+    for d in days:
+        for t in mood[d]:
+            counts[t] = counts.get(t, 0) + 1
+    tickers = [t for t, c in counts.items() if c >= 3 or t in CORE]
+    start = s2d(days[0]) - dt.timedelta(days=40)
+    px = {}
+    for t in tickers:
+        _hist.pop(t, None)
+        rows = history(t, start)
+        if rows:
+            px[t] = rows
+    rows = []
+    for t, prices in px.items():
+        dates = [r[0] for r in prices]
+        for i in range(12, len(prices)):
+            D = dates[i]
+            f = features(t, s2d(D), mood, prices[:i], None)
+            if not f:
+                continue
+            o, c, prev = prices[i][1], prices[i][4], prices[i - 1][4]
+            gap = o / prev - 1
+            f["gap"] = gap
+            e = evaluate(f)
+            nxt = prices[i + 1][4] / c - 1 if i + 1 < len(prices) else None
+            rows.append({"d": D, "t": t, "phase": f["phase"], "s": f["s"], "setup": e["setup"] if not e["ambig"] else None, "dir": e["dir"], "confirm": e["confirm"],
+                         "score": e["score"], "oc": c / o - 1, "cc": c / prev - 1, "next": nxt, "ret1": f["ret1"], "mom5": f["mom5"],
+                         "ratio": f["ratio"]})
+    if not rows:
+        return None
+    rows.sort(key=lambda r: r["d"])
+    cut = rows[int(len(rows) * 0.7)]["d"]
+
+    def summarize(sel, ret_key, sign_fn):
+        out = {}
+        for part, rr in (("discovery", [r for r in sel if r["d"] < cut]), ("holdout", [r for r in sel if r["d"] >= cut])):
+            vals = [(sign_fn(r), r[ret_key]) for r in rr if r[ret_key] is not None and sign_fn(r)]
+            n = len(vals)
+            k = sum(1 for s, v in vals if s * v > 0)
+            avg = statistics.mean(s * v for s, v in vals) if n else None
+            out[part] = {"n": n, "acc": round(k / n, 4) if n else None, "ci": wilson(k, n), "avg": round(avg, 5) if avg is not None else None}
+        return out
+
+    sign = lambda x: 1 if x > 0 else -1 if x < 0 else 0
+    result = {"generated": NOW.isoformat(timespec="minutes"), "cut": cut, "first": rows[0]["d"], "last": rows[-1]["d"],
+              "tickers": len(px), "observations": len(rows), "setups": {}, "tests": {}}
+    traded = [r for r in rows if r["setup"] and r["confirm"]]
+    result["setups"]["ALL (confirmed)"] = summarize(traded, "oc", lambda r: r["dir"])
+    for s in ("FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION", "RECOVERY", "EXHAUSTION", "DENIAL", "CAPITULATION"):
+        result["setups"][s] = summarize([r for r in traded if r["setup"] == s], "oc", lambda r: r["dir"])
+    result["setups"]["Price momentum only"] = summarize([r for r in rows if abs(r["mom5"]) > 0.03], "oc", lambda r: sign(r["mom5"]))
+    result["phases"] = {ph: summarize([r for r in rows if r["phase"] == ph and abs(r["s"]) > 0.15], "next", lambda r: sign(r["s"]))
+                        for ph in PHASES}
+    # Reproduce the three earlier hypotheses: yesterday's move predicts today's close-to-close move.
+    result["tests"]["H-001 momentum only"] = summarize(rows, "cc", lambda r: sign(r["ret1"]))
+    result["tests"]["H-002 momentum + buzz ≥ 1.25×"] = summarize([r for r in rows if r["ratio"] >= 1.25], "cc", lambda r: sign(r["ret1"]))
+    result["tests"]["H-003 momentum + buzz ≥ 2×"] = summarize([r for r in rows if r["ratio"] >= 2.0], "cc", lambda r: sign(r["ret1"]))
+    return result
+
+
+# ---------------------------------------------------------------- main
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    cfg = dict(DEFAULT_CFG)
+    user_cfg = load("config.json", None)
+    if user_cfg is None:
+        save("config.json", DEFAULT_CFG)
+    else:
+        cfg.update({k: v for k, v in user_cfg.items() if k in DEFAULT_CFG})
+    state, sess, gap_known = market_clock()
+    log(f"now {NOW:%Y-%m-%d %H:%M} ET · market {state} · session {sess} · tradier {'on' if TOKEN else 'off'}{' (sandbox)' if SANDBOX else ''}")
+    mood = update_mood(load_mood())
+    ape = collect_apewisdom()
+    comm = collect_communities()
+    update_buzz(ape, state)
+    items = build_signals(cfg, mood, ape, comm, state, sess, gap_known) if TOKEN else []
+    fw = forward(cfg, items, ape, state, sess)
+    save("forward.json", fw)
+    status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
+              "mood_last": max(mood) if mood else None}
+    save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
+                          "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60]})
+    res = load("research.json", None)
+    if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
+        r = research(cfg, mood)
+        if r:
+            save("research.json", r)
+            log("research: updated,", r["observations"], "observations")
+    log("done:", len(items), "tickers scored;", sum(1 for i in items if i["status"] in ("go", "prep")), "go/prep")
+
+
+if __name__ == "__main__":
+    main()

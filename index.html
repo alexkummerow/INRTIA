@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INRTIA</title>
+<meta name="description" content="INRTIA ranks short-term options setups from Reddit crowd psychology and walks you through each order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5ee;--card:#fffdf8;--ink:#23211d;--mute:#7a746a;--line:#e5dfd2;--soft:#f1ece1;--up:#2c5e47;--dn:#8c2f2b;--gold:#a8884f}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.serif{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:26px}
+h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,4vw)}
+.mute{color:var(--mute)}.up{color:var(--up)}.dn{color:var(--dn)}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;color:var(--mute);font-size:13px}.n{text-align:right}
+details>summary{cursor:pointer;color:var(--mute);font-size:14px;padding:10px 0;list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::before{content:"+ "}details[open]>summary::before{content:"− "}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;white-space:normal;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.mark{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.22em;margin-right:auto}
+.mark small{font-family:Inter,sans-serif;font-size:12px;letter-spacing:0;font-weight:400;color:var(--mute);margin-left:10px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:0 12px;min-height:40px;display:flex;align-items:center;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--gold)}
+@media(max-width:560px){.mark small{display:none}.bar{gap:6px}nav a{padding:0 8px;font-size:13px}.mark{font-size:19px;letter-spacing:.16em}}
+</style>
+<header><div class="wrap bar"><span class="mark">INRTIA<small>Quantifying human nature</small></span><nav id="nav"><a href="#today">Today</a><a href="#positions">Positions</a><a href="#research">Research</a><a href="#setup">Setup</a></nav></div></header>
+
+<style>
+.view{display:none;padding-block:30px 72px}.view.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.meta{font-size:13px;color:var(--mute)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:8px}
+.opp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+.opp:hover{border-color:var(--gold)}.opp.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.opp .rk{font-family:Newsreader,serif;font-size:18px;color:var(--mute)}
+.opp .nm{font-weight:600;font-size:17px}.opp .nm small{font-weight:600;font-size:12px;letter-spacing:.06em;margin-left:8px}
+.opp .sub{grid-column:2;font-size:13px;color:var(--mute)}
+.opp .meter{grid-column:2/4;height:2px;background:var(--line);margin-top:6px}.opp .meter i{display:block;height:100%;background:var(--gold)}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill.go{background:var(--up);color:#fff}.pill.prep{background:var(--ink);color:var(--bg)}.pill.no{color:var(--mute);background:transparent}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(18px,3vw,30px);position:sticky;top:88px}
+@media(max-width:900px){.panel{position:static}}
+.stp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;padding:18px 0;border-top:1px solid var(--line)}.stp:first-child{border-top:0;padding-top:0}
+.stp>b{font-family:Newsreader,serif;font-size:22px;font-weight:500;color:var(--gold);line-height:1}
+.stp.off{opacity:.6}
+.cycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.cycle div{font-size:11px;color:var(--mute);padding-top:8px;border-top:3px solid var(--line);text-align:center}
+.cycle div.on{border-color:var(--gold);color:var(--ink);font-weight:600}.cycle div.past{border-color:#d8c9a8}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px;margin-top:14px}.nums div{font-size:12px;color:var(--mute)}.nums b{display:block;font-family:Newsreader,serif;font-size:24px;font-weight:500;color:var(--ink)}
+.nums b.up{color:var(--up)}.nums b.dn{color:var(--dn)}
+.chk{display:grid;gap:7px;margin-top:10px;font-size:15px}.chk div{display:flex;gap:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--up)}.dot.x{background:transparent;border:2px solid var(--dn)}.dot.p{background:transparent;border:2px solid var(--mute)}
+.chk small{color:var(--mute);margin-left:auto;font-size:13px}
+.tk{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.tk .act{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--up)}.tk .act.put{color:var(--dn)}
+.tk .ctr{font-family:Newsreader,serif;font-size:clamp(26px,3.4vw,34px);margin:4px 0 2px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:12px 0 0;font-size:15px}.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-weight:500}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.stat div{padding:14px 12px 14px 0;font-size:13px;color:var(--mute)}.stat b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:30px;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.sec{margin-top:36px}.sec h2{margin-bottom:12px}
+ol.how{padding-left:20px}ol.how li{margin-bottom:10px}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-today">
+<div class="top"><div><p class="meta" id="t-date" style="margin:0 0 8px"></p><h1 id="t-head">Loading…</h1></div><p class="meta" id="t-age"></p></div>
+<div id="t-body"></div>
+</section>
+
+<section class="view" id="v-positions">
+<div class="top"><div><p class="meta" style="margin:0 0 8px">Forward test · real option quotes · paper money</p><h1 id="p-head">Positions</h1></div><p class="meta" id="p-age"></p></div>
+<div id="p-stat"></div><div id="p-open"></div>
+<div class="sec"><h2>Closed</h2><div class="scroll"><table class="stack" id="p-closed"></table></div></div>
+</section>
+
+<section class="view" id="v-research">
+<div class="top"><div><p class="meta" style="margin:0 0 8px">History study · stock direction · costs not included</p><h1 id="r-head">Research</h1></div><p class="meta" id="r-age"></p></div>
+<div id="r-body"></div>
+</section>
+
+<section class="view" id="v-setup">
+<div class="top"><div><h1>Setup</h1></div></div>
+<div class="lay"><div><h2>Status</h2><div class="scroll" style="margin-top:12px"><table id="s-status"></table></div>
+<h2 style="margin-top:32px">Rules in use</h2><div class="scroll" style="margin-top:12px"><table id="s-cfg"></table></div><div class="btns"><a class="btn" id="s-edit" href="#">Edit rules on GitHub</a></div></div>
+<div><h2>First-time steps</h2><ol class="how">
+<li>Open a <a href="https://tradier.com">Tradier</a> brokerage account. Real-time data comes with it. A paper (sandbox) token also works but is delayed.</li>
+<li>Copy your API token from <a href="https://dash.tradier.com/settings/api">dash.tradier.com/settings/api</a>.</li>
+<li>In this GitHub repo: Settings → Secrets and variables → Actions → New repository secret. Name <code>TRADIER_TOKEN</code>, paste the token. For a sandbox token, also add a variable <code>TRADIER_ENV</code> = <code>sandbox</code>.</li>
+<li>Actions tab → INRTIA data → Run workflow. The first run backfills about 45 days of mood; a year fills in over the next day.</li>
+<li>Settings → Pages → Deploy from branch → main → / (root).</li></ol>
+<h2 style="margin-top:28px">Live quote refresh</h2><p class="mute" style="font-size:14px">Optional. Paste a Tradier token to refresh contract prices on this device. It is stored only in this browser.</p>
+<div class="btns" style="margin-top:8px"><input id="s-token" type="password" autocomplete="off" placeholder="Tradier token" aria-label="Tradier token"><button id="s-save">Save</button><button id="s-clear">Clear</button></div></div></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=(x,d=2)=>Number.isFinite(+x)&&x!==null?(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const usd=(x,d=2)=>Number.isFinite(+x)&&x!==null?(x<0?'−$':'$')+f2(Math.abs(x),d):'—';
+const pct=(x,d=1)=>Number.isFinite(+x)&&x!==null?(x>=0?'+':'−')+Math.abs(x*100).toFixed(d)+'%':'—';
+const cls=x=>x>0?'up':x<0?'dn':'';
+const dOf=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const dTxt=(s,o={weekday:'short',month:'short',day:'numeric'})=>dOf(s).toLocaleDateString('en-US',o);
+const kStr=K=>'$'+(K%1?(+K).toFixed(K*10%1?2:1):K);
+const clock=m=>{const h=Math.floor(m/60),mm=m%60;return`${h>12?h-12:h}:${String(mm).padStart(2,'0')} ${h>=12?'PM':'AM'} ET`};
+const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const ago=iso=>{if(!iso)return'';const t=new Date(iso),m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
+const PHASES=['Dormancy','Emergence','Acceleration','Euphoria','Exhaustion'];
+const PLAIN={'FOMO':'Buzz is accelerating and the crowd is turning bullish, before price or option premiums have caught up.','FEAR CASCADE':'Fear is spreading fast, before price or option premiums have caught up.',IGNITION:'Buzz is surging before the price has moved.',CONTINUATION:'Crowd and price are moving the same way.',RECOVERY:'Fear is fading as price turns up.',EXHAUSTION:'Euphoria is peaking while momentum slows.',DENIAL:'The crowd stays bullish while price keeps falling.',CAPITULATION:'Panic selling may be ending.'};
+const nice=s=>!s?'':s==='FOMO'?'FOMO':s.split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ');
+let SIG=null,FW=null,RES=null,sel=null,showAll=false;
+const store={get(k){try{return localStorage.getItem('inrtia.'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('inrtia.'+k):localStorage.setItem('inrtia.'+k,v)}catch(e){}}};
+async function load(name){try{const r=await fetch(`data/${name}?t=${Date.now()}`,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+
+/* ---------- today ---------- */
+function planOf(c,cfg){const entry=c.ask,n=Math.floor(cfg.size/(entry*100)),cost=entry*100*n,comm=cfg.commission_per_contract*n*2;return{n,entry,cost,tp:+(entry*(1+cfg.tp)).toFixed(2),sl:+(entry*(1-cfg.sl)).toFixed(2),win:cost*cfg.tp-comm,loss:cost*cfg.sl+comm,max_loss:cost+comm/2}}
+function renderToday(){
+ if(!SIG){$('#t-head').textContent='No data yet';$('#t-body').innerHTML=`<div class="empty">The data job hasn't run yet. Follow the steps in <a href="#setup">Setup</a>.</div>`;return}
+ const cfg=SIG.config,items=SIG.items||[],sess=SIG.session,live=SIG.market==='open'&&SIG.gap_known,wk=dTxt(sess,{weekday:'long'});
+ const go=items.filter(x=>x.status==='go').length,prep=items.filter(x=>x.status==='prep').length;
+ $('#t-date').textContent=SIG.market==='open'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · market open`:SIG.market==='premarket'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · premarket`:`Market closed · plan for ${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})}`;
+ $('#t-head').textContent=live?(go?`${go} trade${go>1?'s':''} ready`:prep?`${prep} waiting on the open`:'No trades ready'):(prep?`${prep} to watch ${SIG.market==='premarket'?'at the open':wk}`:'Nothing to watch yet');
+ $('#t-age').textContent=`Updated ${ago(SIG.generated)} · refreshes every 15 min`;
+ if(!SIG.status?.tradier){$('#t-body').innerHTML=`<div class="empty">Reddit data is flowing, but prices and option chains need a Tradier token. See <a href="#setup">Setup</a>.</div>`;return}
+ if(!items.length){$('#t-body').innerHTML='<div class="empty">No tickers have enough history yet. Mood history fills in over the first day.</div>';return}
+ const list=showAll?items:items.filter(x=>x.status!=='skip').slice(0,8);
+ if(!sel||!items.find(x=>x.t===sel))sel=(list[0]||items[0]).t;
+ $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${(list.length?list:items.slice(0,8)).map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':x.status==='skip'?'no':''}">${{go:'Buy',prep:'Prepare',wait:'Wait',skip:'Skip'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc(x.phase)}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div><button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top only':`Show all ${items.length}`}</button></div><div class="panel" id="t-panel"></div></div>`;
+ $('#t-more').onclick=()=>{showAll=!showAll;renderToday()};
+ renderPanel()}
+function renderPanel(){const cfg=SIG.config,x=SIG.items.find(i=>i.t===sel);if(!x)return;const c=x.contract,p=c&&(x.plan||planOf(c,cfg)),put=x.dir<0,ok=x.status==='go',pi=PHASES.indexOf(x.phase),ck=x.checks||{};
+ const day=dTxt(SIG.session,{weekday:'short',month:'short',day:'numeric'}),wk=dTxt(SIG.session,{weekday:'short'});
+ const entryM=hm(cfg.entry_after),exitM=Math.min(entryM+cfg.hold_minutes,hm(cfg.flat_by));
+ const checks=[[ck.setup,'Clear setup'],[ck.score,`Score ${cfg.min_score}+`,x.setup?x.score:''],[ck.not_priced,'Not yet priced in',x.iv_rv?`IV/RV ${f2(x.iv_rv,2)}`:''],[ck.confirm??null,ck.confirm==null?`Opening move confirms · ${wk} 9:30`:'Opening move confirms',x.gap!=null?pct(x.gap,2):''],[ck.contract,'Liquid contract']];
+ let h=`<div class="stp"><b>1</b><div><h3>Setup</h3><h2 style="margin-top:6px">${esc(x.t)} ${x.dir>0?'<span class="up">Call</span>':x.dir<0?'<span class="dn">Put</span>':''}</h2><p style="margin:6px 0 0">${x.ambig?'Signals conflict. Skip it.':x.setup?PLAIN[x.setup]:'Nothing to trade.'}</p>
+ <div class="cycle" aria-label="FOMO cycle phase">${PHASES.map((ph,i)=>`<div class="${i===pi?'on':i<pi?'past':''}">${ph}</div>`).join('')}</div>
+ <div class="nums"><div><b>${f2(x.ratio,1)}×</b>Buzz</div><div><b class="${cls(x.buzz_accel)}">${x.buzz_accel>0?'+':''}${f2(x.buzz_accel,2)}</b>Buzz accel.</div><div><b class="${cls(x.s)}">${x.s>0?'+':''}${f2(x.s,2)}</b>Mood</div><div><b>${x.communities??'—'}<span class="mute" style="font-size:15px">/${x.communities_24h??'—'}</span></b>Communities now/24h</div><div><b class="${cls(x.mom5)}">${pct(x.mom5)}</b>5 days</div></div></div></div>`;
+ h+=`<div class="stp${x.setup?'':' off'}"><b>2</b><div><h3>Checks</h3><div class="chk">${checks.map(([v,t,n])=>`<div><span class="dot${v===true?'':v==null?' p':' x'}"></span>${t}<small>${esc(n??'')}</small></div>`).join('')}</div></div></div>`;
+ if(c&&p&&p.n>0){const ord=`BUY TO OPEN ${p.n} ${x.t} ${dOf(c.exp).toLocaleDateString('en-US')} ${c.strike} ${put?'PUT':'CALL'} LIMIT ${f2(p.entry)} DAY`;
+  const exits=cfg.mode==='strict'?`TAKE PROFIT ${f2(p.tp)} | STOP ${f2(p.sl)}`:`AT ${f2(p.tp)} START ${Math.round(cfg.trail*100)}% TRAILING STOP | STOP ${f2(p.sl)}`;
+  h+=`<div class="stp${ok?'':' off'}"><b>3</b><div><h3>${ok?'Place this order':x.status==='prep'?`Order for ${dTxt(SIG.session,{weekday:'long'})}, if checks pass`:'Order, once checks pass'}</h3><div class="tk"><div class="act ${put?'put':''}">BUY TO OPEN</div><div class="ctr" id="t-ctr">${p.n} × ${esc(x.t)} ${kStr(c.strike)} ${put?'Put':'Call'}</div>
+  <dl class="kv"><dt>Expires</dt><dd>${dTxt(c.exp)} · ${c.dte} days</dd><dt>Limit price</dt><dd id="t-lim">${usd(p.entry)}</dd><dt>Total cost</dt><dd>${usd(p.cost,0)}</dd><dt>When</dt><dd>${day}, after ${clock(entryM)}</dd><dt>Delta · IV</dt><dd>${f2(c.delta,2)} · ${Math.round(c.iv*100)}%</dd></dl></div></div></div>
+  <div class="stp${ok?'':' off'}"><b>4</b><div><h3>Exit plan</h3><dl class="kv">${cfg.mode==='strict'?`<dt>Take profit</dt><dd class="up">Sell at ${usd(p.tp)} · +${usd(p.win,0)}</dd>`:`<dt>At +${Math.round(cfg.tp*100)}%</dt><dd class="up">${usd(p.tp)}: trail ${Math.round(cfg.trail*100)}% below the high</dd><dt>Also sell</dt><dd>When buzz peaks</dd>`}<dt>Stop</dt><dd class="dn">Sell if ≤ ${usd(p.sl)} · −${usd(p.loss,0)}</dd><dt>Time limit</dt><dd>Sell by ${clock(exitM)}</dd><dt>Worst case</dt><dd>−${usd(p.max_loss,0)}</dd></dl>
+  <div class="btns"><button class="pri" id="t-copy" data-o="${esc(ord+' | '+exits+' | EXIT BY '+clock(exitM))}">Copy order</button>${store.get('token')?'<button id="t-ref">Refresh quote</button>':''}</div></div></div>`}
+ else if(x.dir)h+=`<div class="stp off"><b>3</b><div><h3>Order</h3><p style="margin:6px 0 0">${c?'Premium is above your position size.':'No contract fits the rules.'}</p></div></div>`;
+ $('#t-panel').innerHTML=h;
+ const cp=$('#t-copy');if(cp)cp.onclick=()=>navigator.clipboard?.writeText(cp.dataset.o).then(()=>cp.textContent='Copied',()=>cp.textContent='Copy failed');
+ const rf=$('#t-ref');if(rf)rf.onclick=()=>refreshQuote(x,rf)}
+async function refreshQuote(x,btn){btn.textContent='…';try{const tk=store.get('token'),env=store.get('env');const base=env==='sandbox'?'https://sandbox.tradier.com/v1':'https://api.tradier.com/v1';
+ const r=await fetch(`${base}/markets/quotes?symbols=${encodeURIComponent(x.contract.symbol)}`,{headers:{Authorization:'Bearer '+tk,Accept:'application/json'}});const j=await r.json(),q=[].concat(j?.quotes?.quote||[])[0];
+ if(!q||!q.ask)throw 0;x.contract.bid=+q.bid;x.contract.ask=+q.ask;x.plan=planOf(x.contract,SIG.config);renderPanel();$('#t-ref')&&($('#t-ref').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}catch(e){btn.textContent='Refresh failed'}}
+
+/* ---------- positions ---------- */
+function wilson(k,n,z=1.96){if(!n)return[NaN,NaN];const p=k/n,den=1+z*z/n,c=(p+z*z/(2*n))/den,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den;return[c-h,c+h]}
+function renderPositions(){if(!FW){$('#p-head').textContent='No paper trades yet';$('#p-open').innerHTML='<div class="empty">The forward test opens paper trades automatically when a setup turns into Buy during market hours.</div>';$('#p-closed').innerHTML='';return}
+ const cl=FW.closed||[],op=FW.open||[],n=cl.length,w=cl.filter(p=>p.pnl>0).length,tot=cl.reduce((a,p)=>a+p.pnl,0),avg=n?cl.reduce((a,p)=>a+p.ret,0)/n:NaN,ci=wilson(w,n);
+ $('#p-head').innerHTML=n?`<span class="${cls(tot)}">${tot>=0?'+':''}${usd(tot,0)}</span>`:'Positions';$('#p-age').textContent=SIG?`Checked ${ago(SIG.generated)}`:'';
+ $('#p-stat').innerHTML=n?`<div class="stat"><div><b>${n}</b>Closed trades</div><div><b>${Math.round(w/n*100)}%</b>Won (${Math.round(ci[0]*100)}–${Math.round(ci[1]*100)}%)</div><div><b class="${cls(avg)}">${pct(avg)}</b>Avg trade</div><div><b>${op.length}</b>Open now</div></div>${n<30?'<p class="note" style="margin:-12px 0 24px">Fewer than 30 trades: too early to judge. The range in brackets shows how uncertain the win rate still is.</p>':''}`:'';
+ $('#p-open').innerHTML=op.length?`<div class="list">${op.map(p=>{const rr=p.bid/p.entry-1;return`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(p.t)} ${kStr(p.strike)} ${p.type==='call'?'Call':'Put'}<small class="mute">×${p.n}</small></span><span class="${cls(rr)}" style="font-weight:600">${pct(rr)}</span><span class="sub">In ${usd(p.entry)} · last bid ${usd(p.bid)} · ${esc(nice(p.setup))} · ${esc(p.phase||'')}${p.armed?' · trailing':''}</span></div>`}).join('')}</div>`:(n?'':'<div class="empty">No paper trades yet. They open automatically when a setup turns into Buy during market hours.</div>');
+ $('#p-closed').innerHTML=n?`<thead><tr><th>Opened</th><th>Contract</th><th>Setup</th><th class="n">In</th><th class="n">Out</th><th class="n">P&amp;L</th><th>Exit</th></tr></thead><tbody>${cl.slice().reverse().map(p=>`<tr><td>${dTxt(p.opened)} ${esc(p.opened.slice(11,16))}</td><td>${esc(p.t)} ${kStr(p.strike)} ${p.type==='call'?'C':'P'} ×${p.n}</td><td>${esc(nice(p.setup))}</td><td class="n">${f2(p.entry)}</td><td class="n">${f2(p.exit)}</td><td class="n ${cls(p.pnl)}">${usd(p.pnl,0)}</td><td>${esc(p.reason)}</td></tr>`).join('')}</tbody>`:''}
+
+/* ---------- research ---------- */
+function rrow(name,v){const d=v.discovery||{},h=v.holdout||{};const cell=x=>x.n?`${Math.round(x.acc*100)}% <span class="mute">(${Math.round(x.ci[0]*100)}–${Math.round(x.ci[1]*100)})</span>`:'—';return`<tr><td><b>${esc(name)}</b></td><td class="n">${d.n||0}</td><td class="n">${cell(d)}</td><td class="n">${h.n||0}</td><td class="n">${cell(h)}</td><td class="n ${cls(h.avg)}">${h.n?pct(h.avg,2):'—'}</td></tr>`}
+const head='<thead><tr><th></th><th class="n">n</th><th class="n">Right · first 70%</th><th class="n">n</th><th class="n">Right · last 30%</th><th class="n">Avg · last 30%</th></tr></thead>';
+function verdict(v){const h=v?.holdout;if(!h||h.n<30)return'Too few signals to judge yet.';if(h.ci[0]>0.5)return`It holds up on unseen data: right ${Math.round(h.acc*100)}% of the time, and the range stays above 50%.`;return`Not proven: on unseen data it's right ${Math.round(h.acc*100)}% of the time, but the range (${Math.round(h.ci[0]*100)}–${Math.round(h.ci[1]*100)}%) includes a coin flip.`}
+function renderResearch(){if(!RES){$('#r-body').innerHTML='<div class="empty">The history study runs after the close once about 40 days of mood data exist.</div>';return}
+ $('#r-age').textContent=`${dTxt(RES.first,{month:'short',year:'numeric'})} – ${dTxt(RES.last,{month:'short',day:'numeric',year:'numeric'})} · ${RES.observations.toLocaleString()} stock-days · ${RES.tickers} tickers`;
+ const fomo=RES.setups?.FOMO;$('#r-head').textContent='Does the crowd lead price?';
+ $('#r-body').innerHTML=`<div class="stat"><div><b>${fomo?.holdout?.n?Math.round(fomo.holdout.acc*100)+'%':'—'}</b>FOMO setup right, unseen data</div><div><b>${RES.setups?.['ALL (confirmed)']?.holdout?.n?Math.round(RES.setups['ALL (confirmed)'].holdout.acc*100)+'%':'—'}</b>All setups, unseen data</div><div><b>${RES.setups?.['Price momentum only']?.holdout?.n?Math.round(RES.setups['Price momentum only'].holdout.acc*100)+'%':'—'}</b>Price-only baseline</div></div>
+ <p class="serif" style="font-size:20px;margin:0 0 8px">${esc(verdict(fomo))}</p><p class="note" style="margin:0">Unseen data starts ${dTxt(RES.cut)}. A setup has to beat the price-only baseline there before it means anything.</p>
+ <div class="sec"><h2>Setups</h2><p class="note" style="margin:-4px 0 10px">Was the stock up (calls) or down (puts) from the open to the close? Opening move confirmed.</p><div class="scroll"><table class="stack">${head}<tbody>${Object.entries(RES.setups||{}).map(([k,v])=>rrow(k==='ALL (confirmed)'?'All setups':nice(k),v)).join('')}</tbody></table></div></div>
+ <div class="sec"><h2>FOMO cycle phases</h2><p class="note" style="margin:-4px 0 10px">Does next-day price follow the crowd's mood in each phase?</p><div class="scroll"><table class="stack">${head}<tbody>${Object.entries(RES.phases||{}).map(([k,v])=>rrow(k,v)).join('')}</tbody></table></div></div>
+ <div class="sec"><h2>Earlier hypotheses</h2><p class="note" style="margin:-4px 0 10px">Your December 2025 findings, re-run on this data. Buzz here means WallStreetBets comments against the 20-day average.</p><div class="scroll"><table class="stack">${head}<tbody>${Object.entries(RES.tests||{}).map(([k,v])=>rrow(k,v)).join('')}</tbody></table></div></div>
+ <details class="sec"><summary>What this can and can't show</summary><p class="mute" style="font-size:14px">This study tests stock direction only, because historical option quotes aren't available from Tradier. Real option profit and loss, with spreads and time decay, comes from the forward test under Positions. Mood comes from Tradestie (WallStreetBets top 50, daily), which only covers names in that day's top 50. Purchase intent and narrative repetition need post text, which isn't available, so they aren't measured.</p></details>`}
+
+/* ---------- setup ---------- */
+function renderSetup(){const st=SIG?.status||{},cfg=SIG?.config;
+ $('#s-status').innerHTML='<tbody>'+[['Data job',SIG?`Last run ${ago(SIG.generated)}`:'Not run yet'],['Prices & options (Tradier)',st.tradier?(st.sandbox?'Connected · sandbox (delayed)':'Connected'):'Add TRADIER_TOKEN secret'],['Reddit buzz (ApeWisdom)',st.apewisdom?`${st.apewisdom} tickers`:'—'],['WSB mood (Tradestie)',st.mood_days?`${st.mood_days} days · through ${dTxt(st.mood_last)}`:'—'],['Market',SIG?`${SIG.market} · next session ${dTxt(SIG.session)}`:'—']].map(([a,b])=>`<tr><td class="mute">${a}</td><td style="white-space:normal">${esc(b)}</td></tr>`).join('')+'</tbody>';
+ $('#s-cfg').innerHTML=cfg?'<tbody>'+[['Position size',usd(cfg.size,0)],['Profit target',`+${Math.round(cfg.tp*100)}%`],['Stop',`−${Math.round(cfg.sl*100)}%`],['Exit style',cfg.mode==='strict'?'Fixed target':`Let it run: trail ${Math.round(cfg.trail*100)}% after the target, sell when buzz peaks`],['Time limit',`${cfg.hold_minutes} min, flat by ${clock(hm(cfg.flat_by))}`],['Expiry',`${cfg.dte_min}–${cfg.dte_max} days`],['Delta',`${cfg.delta_min}–${cfg.delta_max}`],['Max spread',`${Math.round(cfg.max_spread*100)}%`],['Max IV ÷ realized vol',cfg.max_iv_rv],['Limits',`${cfg.max_positions} open · ${cfg.max_trades_per_day}/day · ${usd(cfg.max_daily_loss,0)} daily loss`]].map(([a,b])=>`<tr><td class="mute">${a}</td><td>${esc(b)}</td></tr>`).join('')+'</tbody>':'';
+ const m=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split('/').filter(Boolean)[0];$('#s-edit').href=m&&repo?`https://github.com/${m[1]}/${repo}/edit/main/data/config.json`:'https://github.com';
+ $('#s-token').value=store.get('token')?'••••••••':''}
+$('#s-save').onclick=()=>{const v=$('#s-token').value.trim();if(v&&!v.startsWith('•')){store.set('token',v);$('#s-save').textContent='Saved'}};
+$('#s-clear').onclick=()=>{store.set('token',null);$('#s-token').value='';$('#s-save').textContent='Save'};
+
+/* ---------- router ---------- */
+const VIEWS=['today','positions','research','setup'];let cur='today';
+function render(){({today:renderToday,positions:renderPositions,research:renderResearch,setup:renderSetup})[cur]()}
+function route(){const h=location.hash.slice(1);cur=VIEWS.includes(h)?h:'today';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+cur));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));render()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+document.addEventListener('click',e=>{const o=e.target.closest('.opp[data-t]');if(o){sel=o.dataset.t;renderToday();if(innerWidth<900)$('#t-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+async function refresh(){[SIG,FW,RES]=await Promise.all([load('signals.json'),load('forward.json'),load('research.json')]);render()}
+route();refresh();setInterval(refresh,5*60*1000);
+}
+</script>
+</body>
+</html>
