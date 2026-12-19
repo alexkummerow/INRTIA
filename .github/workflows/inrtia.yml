@@ -1,0 +1,34 @@
+name: INRTIA data
+on:
+  schedule:
+    - cron: "*/15 12-21 * * 1-5"
+    - cron: "30 1 * * 2-6"
+    - cron: "0 15 * * 0"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: inrtia
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect, score and paper-test
+        env:
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+          TRADIER_ENV: ${{ vars.TRADIER_ENV }}
+        run: python scripts/inrtia.py
+      - name: Save data
+        run: |
+          git config user.name "inrtia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash && git push
