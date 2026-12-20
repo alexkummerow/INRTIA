@@ -1,0 +1,46 @@
+name: INRTIA Bluesky chatter
+
+# Every 15 minutes, around the clock (weekend chatter matters for Monday).
+# GitHub may start scheduled runs a few minutes late; the reader catches up from where it stopped.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inrtia-bluesky
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install "websockets>=13,<18"
+
+      - name: Read Bluesky
+        run: python scripts/bluesky_reader.py
+
+      - name: Save results
+        run: |
+          git config user.name "inrtia-bot"
+          git config user.email "inrtia-bot@users.noreply.github.com"
+          git add data/bluesky
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Bluesky chatter $(date -u +%Y-%m-%dT%H:%MZ)"
+          # the main INRTIA data job also pushes; retry on top of its commits
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed after 5 tries"; exit 1
