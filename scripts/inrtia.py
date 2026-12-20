@@ -30,8 +30,14 @@ DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode"
                "max_positions": 3, "max_trades_per_day": 5, "max_daily_loss": 500, "max_spread": 0.06,
                "dte_min": 7, "dte_max": 14, "delta_min": 0.45, "delta_max": 0.65, "delta_target": 0.55,
                "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
-               "entry_after": "09:45", "entry_until": "15:00", "flat_by": "15:50", "watchlist_extra": []}
+               "entry_after": "09:45", "entry_until": "15:00", "flat_by": "15:50", "watchlist_extra": [],
+               # chatter quality: setups need this many WSB comments; mood counts half at mood_half_at comments
+               "min_comments": 20, "mood_half_at": 20, "buzz_smooth": 10,
+               # earnings run-up: enter this many sessions before a report, always sell the session before it
+               "runup_sessions_min": 2, "runup_sessions_max": 8}
 NOW = dt.datetime.now(ET)
+CFG = dict(DEFAULT_CFG)   # replaced in main(); features() reads the chatter-quality settings from here
+OPEN_DAYS = {}            # market calendar from Tradier: date -> "open"/"closed"
 
 
 # ---------------------------------------------------------------- helpers
@@ -124,6 +130,7 @@ def market_clock():
         cal = tradier("/markets/calendar", month=f"{m[1]:02d}", year=m[0])
         for d in aslist(((cal or {}).get("calendar") or {}).get("days", {}).get("day")):
             days[d.get("date")] = d.get("status")
+    OPEN_DAYS.update(days)
     clk = (tradier("/markets/clock") or {}).get("clock") or {}
     state = clk.get("state")
     is_open = lambda d: days.get(d2s(d)) == "open" if days else d.weekday() < 5
@@ -265,16 +272,22 @@ def bs_delta(S, K, T, v, call):
     return n if call else n - 1
 
 
-def pick_contract(t, direction, cfg, sess, live, spot=None, rv=None):
+def pick_contract(t, direction, cfg, sess, live, spot=None, rv=None, exp_after=None):
     """Best contract for the setup, plus a short note on why others were rejected.
     live=False (market closed): quotes may be blank, so use the last price with an assumed spread and mark it estimated."""
     why = {}
     note = lambda k: why.__setitem__(k, why.get(k, 0) + 1)
     exps = aslist(((tradier("/markets/options/expirations", symbol=t) or {}).get("expirations") or {}).get("date"))
     cands = [(e, (s2d(e) - sess).days) for e in exps if isinstance(e, str)]
-    cands = [c for c in cands if cfg["dte_min"] <= c[1] <= cfg["dte_max"]]
-    if not cands:
-        return None, f"No expiry {cfg['dte_min']}–{cfg['dte_max']} days out"
+    if exp_after:  # earnings run-up: expire after the report, so the option keeps its pre-report premium
+        lo = (exp_after - sess).days + 1
+        cands = [c for c in cands if lo <= c[1] <= lo + cfg["dte_max"]]
+        if not cands:
+            return None, "No expiry after the report date"
+    else:
+        cands = [c for c in cands if cfg["dte_min"] <= c[1] <= cfg["dte_max"]]
+        if not cands:
+            return None, f"No expiry {cfg['dte_min']}–{cfg['dte_max']} days out"
     want = "call" if direction > 0 else "put"
     best = None
     for e, dte in cands[:2]:
@@ -337,6 +350,68 @@ def plan(c, cfg):
             "loss": round(cost * cfg["sl"] + comm, 2), "max_loss": round(cost + comm / 2, 2)}
 
 
+# ---------------------------------------------------------------- earnings
+def is_session(d):
+    st = OPEN_DAYS.get(d2s(d))
+    return st == "open" if st else d.weekday() < 5
+
+
+def sessions_before(start, report):
+    """Trading sessions from start (included) up to the report date (excluded)."""
+    n, d = 0, start
+    while d < report and n < 400:
+        n += is_session(d)
+        d += dt.timedelta(days=1)
+    return n
+
+
+def last_session_before(report):
+    d = report - dt.timedelta(days=1)
+    while not is_session(d):
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def update_earnings(symbols):
+    """Earnings report dates (past and upcoming) from Tradier's corporate calendar (beta).
+    Cached in data/earnings.json and refreshed once a day per symbol."""
+    cache = load("earnings.json", {"fetched": {}, "dates": {}})
+    today = d2s(NOW.date())
+    todo = [t for t in dict.fromkeys(symbols) if cache["fetched"].get(t) != today]
+    if TOKEN and todo:
+        beta = BASE.replace("/v1", "/beta")
+        got = 0
+        for i in range(0, len(todo), 25):
+            batch = todo[i:i + 25]
+            d = get(beta + "/markets/fundamentals/calendars?" + urllib.parse.urlencode({"symbols": ",".join(batch)}),
+                    {"Authorization": "Bearer " + TOKEN})
+            if d is None:
+                continue
+            for el in aslist(d):
+                t = str((el or {}).get("request", "")).upper()
+                if t not in batch:
+                    continue
+                dates = set(cache["dates"].get(t, []))
+                for r in aslist(el.get("results")):
+                    for c in aslist(((r or {}).get("tables") or {}).get("corporate_calendars")):
+                        ev = str(c.get("event") or "").lower()
+                        if c.get("event_type") == 8 or ("earnings" in ev and "call" not in ev):
+                            day = str(c.get("begin_date_time") or "")[:10]
+                            if len(day) == 10:
+                                dates.add(day)
+                cache["dates"][t] = sorted(dates)
+                cache["fetched"][t] = today
+                got += 1
+        save("earnings.json", cache)
+        log(f"earnings: refreshed {got} of {len(todo)} tickers")
+    return {t: [s2d(x) for x in v] for t, v in cache["dates"].items()}
+
+
+def next_report(dates, sess):
+    """First report on or after the session date, or None."""
+    return next((d for d in (dates or []) if d >= sess), None)
+
+
 # ---------------------------------------------------------------- features & setups
 _mcache = {}
 
@@ -366,7 +441,8 @@ def mood_series(mood, t, before, k=30):
     return out[::-1]
 
 
-def features(t, sess, mood, prices, gap):
+def features(t, sess, mood, prices, gap, earn=None):
+    K, H = CFG["buzz_smooth"], CFG["mood_half_at"]
     ms = mood_series(mood, t, d2s(sess), 30)
     px = [r for r in prices if r[0] < d2s(sess)]
     if len(ms) < 8 or len(px) < 12 or not ms[-1][3]:
@@ -374,10 +450,13 @@ def features(t, sess, mood, prices, gap):
     comm = [m[2] for m in ms]
     base = statistics.mean(comm[-21:-1]) if len(comm) > 2 else comm[-1]
     base = max(base, 1)
-    ratio, ratio_prev = min(comm[-1] / base, 10.0), min(comm[-2] / base, 10.0)  # capped: thin history inflates ratios
+    # smoothed: +K on both sides so 3 comments against a base of 1 is not "3x buzz"
+    ratio, ratio_prev = min((comm[-1] + K) / (base + K), 10.0), min((comm[-2] + K) / (base + K), 10.0)
     accel = ratio - ratio_prev
-    s = ms[-1][1]
-    s_prev = next((m[1] for m in reversed(ms[:-1]) if m[1] is not None), s)
+    # mood from a handful of comments is noise: pull it toward neutral (half weight at H comments)
+    shrink = lambda m: None if m[1] is None else m[1] * m[2] / (m[2] + H)
+    s = shrink(ms[-1])
+    s_prev = next((shrink(m) for m in reversed(ms[:-1]) if m[1] is not None), s)
     closes = [r[4] for r in px]
     mom5 = closes[-1] / closes[-6] - 1
     mom_prev = closes[-2] / closes[-7] - 1
@@ -385,20 +464,20 @@ def features(t, sess, mood, prices, gap):
     ret1 = closes[-1] / closes[-2] - 1
     age = 0
     for c in reversed(comm):
-        if c / base > 1.4:
+        if (c + K) / (base + K) > 1.4:
             age += 1
         else:
             break
     fear = 0
     for m in reversed(ms):
-        if m[1] is not None and m[1] < -0.3:
+        if m[1] is not None and shrink(m) < -0.3:
             fear += 1
         else:
             break
     low3 = min(closes[-4:-1])
     rets = [closes[i] / closes[i - 1] - 1 for i in range(len(closes) - 20, len(closes))]
     dsd = statistics.pstdev(rets) or 0.02
-    lc = [math.log(max(c, 1)) for c in comm[-4:]]
+    lc = [math.log(c + K) for c in comm[-4:]]
     slope, slope_prev = lc[-1] - lc[-2], lc[-2] - lc[-3]
     priced = abs(mom5) / (dsd * math.sqrt(5))  # 5-day move in standard deviations
     div = s - math.tanh(mom5 / (dsd * math.sqrt(5)))
@@ -409,7 +488,11 @@ def features(t, sess, mood, prices, gap):
          "AAI": round(50 + 50 * math.tanh(math.log(max(ratio, 0.01)) + accel)), "CSD": round(50 + 50 * math.tanh(div)),
          "PEI": round(100 * exh), "exh": exh, "avg_vol": statistics.mean(r[5] for r in px[-20:]),
          "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2),
-         "rv": round(dsd * math.sqrt(252), 4)}
+         "rv": round(dsd * math.sqrt(252), 4), "thin": comm[-1] < CFG["min_comments"]}
+    rep = next_report(earn, sess)
+    f["earn"] = None
+    if rep and (rep - sess).days <= 45:
+        f["earn"] = {"date": d2s(rep), "sessions": sessions_before(sess, rep), "exit_by": d2s(last_session_before(rep))}
     f["state"] = state_of(f)
     f["phase"] = phase_of(f)
     return f
@@ -449,6 +532,10 @@ def state_of(f):
 
 def setups(f, thr=1.2):
     o = []
+    e = f.get("earn")
+    if (e and CFG["runup_sessions_min"] <= e["sessions"] <= CFG["runup_sessions_max"] and f["ratio"] >= thr
+            and f["buzz_slope"] > 0 and abs(f["s"]) > 0.15):
+        o.append(("EARNINGS RUN-UP", 1 if f["s"] > 0 else -1))
     if f["phase"] in ("Emergence", "Acceleration") and f["ratio"] >= thr and f["priced"] < 1.5:
         if f["s"] > 0.15 and f["vel"] >= 0: o.append(("FOMO", 1))
         elif f["s"] < -0.15 and f["vel"] <= 0: o.append(("FEAR CASCADE", -1))
@@ -463,13 +550,14 @@ def setups(f, thr=1.2):
 
 
 def evaluate(f):
-    su = setups(f)
+    su = [] if f["thin"] else setups(f)
     dirs = {d for _, d in su}
     ambig = len(dirs) > 1
     setup, direction = (su[0] if su and not ambig else (None, 0))
     score = 0
     if setup:
         extra = (f["exh"] if setup == "EXHAUSTION" else
+                 max(0, min(1, 0.5 + f["buzz_accel"])) if setup == "EARNINGS RUN-UP" else
                  max(0, min(1, 0.5 + f["buzz_accel"])) * max(0, 1 - f["priced"] / 1.5) if setup in ("FOMO", "FEAR CASCADE") else
                  min(1, abs(f["mom5"]) / 0.08 + 0.3))
         score = round(100 * max(0, min(1, 0.35 * min(1, abs(f["AAI"] - 50) / 50) + 0.25 * abs(f["s"]) + 0.2 * min(1, f["ratio"] / 3) + 0.2 * extra)))
@@ -478,7 +566,7 @@ def evaluate(f):
 
 
 # ---------------------------------------------------------------- signals
-def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
+def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
     universe = list(dict.fromkeys(CORE + [t.upper() for t in cfg.get("watchlist_extra", [])]))
     last_mood_day = max((d for d in mood if d < d2s(sess)), default=None)
     if last_mood_day:
@@ -494,7 +582,7 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
         gap = None
         if gap_known and qt.get("open") and qt.get("prevclose"):
             gap = num(qt["open"]) / num(qt["prevclose"]) - 1
-        f = features(t, sess, mood, prices, gap)
+        f = features(t, sess, mood, prices, gap, earn.get(t))
         if not f:
             continue
         if f["close"] < 5 or f["avg_vol"] < 1_000_000:
@@ -510,7 +598,11 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
     in_window = state == "open" and sess == NOW.date() and hm(cfg["entry_after"]) <= mins <= hm(cfg["entry_until"])
     for e in items[:10]:
         if e["setup"] and not e["ambig"] and e["score"] >= cfg["min_score"] - 10:
-            c, why = pick_contract(e["t"], e["dir"], cfg, sess, state == "open", e.get("last") or e["close"], e["rv"])
+            runup = e["setup"] == "EARNINGS RUN-UP"
+            if runup:
+                e["exit_by"] = e["earn"]["exit_by"]
+            c, why = pick_contract(e["t"], e["dir"], cfg, sess, state == "open", e.get("last") or e["close"], e["rv"],
+                                   s2d(e["earn"]["date"]) if runup else None)
             e["contract_note"] = why
             if c:
                 e["contract"], e["plan"] = c, plan(c, cfg)
@@ -518,7 +610,8 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known):
     for e in items:
         ok = e["setup"] and not e["ambig"]
         has_c = bool(e.get("plan") and e["plan"]["n"] > 0)
-        cheap = e.get("iv_rv") is None or e["iv_rv"] <= cfg["max_iv_rv"]
+        # options always get pricier before a report, so the IV/RV test doesn't apply to run-ups
+        cheap = e["setup"] == "EARNINGS RUN-UP" or e.get("iv_rv") is None or e["iv_rv"] <= cfg["max_iv_rv"]
         e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE") or e["priced"] < 1.5)),
                        "confirm": e["confirm"], "contract": has_c}
         has_c = has_c and e["checks"]["not_priced"]
@@ -570,12 +663,18 @@ def forward(cfg, items, ape, state, sess):
                     if p.get("armed") and p.get("heat") is not None and heat < p["heat"] * 0.9:
                         reason = reason or "Buzz peaked"
                     p["heat"] = heat if p.get("heat") is None else max(p["heat"], heat)
-                if not reason and held >= cfg["hold_minutes"]:
+                multi = bool(p.get("exit_by"))
+                if not reason and not multi and held >= cfg["hold_minutes"]:
                     reason = "Time limit"
-                if not reason and mins >= hm(cfg["flat_by"]):
-                    reason = "End of day"
-            elif state != "open" and p["opened"][:10] < today:
-                reason = "Market closed before exit"  # should not happen: positions are flat by the close
+                # runs come every 15 min, so close on the last run that can happen before flat_by
+                if not reason and mins + 15 > hm(cfg["flat_by"]) and (not multi or today >= p["exit_by"]):
+                    reason = "Before earnings" if multi else "End of day"
+            elif p.get("exit_by") and state != "open":
+                if today > p["exit_by"] or (today == p["exit_by"] and mins >= 960):
+                    reason = "Market closed before exit"  # a late run missed the planned exit: last bid seen
+                    bid = p.get("bid", p["entry"])
+            elif state != "open" and (p["opened"][:10] < today or mins >= 960):
+                reason = "Market closed before exit"  # a late run missed the close: exit at the last bid seen
                 bid = p.get("bid", p["entry"])
             if reason:
                 pnl = (bid - p["entry"]) * 100 * p["n"] - cfg["commission_per_contract"] * p["n"] * 2
@@ -593,12 +692,14 @@ def forward(cfg, items, ape, state, sess):
                 continue
             if len(fw["open"]) >= cfg["max_positions"] or len(done_today) >= cfg["max_trades_per_day"] or -realized >= cfg["max_daily_loss"]:
                 break
-            if any(p["t"] == e["t"] for p in done_today):
+            if any(p["t"] == e["t"] for p in done_today + fw["open"]):
                 continue
             c, pl = e["contract"], e["plan"]
             p = {"t": e["t"], "dir": e["dir"], "setup": e["setup"], "state": e["state"], "phase": e["phase"], "score": e["score"], "symbol": c["symbol"],
                  "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": pl["n"], "entry": c["ask"], "bid": c["bid"],
                  "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}
+            if e.get("exit_by"):
+                p["exit_by"] = e["exit_by"]
             fw["open"].append(p)
             done_today.append(p)
             log("forward: opened", p["t"], p["symbol"], p["n"], "@", p["entry"])
@@ -607,7 +708,7 @@ def forward(cfg, items, ape, state, sess):
 
 
 # ---------------------------------------------------------------- historical study (stock direction only)
-def research(cfg, mood):
+def research(cfg, mood, earn):
     days = sorted(mood)
     if len(days) < 40 or not TOKEN:
         return None
@@ -628,7 +729,7 @@ def research(cfg, mood):
         dates = [r[0] for r in prices]
         for i in range(12, len(prices)):
             D = dates[i]
-            f = features(t, s2d(D), mood, prices[:i], None)
+            f = features(t, s2d(D), mood, prices[:i], None, earn.get(t))
             if not f:
                 continue
             o, c, prev = prices[i][1], prices[i][4], prices[i - 1][4]
@@ -636,9 +737,14 @@ def research(cfg, mood):
             f["gap"] = gap
             e = evaluate(f)
             nxt = prices[i + 1][4] / c - 1 if i + 1 < len(prices) else None
+            hold = c / o - 1  # intraday setups: open to close
+            if e["setup"] == "EARNINGS RUN-UP":  # held from the open to the close of the session before the report
+                xb = f["earn"]["exit_by"]
+                j = max((k for k in range(i, len(prices)) if dates[k] <= xb), default=None)
+                hold = prices[j][4] / o - 1 if j is not None and dates[-1] >= xb else None
             rows.append({"d": D, "t": t, "phase": f["phase"], "s": f["s"], "setup": e["setup"] if not e["ambig"] else None, "dir": e["dir"], "confirm": e["confirm"],
                          "score": e["score"], "oc": c / o - 1, "cc": c / prev - 1, "next": nxt, "ret1": f["ret1"], "mom5": f["mom5"],
-                         "ratio": f["ratio"]})
+                         "ratio": f["ratio"], "hold": hold, "earn_s": f["earn"]["sessions"] if f["earn"] else None})
     if not rows:
         return None
     rows.sort(key=lambda r: r["d"])
@@ -658,9 +764,9 @@ def research(cfg, mood):
     result = {"generated": NOW.isoformat(timespec="minutes"), "cut": cut, "first": rows[0]["d"], "last": rows[-1]["d"],
               "tickers": len(px), "observations": len(rows), "setups": {}, "tests": {}}
     traded = [r for r in rows if r["setup"] and r["confirm"]]
-    result["setups"]["ALL (confirmed)"] = summarize(traded, "oc", lambda r: r["dir"])
-    for s in ("FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION", "RECOVERY", "EXHAUSTION", "DENIAL", "CAPITULATION"):
-        result["setups"][s] = summarize([r for r in traded if r["setup"] == s], "oc", lambda r: r["dir"])
+    result["setups"]["ALL (confirmed)"] = summarize(traded, "hold", lambda r: r["dir"])
+    for s in ("EARNINGS RUN-UP", "FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION", "RECOVERY", "EXHAUSTION", "DENIAL", "CAPITULATION"):
+        result["setups"][s] = summarize([r for r in traded if r["setup"] == s], "hold", lambda r: r["dir"])
     result["setups"]["Price momentum only"] = summarize([r for r in rows if abs(r["mom5"]) > 0.03], "oc", lambda r: sign(r["mom5"]))
     result["phases"] = {ph: summarize([r for r in rows if r["phase"] == ph and abs(r["s"]) > 0.15], "next", lambda r: sign(r["s"]))
                         for ph in PHASES}
@@ -668,6 +774,9 @@ def research(cfg, mood):
     result["tests"]["H-001 momentum only"] = summarize(rows, "cc", lambda r: sign(r["ret1"]))
     result["tests"]["H-002 momentum + buzz ≥ 1.25×"] = summarize([r for r in rows if r["ratio"] >= 1.25], "cc", lambda r: sign(r["ret1"]))
     result["tests"]["H-003 momentum + buzz ≥ 2×"] = summarize([r for r in rows if r["ratio"] >= 2.0], "cc", lambda r: sign(r["ret1"]))
+    near = lambda r: r["earn_s"] is not None and r["earn_s"] <= 10
+    result["tests"]["Setups, earnings ≤10 sessions away"] = summarize([r for r in traded if near(r)], "hold", lambda r: r["dir"])
+    result["tests"]["Setups, no earnings soon"] = summarize([r for r in traded if not near(r)], "hold", lambda r: r["dir"])
     return result
 
 
@@ -680,22 +789,31 @@ def main():
         save("config.json", DEFAULT_CFG)
     else:
         cfg.update({k: v for k, v in user_cfg.items() if k in DEFAULT_CFG})
+    CFG.update(cfg)
     state, sess, gap_known = market_clock()
     log(f"now {NOW:%Y-%m-%d %H:%M} ET · market {state} · session {sess} · tradier {'on' if TOKEN else 'off'}{' (sandbox)' if SANDBOX else ''}")
     mood = update_mood(load_mood())
     ape = collect_apewisdom()
     comm = collect_communities()
     update_buzz(ape, state)
-    items = build_signals(cfg, mood, ape, comm, state, sess, gap_known) if TOKEN else []
+    last_mood_day = max((d for d in mood if d < d2s(sess)), default=None)
+    universe = CORE + [t.upper() for t in cfg.get("watchlist_extra", [])] + (list(mood[last_mood_day]) if last_mood_day else [])
+    earn = update_earnings(universe)
+    items = build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn) if TOKEN else []
     fw = forward(cfg, items, ape, state, sess)
     save("forward.json", fw)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
+              "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
     save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
                           "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60]})
     res = load("research.json", None)
     if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
-        r = research(cfg, mood)
+        counts = {}
+        for d in mood:
+            for t in mood[d]:
+                counts[t] = counts.get(t, 0) + 1
+        r = research(cfg, mood, update_earnings([t for t, c in counts.items() if c >= 3] + CORE))
         if r:
             save("research.json", r)
             log("research: updated,", r["observations"], "observations")
