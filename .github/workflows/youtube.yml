@@ -1,0 +1,45 @@
+name: INRTIA YouTube chatter
+
+# Every 2 hours, around the clock. Uses the free YouTube Data API (about 400 of 10,000 daily units).
+# Needs the repository secret YOUTUBE_API_KEY (Settings -> Secrets and variables -> Actions).
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inrtia-youtube
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read YouTube
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/youtube_reader.py
+
+      - name: Save results
+        run: |
+          git config user.name "inrtia-bot"
+          git config user.email "inrtia-bot@users.noreply.github.com"
+          git add data/youtube
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "YouTube chatter $(date -u +%Y-%m-%dT%H:%MZ)"
+          # the other INRTIA jobs also push; retry on top of their commits
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed after 5 tries"; exit 1
