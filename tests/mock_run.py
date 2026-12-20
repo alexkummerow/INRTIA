@@ -141,6 +141,14 @@ def fake_get(url, headers=None, tries=3):
                              "ask": round(price * 1.015, 2), "open_interest": 5000, "volume": 900, "expiration_date": exp.isoformat(),
                              "greeks": {"delta": delta, "gamma": 0.01, "theta": -0.05, "vega": 0.1, "mid_iv": 0.5}})
         return {"options": {"option": opts}}
+    if path == "/beta/markets/fundamentals/calendars":
+        out = []
+        for t in q["symbols"].split(","):
+            first = dt.date(2025, 6, 2) + dt.timedelta(days=(TICKERS.index(t) * 5) % 91 if t in TICKERS else 30)
+            cal = [{"begin_date_time": (first + dt.timedelta(days=91 * k)).isoformat(), "event_type": 8, "event": f"{t} Quarterly Earnings"}
+                   for k in range(8)] + [{"begin_date_time": first.isoformat(), "event_type": 13, "event": f"{t} Earnings Conference Call"}]
+            out.append({"request": t, "type": "Symbol", "results": [{"type": "Company", "id": t, "tables": {"corporate_calendars": cal}}]})
+        return out
     raise RuntimeError("unmocked " + url)
 
 
@@ -181,3 +189,39 @@ print("files:", sorted(os.listdir(f"{WORK}/data")), os.listdir(f"{WORK}/data/moo
 print("sizes:", {f: os.path.getsize(f"{WORK}/data/{f}") for f in os.listdir(f"{WORK}/data") if f.endswith(".json")})
 item = next((i for i in sig["items"] if i.get("plan")), None)
 print("sample item:", json.dumps(item)[:700])
+
+
+# ---- earnings, chatter quality and multi-day holds
+earn = json.load(open(f"{WORK}/data/earnings.json"))
+print("earnings cached for", len(earn["dates"]), "tickers; e.g. NVDA", earn["dates"].get("NVDA", [])[:3])
+ru = [(i["t"], i["status"], i["earn"]) for i in sig["items"] if i.get("setup") == "EARNINGS RUN-UP"]
+print("run-up setups on Saturday:", ru[:4])
+print("thin items skipped:", sum(1 for i in sig["items"] if i.get("thin")), "of", len(sig["items"]))
+print("research run-up row:", res["setups"].get("EARNINGS RUN-UP"))
+print("research earnings tests:", {k: v["holdout"]["n"] for k, v in res["tests"].items() if "earnings" in k})
+
+# multi-day position: survives the close and the next morning, exits the session before the report
+fw = {"open": [{"t": "NVDA", "dir": 1, "setup": "EARNINGS RUN-UP", "symbol": "NVDA270115C00180000", "strike": 180, "type": "call",
+                "exp": "2027-01-15", "n": 1, "entry": 0.01, "bid": 0.01, "opened": "2026-12-14T10:00-05:00", "exit_by": "2026-12-16"}],
+      "closed": []}
+json.dump(fw, open(f"{WORK}/data/forward.json", "w"))
+m.CFG.update(m.DEFAULT_CFG, sl=0.999, tp=100000, mode="strict")   # unreachable target/stop: only the date rule can close it
+def fw_at(y, mo, d, h, mi):
+    now = dt.datetime(y, mo, d, h, mi, tzinfo=ET); NOW_HOLDER["now"] = now; m.NOW = now
+    state = "open" if 570 <= h * 60 + mi < 960 else "postmarket"
+    out = m.forward(m.CFG, [], {}, state, now.date())
+    json.dump(out, open(f"{WORK}/data/forward.json", "w"))
+    return out
+for when in [(2026, 12, 15, 15, 45), (2026, 12, 15, 17, 0), (2026, 12, 16, 10, 0)]:
+    out = fw_at(*when); print("multi-day", when[2], f"{when[3]}:{when[4]:02d}", "open" if out["open"] else "closed: " + out["closed"][-1]["reason"])
+out = fw_at(2026, 12, 16, 15, 45)
+print("multi-day 16 15:45", "open" if out["open"] else "closed: " + out["closed"][-1]["reason"])
+assert out["closed"] and out["closed"][-1]["reason"] == "Before earnings"
+# intraday position still closes at the last run before flat_by
+fw = {"open": [dict(fw["open"][0], exit_by=None, setup="FOMO", opened="2026-12-16T14:00-05:00")], "closed": []}
+fw["open"][0].pop("exit_by")
+json.dump(fw, open(f"{WORK}/data/forward.json", "w"))
+out = fw_at(2026, 12, 16, 15, 45)
+print("intraday 15:45", out["closed"][-1]["reason"] if out["closed"] else "still open")
+assert out["closed"] and out["closed"][-1]["reason"] == "End of day"
+print("ALL CHECKS PASSED")
