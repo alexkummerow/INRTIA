@@ -224,4 +224,26 @@ json.dump(fw, open(f"{WORK}/data/forward.json", "w"))
 out = fw_at(2026, 12, 16, 15, 45)
 print("intraday 15:45", out["closed"][-1]["reason"] if out["closed"] else "still open")
 assert out["closed"] and out["closed"][-1]["reason"] == "End of day"
+
+# ---- weekend and holiday chatter folds into the trading day before it
+fake = {"2026-12-11": {"ZZZ": [0.30, 10], "AAA": [0.0, 50]}, "2026-12-12": {"ZZZ": [0.10, 4], "AAA": [0.0, 2]},
+        "2026-12-13": {"ZZZ": [0.20, 6], "AAA": [0.0, 2]}, "2026-12-14": {"ZZZ": [0.0, 3], "AAA": [0.0, 40]}}
+m._mcache.clear()
+ser = m.mood_series(fake, "ZZZ", "2026-12-15")       # Tuesday's view: Fri bucket and Mon bucket
+print("buckets for Tuesday:", [(x[0], round(x[2], 1), x[3], round(x[4], 3)) for x in ser])
+assert [b for b, *_ in ser] == ["2026-12-11", "2026-12-14"] and ser[0][2] == 20, ser
+mon = m.mood_series(fake, "ZZZ", "2026-12-14")       # Monday's view: Fri+Sat+Sun only, no Monday data
+assert [b for b, *_ in mon] == ["2026-12-11"] and mon[0][2] == 20
+assert sorted(m.recent_tickers(fake, dt.date(2026, 12, 14))) == ["AAA", "ZZZ"]
+m.OPEN_DAYS["2026-12-25"] = "closed"                 # Christmas folds into Thursday the 24th
+m._mcache.clear()
+xmas = {"2026-12-24": {"ZZZ": [0.1, 5]}, "2026-12-25": {"ZZZ": [0.1, 7]}}
+assert [(x[0], x[2]) for x in m.mood_series(xmas, "ZZZ", "2026-12-28")] == [("2026-12-24", 12)]
+print("weekend and holiday folding OK")
+print("research weekday tests:", {k: v["holdout"]["n"] for k, v in res["tests"].items() if "day" in k})
+assert "Setups on Mondays" in res["tests"]
+mo = res["tests"]["Setups on Mondays"]; rest = res["tests"]["Setups, Tuesday to Friday"]
+n_mo = mo["discovery"]["n"] + mo["holdout"]["n"]; n_rest = rest["discovery"]["n"] + rest["holdout"]["n"]
+print(f"Monday share of setups: {n_mo / (n_mo + n_rest):.0%} (about 20% expected if Mondays aren't favoured)")
+assert n_mo / (n_mo + n_rest) < 0.3
 print("ALL CHECKS PASSED")
