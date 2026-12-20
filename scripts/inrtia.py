@@ -32,7 +32,7 @@ DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode"
                "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
                "entry_after": "09:45", "entry_until": "15:00", "flat_by": "15:50", "watchlist_extra": [],
                # chatter quality: setups need this many WSB comments; mood counts half at mood_half_at comments
-               "min_comments": 20, "mood_half_at": 20, "buzz_smooth": 10,
+               "min_comments": 6, "mood_half_at": 10, "buzz_smooth": 10,
                # earnings run-up: enter this many sessions before a report, always sell the session before it
                "runup_sessions_min": 2, "runup_sessions_max": 8}
 NOW = dt.datetime.now(ET)
@@ -147,6 +147,31 @@ def market_clock():
         while not is_open(sess):
             sess += dt.timedelta(days=1)
     return state, sess, state == "open" and sess == today
+
+
+def update_calendar(first_day):
+    """Tradier market calendar for every month since first_day, cached in data/calendar.json."""
+    cal = load("calendar.json", {})
+    months, d = [], dt.date(first_day.year, first_day.month, 1)
+    while d <= NOW.date() + dt.timedelta(days=40):
+        months.append(d)
+        d = (d + dt.timedelta(days=32)).replace(day=1)
+    changed = False
+    for m in months:
+        key = m.strftime("%Y-%m")
+        done = key in cal and (m.year, m.month) < (NOW.year, NOW.month)  # past months never change
+        if done or not TOKEN:
+            continue
+        r = tradier("/markets/calendar", month=f"{m.month:02d}", year=m.year)
+        days = aslist(((r or {}).get("calendar") or {}).get("days", {}).get("day"))
+        if days:
+            cal[key] = {x.get("date"): x.get("status") for x in days if x.get("date")}
+            changed = True
+    if changed:
+        save("calendar.json", cal)
+    for v in cal.values():
+        for k, st in v.items():
+            OPEN_DAYS.setdefault(k, st)
 
 
 # ---------------------------------------------------------------- Reddit sources
@@ -416,29 +441,66 @@ def next_report(dates, sess):
 _mcache = {}
 
 
+def session_on_or_before(d):
+    while not is_session(d):
+        d -= dt.timedelta(days=1)
+    return d
+
+
 def _mood_index(mood):
-    key = id(mood), len(mood)
+    """Groups stored mood days into buckets: each trading day plus the weekend/holiday days after it.
+    So Friday's bucket is Fri+Sat+Sun, and Monday's signal sees all chatter since Friday's session."""
+    key = id(mood), len(mood), len(OPEN_DAYS)
     if _mcache.get("key") != key:
         days = sorted(d for d in mood if mood[d])
-        stats = {d: (statistics.median(v[0] for v in mood[d].values()), min(v[1] for v in mood[d].values())) for d in days}
-        _mcache.update(key=key, days=days, stats=stats)
-    return _mcache["days"], _mcache["stats"]
+        stats = {d: (statistics.median(v[0] for v in mood[d].values()), min(v[1] for v in mood[d].values()),
+                     sum(v[1] for v in mood[d].values())) for d in days}
+        members = {}
+        for d in days:
+            members.setdefault(d2s(session_on_or_before(s2d(d))), []).append(d)
+        _mcache.update(key=key, days=days, stats=stats, buckets=sorted(members), members=members)
+    return _mcache["buckets"], _mcache["members"], _mcache["stats"]
+
+
+def recent_tickers(mood, sess):
+    """Tickers in the top 50 on any day of the latest bucket before the session (e.g. Fri, Sat or Sun)."""
+    buckets, members, _ = _mood_index(mood)
+    prior = [b for b in buckets if b < d2s(sess)]
+    if not prior:
+        return []
+    out = {}
+    for d in members[prior[-1]]:
+        if d < d2s(sess):
+            out.update(dict.fromkeys(mood[d]))
+    return list(out)
 
 
 def mood_series(mood, t, before, k=30):
-    """Last k stored days of (date, relative mood, comments, in_top50) for ticker t, dates < before."""
+    """Last k buckets of (session date, relative mood, comments, in_top50, share) for ticker t, using days < before.
+    A bucket adds up its days' comments; its mood is the comment-weighted average of the days it appeared.
+    share = the ticker's comments / all top-50 comments in the bucket, so a Fri+Sat+Sun bucket isn't "bigger"."""
     import bisect
-    days, stats = _mood_index(mood)
-    i = bisect.bisect_left(days, before)
+    buckets, members, stats = _mood_index(mood)
+    i = bisect.bisect_left(buckets, before)
     out = []
-    for d in reversed(days[max(0, i - k):i]):
-        day = mood[d]
-        med, floor_c = stats[d]
-        if t in day:
-            out.append((d, max(-1.0, min(1.0, (day[t][0] - med) / 0.15)), day[t][1], True))
-        else:
-            out.append((d, None, floor_c * 0.5, False))  # below the top 50: comments unknown, use half the cut-off
-    return out[::-1]
+    for b in buckets[max(0, i - k):i]:
+        comm, wsum, msum, seen, total = 0.0, 0.0, 0.0, False, 0.0
+        for d in members[b]:
+            if d >= before:
+                continue
+            med, floor_c, day_total = stats[d]
+            total += day_total
+            if t in mood[d]:
+                sc, c = mood[d][t]
+                rel = max(-1.0, min(1.0, (sc - med) / 0.15))
+                comm += c
+                wsum += max(c, 1)
+                msum += rel * max(c, 1)
+                seen = True
+            else:
+                comm += floor_c * 0.5  # below the top 50: comments unknown, use half the cut-off
+        out.append((b, msum / wsum if seen else None, comm, seen, comm / total if total else 0.0))
+    return out
 
 
 def features(t, sess, mood, prices, gap, earn=None):
@@ -447,7 +509,11 @@ def features(t, sess, mood, prices, gap, earn=None):
     px = [r for r in prices if r[0] < d2s(sess)]
     if len(ms) < 8 or len(px) < 12 or not ms[-1][3]:
         return None
-    comm = [m[2] for m in ms]
+    # buzz uses each bucket's share of all chatter, scaled to a typical bucket, so weekend-heavy Friday buckets
+    # and quiet holiday weeks don't distort it. Raw comments still decide how much the mood is trusted.
+    typical = statistics.median(m[2] / m[4] for m in ms if m[4] > 0) if any(m[4] > 0 for m in ms) else 1
+    comm = [m[4] * typical for m in ms]
+    raw_last = ms[-1][2]
     base = statistics.mean(comm[-21:-1]) if len(comm) > 2 else comm[-1]
     base = max(base, 1)
     # smoothed: +K on both sides so 3 comments against a base of 1 is not "3x buzz"
@@ -483,12 +549,12 @@ def features(t, sess, mood, prices, gap, earn=None):
     div = s - math.tanh(mom5 / (dsd * math.sqrt(5)))
     exh = max(0.0, min(1.0, abs(s) * min(age, 6) / 6 * (1.3 if accel < 0 else 0.6)))
     f = {"t": t, "s": round(s, 3), "vel": round(s - s_prev, 3), "ratio": round(ratio, 3), "accel": round(accel, 3),
-         "comments": int(comm[-1]), "mom5": round(mom5, 4), "mom_prev": round(mom_prev, 4), "mom10": round(mom10, 4),
+         "comments": int(raw_last), "mom5": round(mom5, 4), "mom_prev": round(mom_prev, 4), "mom10": round(mom10, 4),
          "ret1": round(ret1, 4), "age": age, "fear": fear, "close": closes[-1], "low3": low3, "gap": gap,
          "AAI": round(50 + 50 * math.tanh(math.log(max(ratio, 0.01)) + accel)), "CSD": round(50 + 50 * math.tanh(div)),
          "PEI": round(100 * exh), "exh": exh, "avg_vol": statistics.mean(r[5] for r in px[-20:]),
          "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2),
-         "rv": round(dsd * math.sqrt(252), 4), "thin": comm[-1] < CFG["min_comments"]}
+         "rv": round(dsd * math.sqrt(252), 4), "thin": raw_last < CFG["min_comments"]}
     rep = next_report(earn, sess)
     f["earn"] = None
     if rep and (rep - sess).days <= 45:
@@ -568,9 +634,7 @@ def evaluate(f):
 # ---------------------------------------------------------------- signals
 def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
     universe = list(dict.fromkeys(CORE + [t.upper() for t in cfg.get("watchlist_extra", [])]))
-    last_mood_day = max((d for d in mood if d < d2s(sess)), default=None)
-    if last_mood_day:
-        universe += [t for t in mood[last_mood_day] if t not in universe]
+    universe += [t for t in recent_tickers(mood, sess) if t not in universe]
     q = quotes(universe) if TOKEN else {}
     start = sess - dt.timedelta(days=60)
     items = []
@@ -700,6 +764,7 @@ def forward(cfg, items, ape, state, sess):
                  "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}
             if e.get("exit_by"):
                 p["exit_by"] = e["exit_by"]
+            p["weekday"] = NOW.strftime("%a")
             fw["open"].append(p)
             done_today.append(p)
             log("forward: opened", p["t"], p["symbol"], p["n"], "@", p["entry"])
@@ -744,7 +809,8 @@ def research(cfg, mood, earn):
                 hold = prices[j][4] / o - 1 if j is not None and dates[-1] >= xb else None
             rows.append({"d": D, "t": t, "phase": f["phase"], "s": f["s"], "setup": e["setup"] if not e["ambig"] else None, "dir": e["dir"], "confirm": e["confirm"],
                          "score": e["score"], "oc": c / o - 1, "cc": c / prev - 1, "next": nxt, "ret1": f["ret1"], "mom5": f["mom5"],
-                         "ratio": f["ratio"], "hold": hold, "earn_s": f["earn"]["sessions"] if f["earn"] else None})
+                         "ratio": f["ratio"], "hold": hold, "earn_s": f["earn"]["sessions"] if f["earn"] else None,
+                         "wd": s2d(D).weekday()})
     if not rows:
         return None
     rows.sort(key=lambda r: r["d"])
@@ -777,6 +843,8 @@ def research(cfg, mood, earn):
     near = lambda r: r["earn_s"] is not None and r["earn_s"] <= 10
     result["tests"]["Setups, earnings ≤10 sessions away"] = summarize([r for r in traded if near(r)], "hold", lambda r: r["dir"])
     result["tests"]["Setups, no earnings soon"] = summarize([r for r in traded if not near(r)], "hold", lambda r: r["dir"])
+    result["tests"]["Setups on Mondays"] = summarize([r for r in traded if r["wd"] == 0], "hold", lambda r: r["dir"])
+    result["tests"]["Setups, Tuesday to Friday"] = summarize([r for r in traded if r["wd"] != 0], "hold", lambda r: r["dir"])
     return result
 
 
@@ -793,11 +861,12 @@ def main():
     state, sess, gap_known = market_clock()
     log(f"now {NOW:%Y-%m-%d %H:%M} ET · market {state} · session {sess} · tradier {'on' if TOKEN else 'off'}{' (sandbox)' if SANDBOX else ''}")
     mood = update_mood(load_mood())
+    if mood:
+        update_calendar(s2d(min(mood)))
     ape = collect_apewisdom()
     comm = collect_communities()
     update_buzz(ape, state)
-    last_mood_day = max((d for d in mood if d < d2s(sess)), default=None)
-    universe = CORE + [t.upper() for t in cfg.get("watchlist_extra", [])] + (list(mood[last_mood_day]) if last_mood_day else [])
+    universe = CORE + [t.upper() for t in cfg.get("watchlist_extra", [])] + recent_tickers(mood, sess)
     earn = update_earnings(universe)
     items = build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn) if TOKEN else []
     fw = forward(cfg, items, ape, state, sess)
