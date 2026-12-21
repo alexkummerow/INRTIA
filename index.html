@@ -56,6 +56,12 @@ nav a.on{color:var(--ink);border-color:var(--gold)}
 .opp .sub{grid-column:2;font-size:13px;color:var(--mute)}
 .opp .meter{grid-column:2/4;height:2px;background:var(--line);margin-top:6px}.opp .meter i{display:block;height:100%;background:var(--gold)}
 .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tm-early{--tm:var(--up)}.tm-build{--tm:#8a6414}.tm-late{--tm:var(--dn)}.tm-none{--tm:var(--mute)}
+.pill.tm{background:var(--tm);color:#fff}.pill.tm.tm-none{background:var(--soft);color:var(--mute)}
+.opp.tmr{border-left:4px solid var(--tm);cursor:default}.opp.tmr:hover{border-color:var(--line);border-left-color:var(--tm)}
+.opp.tmr{grid-template-columns:minmax(0,1fr) auto}.opp .why{grid-column:1/-1;font-size:14px}.opp.tmr .sub{grid-column:1/-1}
+.mini{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:6px 0 2px}.mini i{height:4px;border-radius:2px;background:var(--line)}.mini i.past{background:color-mix(in srgb,var(--tm) 35%,var(--line))}.mini i.on{background:var(--tm)}
+.tkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 12px}.tkey span{display:flex;align-items:center;gap:6px}.tkey i{width:10px;height:10px;border-radius:50%;background:var(--tm)}
 .pill.go{background:var(--up);color:#fff}.pill.prep{background:var(--ink);color:var(--bg)}.pill.no{color:var(--mute);background:transparent}
 .panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(18px,3vw,30px);position:sticky;top:88px}
 @media(max-width:900px){.panel{position:static}}
@@ -88,7 +94,7 @@ ol.how{padding-left:20px}ol.how li{margin-bottom:10px}
 .facts .lbl{text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:600}
 @media(max-width:420px){.facts{gap:6px}.facts div{padding:8px}.facts b{font-size:17px}}
 .stage{margin-top:16px;font-size:14px}.stage .sbar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:6px}
-.stage .sbar i{display:block;height:4px;border-radius:2px;background:var(--line)}.stage .sbar i.past{background:#d8c9a8}.stage .sbar i.on{background:var(--gold)}
+.stage .sbar i{display:block;height:4px;border-radius:2px;background:var(--line)}.stage .sbar i.past{background:#d8c9a8}.stage .sbar i.on{background:var(--tm,var(--gold))}
 .raw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin-top:6px;font-size:13px;color:var(--mute)}.raw b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .chart{width:100%;height:auto;display:block;margin:6px 0 4px}
 code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
@@ -168,15 +174,40 @@ function risingElsewhere(shown){const have=new Set(shown.map(x=>x.t)),young=(BSK
  return`<div class="sec" style="margin-top:28px"><h3>Rising chatter elsewhere</h3><p class="note" style="margin:6px 0 10px">${young?'Most talked-about on Bluesky and YouTube while the baseline builds.':'Not in today\'s setups yet, but talked about far more than usual on Bluesky and YouTube.'}</p><div class="list">${rows.map(([t,c])=>{const r=crowdRead(t);
   return`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(t)}</span><span class="pill">${c.isNew?'New':c.ratio!=null?f2(c.ratio,1)+'×':c.n}</span><span class="sub">${c.n} mentions in 24h${r&&r.lean!=='none'?` · crowd buying ${r.lean}`:''}${r?.story?` · ${esc(r.story)}`:''}</span></div>`}).join('')}</div></div>`}
 
+/* ---------- timing: where a stock sits in the cycle. Display only, never changes a trade ----------
+   green  = Emergence, price hasn't made its move
+   amber  = Acceleration, price hasn't made its move
+   red    = Euphoria or Exhaustion, or priced in (same 1.5 cut-off and option-price limit the trade rules use) */
+const PRICED_IN=1.5,TURN=['EXHAUSTION','DENIAL','RECOVERY','CAPITULATION'];
+function timing(x){const T=(k,label,why)=>({k,label,why}),mv=x.mom5,move=mv==null?'':`${mv>0?'up':'down'} ${Math.abs(mv*100).toFixed(0)}% this week`;
+ if(x.setup&&!x.ambig&&TURN.includes(x.setup))return T('none','Reversal','Bets on the crowd turning, so late is the point');
+ if(x.phase==='Exhaustion')return T('late','Too late','Talk is already fading');
+ if(x.phase==='Euphoria')return T('late','Too late','Excitement is at its peak');
+ if(x.priced!=null&&x.priced>=PRICED_IN)return T('late','Priced in',`Price already ${move}, a big move for this stock`);
+ if(x.iv_rv!=null&&x.setup!=='EARNINGS RUN-UP'&&x.iv_rv>(SIG.config?.max_iv_rv??1.4))return T('late','Priced in','Options are already expensive');
+ if(x.phase==='Dormancy')return T('none','Quiet','Not enough talk yet');
+ if(x.priced==null)return T('none','No price data','Talk is rising, but the price move isn\'t known');
+ const calm=(Math.abs(mv)<0.02?'price has barely moved':`price ${move}, normal for this stock`)+(x.iv_rv==null?'':x.iv_rv<1?', options cheap':', options fairly priced');
+ return x.phase==='Emergence'?T('early','Early',`Talk is just starting, ${calm}`):T('build','Building',`Talk is speeding up, ${calm}`)}
+const TMO={early:0,build:1,none:2,late:3};
+const tmPill=x=>{const m=timing(x);return`<span class="pill tm tm-${m.k}">${m.label}</span>`};
 const LEAN={upbeat:'mood upbeat',fearful:'mood fearful',mixed:'mood mixed'};
-function whispersSec(){const w=SIG.whispers||[],st=SIG.whisper_stats||{},need=SIG.config?.min_comments??10;
- if(!w.length&&!st.tracked)return'';
- const rows=w.map(x=>{const c=chatter(x.t),r=crowdRead(x.t),bits=[`${x.comments} comments, was ${x.prev}`,LEAN[x.lean]||''];
-  if(c&&c.n)bits.push(`${c.n} mentions on Bluesky and YouTube`);if(r&&r.lean!=='none')bits.push(`crowd buying ${r.lean}`);if(r?.story)bits.push(esc(r.story));
-  if(x.since&&x.since!==SIG.session)bits.push(`whispering since ${dTxt(x.since,{month:'short',day:'numeric'})}`);
-  return`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(x.t)}</span><span class="pill">${x.comments} of ${need}</span><span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}).join('');
- const track=st.graduated?`<p class="note">So far ${st.graduated} of ${st.tracked} whispers became conversations${st.avg_days!=null?`, after about ${st.avg_days} days`:''}; ${st.became_signal} of those had a trade setup.`:st.tracked?`<p class="note">${st.tracked} whisper${st.tracked>1?'s':''} tracked so far; none has reached ${need} comments yet.</p>`:'';
- return`<div class="sec" style="margin-top:28px"><h3>Whispers</h3><p class="note" style="margin:6px 0 10px">Chatter is climbing but still under ${need} comments: too little to trade, worth watching. If one reaches ${need}, INRTIA reads it for real and your phone gets an alert.</p>${rows?`<div class="list">${rows}</div>`:'<p class="note">No whispers right now.</p>'}${track}</div>`}
+const leanOf=x=>x.lean||(x.mood_raw==null||Math.abs(x.mood_raw)<0.15?'mixed':x.mood_raw>0?'upbeat':'fearful');
+function crowdRows(skip){const items=SIG.items||[],need=SIG.config?.min_comments??10,wh=new Map((SIG.whispers||[]).map(w=>[w.t,w])),have=new Set(items.map(i=>i.t));
+ const all=[...items,...[...wh.values()].filter(w=>!have.has(w.t)).map(w=>({...w,comments_prev:w.prev}))].map(x=>({...(SIG.timing?.[x.t]||{}),...x,iv_rv:x.iv_rv??SIG.timing?.[x.t]?.iv_rv,mom5:x.mom5??SIG.timing?.[x.t]?.mom5,priced:x.priced??SIG.timing?.[x.t]?.priced})).filter(x=>!skip.has(x.t)&&x.phase!=='Dormancy');
+ const byT=(a,b)=>TMO[timing(a).k]-TMO[timing(b).k]||b.comments-a.comments;
+ return{need,wh,whisper:all.filter(x=>x.comments>=3&&x.comments<need&&x.comments>(x.comments_prev??0)).sort(byT),loud:all.filter(x=>x.comments>=need).sort(byT)}}
+function crowdRow(x,wh){const m=timing(x),pi=PHASES.indexOf(x.phase),c=chatter(x.t),r=crowdRead(x.t),w=wh.get(x.t);
+ const bits=[`Reddit ${x.comments}, was ${x.comments_prev??0}`,c?.bsky?`Bluesky ${c.bsky}`:'',c?.yt?`YouTube ${c.yt}`:'',LEAN[leanOf(x)],r&&r.lean!=='none'?`crowd buying ${r.lean}`:'',r?.story?esc(r.story):'',w?.since&&w.since!==SIG.session?`since ${dTxt(w.since,{month:'short',day:'numeric'})}`:''];
+ return`<div class="opp tmr tm-${m.k}"><span class="nm">${esc(x.t)}<small class="mute">${esc(x.phase)}</small></span>${tmPill(x)}<span class="mini" role="img" aria-label="Stage ${pi+1} of 5, ${esc(x.phase)}">${PHASES.map((_,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</span><span class="why">${m.why}</span><span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}
+function whispersSec(active=[]){const st=SIG.whisper_stats||{},{need,wh,whisper,loud}=crowdRows(new Set(active.map(x=>x.t)));
+ if(!whisper.length&&!loud.length&&!st.tracked)return'';
+ const track=st.graduated?`<p class="note">So far ${st.graduated} of ${st.tracked} whispers became conversations${st.avg_days!=null?`, after about ${st.avg_days} days`:''}; ${st.became_signal} of those had a trade setup.</p>`:st.tracked?`<p class="note">${st.tracked} whisper${st.tracked>1?'s':''} tracked so far; none has reached ${need} comments yet.</p>`:'';
+ return`<div class="sec" style="margin-top:28px"><h3>Whispers</h3><p class="note" style="margin:6px 0 10px">Chatter climbing but still under ${need} Reddit comments. Green means early, not buy: this little talk can be noise.</p>
+ <div class="tkey"><span class="tm-early"><i></i>Early</span><span class="tm-build"><i></i>Building</span><span class="tm-late"><i></i>Too late or priced in</span></div>
+ ${whisper.length?`<div class="list">${whisper.map(x=>crowdRow(x,wh)).join('')}</div>`:'<p class="note">No whispers right now.</p>'}${track}</div>
+ ${loud.length?`<div class="sec" style="margin-top:28px"><h3>Already a conversation</h3><p class="note" style="margin:6px 0 10px">${need} or more Reddit comments, but no trade setup.</p><div class="list">${loud.map(x=>crowdRow(x,wh)).join('')}</div></div>`:''}`}
+const crowdShown=()=>{const c=crowdRows(new Set());return[...c.whisper,...c.loud]};
 
 /* ---------- plain-language summary ---------- */
 const STAGE={Dormancy:'quiet, little talk',Emergence:'talk is starting',Acceleration:'talk is speeding up',Euphoria:'peak excitement',Exhaustion:'talk is fading'};
@@ -214,10 +245,10 @@ function renderToday(){
  if(!SIG.status?.tradier){$('#t-body').innerHTML=`<div class="empty">Waiting for price data.</div>`;return}
  const active=items.filter(x=>x.status!=='skip').sort((a,b)=>(ORDER[a.status]??3)-(ORDER[b.status]??3)||b.score-a.score);
  const list=showAll?active:active.slice(0,5),skipped=items.length-active.length;
- if(!active.length){$('#t-body').innerHTML=`<div class="empty">Nothing passes the checks right now. ${skipped} tickers looked at and skipped.</div>${whispersSec()}${risingElsewhere(SIG.whispers||[])}`;return}
+ if(!active.length){$('#t-body').innerHTML=`<div class="empty">Nothing passes the checks right now. ${skipped} tickers looked at and skipped.</div>${whispersSec()}${risingElsewhere(crowdShown())}`;return}
  if(!sel||!active.find(x=>x.t===sel))sel=active[0].t;
- $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${{go:'Buy',prep:'Prepare',wait:'Wait'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))}${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
- ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${whispersSec()}${risingElsewhere([...active,...(SIG.whispers||[])])}</div><div class="panel" id="t-panel"></div></div>`;
+ $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${{go:'Buy',prep:'Prepare',wait:'Wait'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))} · <b class="tm-${timing(x).k}" style="color:var(--tm)">${timing(x).label}</b>${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
+ ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${whispersSec(active)}${risingElsewhere([...active,...crowdShown()])}</div><div class="panel" id="t-panel"></div></div>`;
  const mb=$('#t-more');if(mb)mb.onclick=()=>{showAll=!showAll;renderToday()};
  renderPanel()}
 function renderPanel(){const cfg=SIG.config,x=(SIG.items||[]).find(i=>i.t===sel);if(!x)return;const c=x.contract,p=c&&(x.plan||planOf(c,cfg)),put=x.dir<0,ok=x.status==='go',pi=PHASES.indexOf(x.phase),ck=x.checks||{};
@@ -229,7 +260,7 @@ function renderPanel(){const cfg=SIG.config,x=(SIG.items||[]).find(i=>i.t===sel)
   [ck.confirm??null,'Opening move agrees',ck.confirm==null?`checked after the open`:x.gap!=null?`opened ${pct(x.gap,1)}`:''],[ck.contract,'Easy to trade',x.contract?.estimated?'price estimated':'busy contract, tight spread']];
  let h=`<div class="stp"><b>1</b><div><h2 style="margin-top:0">${esc(x.t)} ${x.dir>0?'<span class="up">Call</span>':x.dir<0?'<span class="dn">Put</span>':''} <span class="pill ${ok?'go':x.status==='prep'?'prep':''}" style="vertical-align:middle;font-family:Inter,sans-serif">${{go:'Buy',prep:'Prepare',wait:'Wait',skip:'Skip'}[x.status]}</span></h2>
  <p class="lead">${esc(summary(x))}</p>${facts(x,cfg)}${clash(x)}
- <div class="stage" aria-label="Crowd cycle stage"><div class="sbar">${PHASES.map((ph,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</div>Stage ${pi+1} of 5 · <b>${esc(x.phase)}</b> <span class="mute">· ${STAGE[x.phase]||''}</span></div>
+ <div class="stage tm-${timing(x).k}" aria-label="Crowd cycle stage"><div class="sbar">${PHASES.map((ph,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</div>Stage ${pi+1} of 5 · <b>${esc(x.phase)}</b> <span class="mute">· ${STAGE[x.phase]||''}</span><div style="margin-top:8px">${tmPill(x)} <span class="mute">${timing(x).why}</span></div></div>
  ${x.earn?`<p class="note" style="margin:8px 0 0">${earnTxt(x.earn)}</p>`:''}</div></div>`;
  h+=`<div class="stp${x.setup?'':' off'}"><b>2</b><div><h3>Checks</h3><div class="chk">${checks.map(([v,t,n])=>`<div><span class="dot${v===true?'':v==null?' p':' x'}"></span>${t}<small>${esc(n??'')}</small></div>`).join('')}</div></div></div>`;
  if(c&&p&&p.n>0){const ord=`BUY TO OPEN ${p.n} ${x.t} ${dOf(c.exp).toLocaleDateString('en-US')} ${c.strike} ${put?'PUT':'CALL'} LIMIT ${f2(p.entry)} DAY`;
