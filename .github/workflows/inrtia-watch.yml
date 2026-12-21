@@ -28,4 +28,14 @@ jobs:
         env:
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
           TRADIER_ENV: ${{ vars.TRADIER_ENV }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/watch.py
+      - name: Phone alert if this job failed
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl -s -H "Title: INRTIA job failed" -H "Priority: 4" -H "Tags: warning" \
+              -d "${{ github.workflow }} failed. Open the Actions tab for details." "https://ntfy.sh/$NTFY_TOPIC" || true
+          fi
