@@ -168,6 +168,16 @@ function risingElsewhere(shown){const have=new Set(shown.map(x=>x.t)),young=(BSK
  return`<div class="sec" style="margin-top:28px"><h3>Rising chatter elsewhere</h3><p class="note" style="margin:6px 0 10px">${young?'Most talked-about on Bluesky and YouTube while the baseline builds.':'Not in today\'s setups yet, but talked about far more than usual on Bluesky and YouTube.'}</p><div class="list">${rows.map(([t,c])=>{const r=crowdRead(t);
   return`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(t)}</span><span class="pill">${c.isNew?'New':c.ratio!=null?f2(c.ratio,1)+'×':c.n}</span><span class="sub">${c.n} mentions in 24h${r&&r.lean!=='none'?` · crowd buying ${r.lean}`:''}${r?.story?` · ${esc(r.story)}`:''}</span></div>`}).join('')}</div></div>`}
 
+const LEAN={upbeat:'mood upbeat',fearful:'mood fearful',mixed:'mood mixed'};
+function whispersSec(){const w=SIG.whispers||[],st=SIG.whisper_stats||{},need=SIG.config?.min_comments??10;
+ if(!w.length&&!st.tracked)return'';
+ const rows=w.map(x=>{const c=chatter(x.t),r=crowdRead(x.t),bits=[`${x.comments} comments, was ${x.prev}`,LEAN[x.lean]||''];
+  if(c&&c.n)bits.push(`${c.n} mentions on Bluesky and YouTube`);if(r&&r.lean!=='none')bits.push(`crowd buying ${r.lean}`);if(r?.story)bits.push(esc(r.story));
+  if(x.since&&x.since!==SIG.session)bits.push(`whispering since ${dTxt(x.since,{month:'short',day:'numeric'})}`);
+  return`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(x.t)}</span><span class="pill">${x.comments} of ${need}</span><span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}).join('');
+ const track=st.graduated?`<p class="note">So far ${st.graduated} of ${st.tracked} whispers became conversations${st.avg_days!=null?`, after about ${st.avg_days} days`:''}; ${st.became_signal} of those had a trade setup.`:st.tracked?`<p class="note">${st.tracked} whisper${st.tracked>1?'s':''} tracked so far; none has reached ${need} comments yet.</p>`:'';
+ return`<div class="sec" style="margin-top:28px"><h3>Whispers</h3><p class="note" style="margin:6px 0 10px">Chatter is climbing but still under ${need} comments: too little to trade, worth watching. If one reaches ${need}, INRTIA reads it for real and your phone gets an alert.</p>${rows?`<div class="list">${rows}</div>`:'<p class="note">No whispers right now.</p>'}${track}</div>`}
+
 /* ---------- plain-language summary ---------- */
 const STAGE={Dormancy:'quiet, little talk',Emergence:'talk is starting',Acceleration:'talk is speeding up',Euphoria:'peak excitement',Exhaustion:'talk is fading'};
 function summary(x){if(x.ambig)return'The signals point both ways, so this one is a skip.';if(x.thin)return`Only ${x.comments} comments in the WallStreetBets sample. Too little chatter to trust.`;
@@ -204,10 +214,10 @@ function renderToday(){
  if(!SIG.status?.tradier){$('#t-body').innerHTML=`<div class="empty">Waiting for price data.</div>`;return}
  const active=items.filter(x=>x.status!=='skip').sort((a,b)=>(ORDER[a.status]??3)-(ORDER[b.status]??3)||b.score-a.score);
  const list=showAll?active:active.slice(0,5),skipped=items.length-active.length;
- if(!active.length){$('#t-body').innerHTML=`<div class="empty">Nothing passes the checks right now. ${skipped} tickers looked at and skipped.</div>${risingElsewhere([])}`;return}
+ if(!active.length){$('#t-body').innerHTML=`<div class="empty">Nothing passes the checks right now. ${skipped} tickers looked at and skipped.</div>${whispersSec()}${risingElsewhere(SIG.whispers||[])}`;return}
  if(!sel||!active.find(x=>x.t===sel))sel=active[0].t;
  $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${{go:'Buy',prep:'Prepare',wait:'Wait'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))}${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
- ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${risingElsewhere(active)}</div><div class="panel" id="t-panel"></div></div>`;
+ ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${whispersSec()}${risingElsewhere([...active,...(SIG.whispers||[])])}</div><div class="panel" id="t-panel"></div></div>`;
  const mb=$('#t-more');if(mb)mb.onclick=()=>{showAll=!showAll;renderToday()};
  renderPanel()}
 function renderPanel(){const cfg=SIG.config,x=(SIG.items||[]).find(i=>i.t===sel);if(!x)return;const c=x.contract,p=c&&(x.plan||planOf(c,cfg)),put=x.dir<0,ok=x.status==='go',pi=PHASES.indexOf(x.phase),ck=x.checks||{};
