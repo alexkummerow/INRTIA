@@ -367,7 +367,7 @@ def pick_contract(t, direction, cfg, sess, live, spot=None, rv=None, exp_after=N
 
 def plan(c, cfg):
     entry = c["ask"]
-    n = int(cfg["size"] // (entry * 100)) if entry > 0 else 0
+    n = max(1, int(cfg["size"] // (entry * 100))) if entry > 0 else 0   # at least 1 contract
     cost = entry * 100 * n
     comm = cfg["commission_per_contract"] * n * 2
     return {"n": n, "entry": round(entry, 2), "cost": round(cost, 2), "tp": round(entry * (1 + cfg["tp"]), 2),
@@ -695,7 +695,8 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
 
 
 # ---------------------------------------------------------------- forward paper test
-def forward(cfg, items, ape, state, sess):
+def forward(cfg, items, ape, state, sess, step=15):
+    """Paper trading. step = minutes until the next check (15 for the main job, 1 for the watcher)."""
     fw = load("forward.json", {"open": [], "closed": []})
     if not TOKEN:
         return fw
@@ -730,8 +731,8 @@ def forward(cfg, items, ape, state, sess):
                 multi = bool(p.get("exit_by"))
                 if not reason and not multi and held >= cfg["hold_minutes"]:
                     reason = "Time limit"
-                # runs come every 15 min, so close on the last run that can happen before flat_by
-                if not reason and mins + 15 > hm(cfg["flat_by"]) and (not multi or today >= p["exit_by"]):
+                # close on the last check that can happen before flat_by
+                if not reason and mins + step > hm(cfg["flat_by"]) and (not multi or today >= p["exit_by"]):
                     reason = "Before earnings" if multi else "End of day"
             elif p.get("exit_by") and state != "open":
                 if today > p["exit_by"] or (today == p["exit_by"] and mins >= 960):
@@ -758,9 +759,18 @@ def forward(cfg, items, ape, state, sess):
                 break
             if any(p["t"] == e["t"] for p in done_today + fw["open"]):
                 continue
-            c, pl = e["contract"], e["plan"]
+            c = e["contract"]
+            # buy at the live ask right now, not the price from the last signal run
+            lq = quotes([c["symbol"]]).get(c["symbol"]) or {}
+            ask, bid = num(lq.get("ask"), None), num(lq.get("bid"), None)
+            if not ask or ask <= 0:
+                ask, bid = c["ask"], c["bid"]
+            if bid and ask and (ask - bid) / ask > cfg["max_spread"] * 1.5:
+                log("forward: skipped", e["t"], "spread too wide at entry")
+                continue
+            n = max(1, int(cfg["size"] // (ask * 100)))   # at least 1 contract: the test measures % return, not dollars
             p = {"t": e["t"], "dir": e["dir"], "setup": e["setup"], "state": e["state"], "phase": e["phase"], "score": e["score"], "symbol": c["symbol"],
-                 "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": pl["n"], "entry": c["ask"], "bid": c["bid"],
+                 "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": n, "entry": ask, "bid": bid if bid is not None else c["bid"],
                  "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}
             if e.get("exit_by"):
                 p["exit_by"] = e["exit_by"]
@@ -869,8 +879,11 @@ def main():
     universe = CORE + [t.upper() for t in cfg.get("watchlist_extra", [])] + recent_tickers(mood, sess)
     earn = update_earnings(universe)
     items = build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn) if TOKEN else []
-    fw = forward(cfg, items, ape, state, sess)
-    save("forward.json", fw)
+    if os.environ.get("WATCHER_ACTIVE") == "1":
+        log("paper trading: the 1-minute watcher is running, so it handles trades")
+    else:
+        fw = forward(cfg, items, ape, state, sess)
+        save("forward.json", fw)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}

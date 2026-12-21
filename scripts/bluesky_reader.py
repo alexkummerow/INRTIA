@@ -27,6 +27,10 @@ from pathlib import Path
 
 from websockets.asyncio.client import connect
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import crowd_reader  # noqa: E402  (AI reading of what people say; optional)
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "bluesky"
 HIST = OUT / "history"
@@ -75,6 +79,7 @@ def cashtags(record):
 class Window:
     """Counts for the stretch of posts read in this run."""
     def __init__(self):
+        self.sampler = crowd_reader.Sampler()
         self.posts = 0
         self.tagged = 0
         self.mentions = defaultdict(int)
@@ -97,6 +102,7 @@ class Window:
         # authors are kept only as a short hash, only for counting distinct people
         who = hashlib.sha1((ev.get("did") or "").encode()).hexdigest()[:12]
         for t in tags:
+            self.sampler.add(t, text)
             self.mentions[t] += 1
             self.authors[t].add(who)
             self.bull[t] += bull
@@ -220,7 +226,10 @@ def main():
 
     save_window(cursor, end, win)
     state_file.write_text(json.dumps({"cursor_us": end, "updated": iso(end)}, indent=1))
+    crowd_reader.read(win.sampler, OUT, datetime.fromtimestamp(end / 1e6, timezone.utc), min_posts=3,
+                      only=crowd_reader.known_stocks(ROOT / "data"))
     latest = rollup(datetime.now(timezone.utc))
+    latest["reading"] = crowd_reader.rollup(OUT, datetime.now(timezone.utc))
     (OUT / "latest.json").write_text(json.dumps(latest, separators=(",", ":")))
     top = ", ".join(f"${t} {v['m24h']}" for t, v in list(latest["tickers"].items())[:10])
     print(f"scanned {win.posts} posts, {win.tagged} with cashtags, {len(win.mentions)} tickers. 24h top: {top}")

@@ -61,6 +61,10 @@ CAPS = re.compile(r"(?<![\w$])([A-Z]{2,5})(?![\w])")
 
 units_used = {"units": 0, "searches": 0}
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import crowd_reader  # noqa: E402  (AI reading of what people say; optional)
+SAMPLER = crowd_reader.Sampler()
+
 
 class QuotaOut(Exception):
     pass
@@ -144,8 +148,9 @@ def find_new_videos(since, known):
             vid = (it.get("id") or {}).get("videoId")
             sn = it.get("snippet") or {}
             if vid and vid not in found:
-                found[vid] = {"published": sn.get("publishedAt", ""),
-                              "tickers": sorted(tickers_in(f"{sn.get('title', '')} {sn.get('description', '')}", known))}
+                text = f"{sn.get('title', '')} {sn.get('description', '')}"
+                found[vid] = {"published": sn.get("publishedAt", ""), "tickers": sorted(tickers_in(text, known)),
+                              "title": sn.get("title", "")[:200]}
     return found
 
 
@@ -170,6 +175,7 @@ def new_comments(vid, since, known, counts):
         n += 1
         for t in tickers_in(c.get("textDisplay", ""), known):
             counts[t]["comments"] += 1
+            SAMPLER.add(t, c.get("textDisplay", ""))
     return n
 
 
@@ -237,6 +243,7 @@ def main():
     sf = OUT / "state.json"
     state = json.loads(sf.read_text()) if sf.exists() else {}
     since = parse(state["last_run"]) if state.get("last_run") else now - timedelta(hours=FIRST_RUN_LOOKBACK_H)
+    SAMPLER.__init__()   # fresh sample of post text each run (memory only)
     known = known_tickers()
     follow = {v: d for v, d in state.get("videos", {}).items() if parse(d["published"]) > now - timedelta(hours=FOLLOW_HOURS)}
     counts = defaultdict(lambda: {"videos": 0, "comments": 0})
@@ -250,6 +257,8 @@ def main():
                 stats["new_videos"] += 1
                 for t in d["tickers"]:
                     counts[t]["videos"] += 1
+                    SAMPLER.add(t, "[video title] " + d.get("title", ""))
+                d.pop("title", None)   # titles are only read, never saved
                 follow[vid] = d
         stats["followed"] = len(follow)
         views = views_of(list(follow))
@@ -260,7 +269,9 @@ def main():
     save_window(since, now, stats, counts)
     # if the searches didn't finish (quota), keep the old start so the next run covers this window again
     sf.write_text(json.dumps({"last_run": iso(now if searched else since), "videos": follow}, indent=1))
+    crowd_reader.read(SAMPLER, OUT, now, min_posts=3)
     latest = rollup(now)
+    latest["reading"] = crowd_reader.rollup(OUT, now)
     (OUT / "latest.json").write_text(json.dumps(latest, separators=(",", ":")))
     top = ", ".join(f"{t} {v['m24h']}" for t, v in list(latest["tickers"].items())[:10])
     print(f"{stats['new_videos']} new videos, {stats['followed']} followed, {stats['comments']} new comments, "
