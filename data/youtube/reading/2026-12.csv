@@ -1,0 +1,5 @@
+end,ticker,n,mood,calls,puts,fear,excitement,lean,story
+2026-12-21T09:05:22Z,MU,6,0.2,0,0,0.2,0.3,none,"Earnings beat, stock fell"
+2026-12-21T09:05:22Z,NVDA,5,0.1,0.4,0.2,0.4,0.2,calls,"AI bubble fears, OpenAI IPO"
+2026-12-21T09:05:22Z,AVGO,4,0.2,0.25,0,0.35,0.15,calls,"AI chip selloff, bubble fears"
+2026-12-21T09:05:22Z,AMD,4,0.3,0.25,0,0.25,0.25,calls,Record data center revenue
