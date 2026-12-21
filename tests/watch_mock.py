@@ -25,6 +25,7 @@ def set_clock(t):
 # 1) main job at 10:00 builds signals; the watcher is "running", so main must not trade
 set_clock(CLOCK["t"])
 os.environ["WATCHER_ACTIVE"] = "1"
+os.environ["INRTIA_ENGINE"] = "0"   # the engine itself is tested in engine_mock.py
 m.save("forward.json", {"open": [], "closed": []})
 with contextlib.redirect_stdout(buf):
     m.main()
