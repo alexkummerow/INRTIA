@@ -1,0 +1,31 @@
+name: INRTIA 1-minute watcher
+
+# Checks paper trades every minute during market hours. GitHub caps one job at 6 hours, so this is
+# scheduled hourly; while one watcher runs, the next waits in line and takes over when it ends.
+# Outside market hours a run exits in seconds.
+on:
+  schedule:
+    - cron: "35 13-20 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inrtia-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Watch paper trades every minute
+        env:
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+          TRADIER_ENV: ${{ vars.TRADIER_ENV }}
+        run: python scripts/watch.py

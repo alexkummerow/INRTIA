@@ -29,6 +29,8 @@ jobs:
         run: pip install "websockets>=13,<18"
 
       - name: Read Bluesky
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/bluesky_reader.py
 
       - name: Save results

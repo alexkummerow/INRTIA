@@ -28,6 +28,7 @@ jobs:
       - name: Read YouTube
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/youtube_reader.py
 
       - name: Save results

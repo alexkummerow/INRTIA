@@ -7,6 +7,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: inrtia
   cancel-in-progress: false
@@ -19,8 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Is the 1-minute watcher running?
+        id: watcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "${{ github.repository }}" --workflow inrtia-watch.yml --status in_progress --json databaseId --jq length 2>/dev/null || echo 0)
+          if [ "${n:-0}" -gt 0 ] 2>/dev/null; then echo "active=1" >> "$GITHUB_OUTPUT"; else echo "active=0" >> "$GITHUB_OUTPUT"; fi
       - name: Collect, score and paper-test
         env:
+          WATCHER_ACTIVE: ${{ steps.watcher.outputs.active }}
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
           TRADIER_ENV: ${{ vars.TRADIER_ENV }}
         run: python scripts/inrtia.py
