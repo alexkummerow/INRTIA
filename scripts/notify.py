@@ -106,18 +106,40 @@ def trade_events(before, after, seen=None):
     return seen
 
 
-def briefing(items, session):
+def _whisper_line(whispers):
+    if not whispers:
+        return ""
+    return "\nWhispers: " + ", ".join(f"{w['t']} ({w['comments']}, was {w['prev']})" for w in whispers[:4])
+
+
+def briefing(items, session, whispers=None):
     watch = [i for i in items if i.get("status") in ("go", "prep")]
     if not watch:
-        return send(f"INRTIA {session}: nothing to watch", "No setups passed the checks for today's session.", priority=2,
-                    tags="sleeping")
+        return send(f"INRTIA {session}: nothing to watch", "No setups passed the checks for today's session." +
+                    _whisper_line(whispers), priority=2, tags="sleeping")
     lines = []
     for i in watch[:8]:
         kind = "Call" if i["dir"] > 0 else "Put"
         cr = crowd(i["t"])
         lines.append(f"{i['t']} {kind} · {nice(i.get('setup'))} · score {i.get('score')}" + (f"\n   {cr}" if cr else ""))
     more = f"\n+{len(watch) - 8} more" if len(watch) > 8 else ""
-    return send(f"INRTIA {session}: {len(watch)} to watch", "\n".join(lines) + more, priority=3, tags="sunrise")
+    return send(f"INRTIA {session}: {len(watch)} to watch", "\n".join(lines) + more + _whisper_line(whispers),
+                priority=3, tags="sunrise")
+
+
+def graduated(e, need):
+    """A whisper reached the comment minimum: it's a conversation now, and INRTIA reads it for real."""
+    days = e.get("days", 0)
+    since = "today" if not days else f"{days} day{'s' if days != 1 else ''} ago"
+    if e.get("setup"):
+        kind = "Call" if (e.get("dir") or 0) > 0 else "Put"
+        state = {"go": "ready to buy", "prep": "set for the open", "wait": "waiting on its checks"}.get(e.get("status"), "")
+        what = f"Setup: {nice(e['setup'])} {kind}" + (f", {state}" if state else "")
+    else:
+        what = "No trade setup yet. Keep watching."
+    return send(f"{e['t']}: whisper became a conversation",
+                f"{e.get('comments', need)} comments (minimum {need}). First whispered {since}.\n{what}",
+                priority=3, tags="loudspeaker", view="today")
 
 
 def recap(closed_today, still_open):

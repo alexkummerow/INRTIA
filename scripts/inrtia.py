@@ -556,7 +556,8 @@ def features(t, sess, mood, prices, gap, earn=None, live=None):
          "AAI": round(50 + 50 * math.tanh(math.log(max(ratio, 0.01)) + accel)), "CSD": round(50 + 50 * math.tanh(div)),
          "PEI": round(100 * exh), "exh": exh, "avg_vol": statistics.mean(r[5] for r in px[-20:]),
          "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2),
-         "rv": round(dsd * math.sqrt(252), 4), "thin": raw_last < CFG["min_comments"]}
+         "rv": round(dsd * math.sqrt(252), 4), "thin": raw_last < CFG["min_comments"],
+         "comments_prev": int(ms[-2][2]), "mood_raw": None if ms[-1][1] is None else round(ms[-1][1], 3)}
     rep = next_report(earn, sess)
     f["earn"] = None
     if rep and (rep - sess).days <= 45:
@@ -878,12 +879,61 @@ except Exception:
     notify = None
 
 
-def alerts(state, sess, items):
+# ---------------------------------------------------------------- whispers
+WHISPER_MIN = 3   # below this, a "rise" is just one or two people
+
+
+def _lean(i):
+    m = i.get("mood_raw")
+    return "mixed" if m is None or abs(m) < 0.15 else "upbeat" if m > 0 else "fearful"
+
+
+def whispers(items, sess, cfg):
+    """Stocks under the comment minimum whose chatter is climbing. Watch only: never traded.
+    Each one is logged in whispers.json, with whether it later reached the minimum (became a conversation),
+    how many days that took, and whether it then had a trade setup. Returns (top 5, stats, newly graduated)."""
+    need, today = cfg["min_comments"], d2s(sess)
+    by_t = {i["t"]: i for i in items}
+    cur = [i for i in items if WHISPER_MIN <= i.get("comments", 0) < need
+           and i["comments"] > i.get("comments_prev", 0) and i.get("ratio", 0) >= 1.0]
+    cur.sort(key=lambda i: (-(i["comments"] - i.get("comments_prev", 0)), -i["ratio"]))
+    book = load("whispers.json", {"log": []})
+    grads = []
+    for e in book["log"]:
+        if e.get("graduated") or e.get("faded"):
+            continue
+        i = by_t.get(e["t"])
+        if i and i.get("comments", 0) >= need:
+            e.update(graduated=today, days=(sess - s2d(e["first"])).days, comments=i["comments"],
+                     setup=i.get("setup"), dir=i.get("dir"), status=i.get("status"))
+            grads.append(e)
+        elif (sess - s2d(e["last"])).days > 7:
+            e["faded"] = True
+    live = {e["t"]: e for e in book["log"] if not e.get("graduated") and not e.get("faded")}
+    for i in cur:
+        e = live.get(i["t"])
+        if e:
+            e["last"], e["peak"] = today, max(e.get("peak", 0), i["comments"])
+        else:
+            live[i["t"]] = {"t": i["t"], "first": today, "last": today, "peak": i["comments"], "lean": _lean(i)}
+            book["log"].append(live[i["t"]])
+    book["log"] = book["log"][-1000:]
+    save("whispers.json", book)
+    grad = [e for e in book["log"] if e.get("graduated")]
+    stats = {"tracked": len(book["log"]), "graduated": len(grad), "faded": sum(1 for e in book["log"] if e.get("faded")),
+             "avg_days": round(statistics.mean(e["days"] for e in grad), 1) if grad else None,
+             "became_signal": sum(1 for e in grad if e.get("setup"))}
+    top = [{"t": i["t"], "comments": i["comments"], "prev": i.get("comments_prev", 0), "ratio": i["ratio"],
+            "lean": _lean(i), "phase": i.get("phase"), "since": live[i["t"]]["first"]} for i in cur[:5]]
+    return top, stats, grads
+
+
+def alerts(state, sess, items, whisper_list=None):
     """Morning briefing (once, premarket from 8:00 ET) and daily recap (once, after 4:05 PM ET)."""
     sent = load("notify.json", {})
     today, mins = d2s(NOW.date()), NOW.hour * 60 + NOW.minute
     if state == "premarket" and mins >= 8 * 60 and sess == NOW.date() and sent.get("briefing") != today:
-        notify.briefing(items, NOW.strftime("%a %b %-d"))
+        notify.briefing(items, NOW.strftime("%a %b %-d"), whisper_list)
         sent["briefing"] = today
     if state in ("postmarket", "closed") and mins >= 16 * 60 + 5 and is_session(NOW.date()) and sent.get("recap") != today:
         fw = load("forward.json", {"open": [], "closed": []})
@@ -920,13 +970,17 @@ def main():
         save("forward.json", fw)
         if notify:
             notify.trade_events(before, fw)
+    wl, wstats, grads = whispers(items, sess, cfg) if items else ([], {}, [])
     if notify:
-        alerts(state, sess, items)
+        for e in grads:
+            notify.graduated(e, cfg["min_comments"])
+        alerts(state, sess, items, wl)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
     save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
-                          "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60]})
+                          "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60],
+                          "whispers": wl, "whisper_stats": wstats})
     res = load("research.json", None)
     if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
         counts = {}
