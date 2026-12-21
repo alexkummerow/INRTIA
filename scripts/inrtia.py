@@ -26,7 +26,7 @@ SANDBOX = os.environ.get("TRADIER_ENV", "").strip().lower() == "sandbox"
 BASE = "https://sandbox.tradier.com/v1" if SANDBOX else "https://api.tradier.com/v1"
 CORE = ["NVDA", "TSLA", "AMD", "MU", "AAPL", "MSFT", "META", "AMZN", "GOOGL", "PLTR", "SMCI", "COIN", "MSTR", "AVGO",
         "NFLX", "SHOP", "SNOW", "CRWD", "ARM", "HOOD", "SOFI", "RIVN", "UBER", "INTC", "ORCL", "TSM", "NET", "DDOG", "AFRM", "RBLX"]
-DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.03, "max_iv_rv": 1.4,
+DEFAULT_CFG = {"size": 0, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.03, "max_iv_rv": 1.4,
                "max_positions": 3, "max_trades_per_day": 5, "max_daily_loss": 500, "max_spread": 0.06,
                "dte_min": 7, "dte_max": 14, "delta_min": 0.45, "delta_max": 0.65, "delta_target": 0.55,
                "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
@@ -774,7 +774,7 @@ def forward(cfg, items, ape, state, sess, step=15):
             if bid and ask and (ask - bid) / ask > cfg["max_spread"] * 1.5:
                 log("forward: skipped", e["t"], "spread too wide at entry")
                 continue
-            n = max(1, int(cfg["size"] // (ask * 100)))   # at least 1 contract: the test measures % return, not dollars
+            n = max(1, int(cfg["size"] // (ask * 100)))   # size 0 = always 1 contract
             p = {"t": e["t"], "dir": e["dir"], "setup": e["setup"], "state": e["state"], "phase": e["phase"], "score": e["score"], "symbol": c["symbol"],
                  "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": n, "entry": ask, "bid": bid if bid is not None else c["bid"],
                  "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}

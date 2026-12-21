@@ -69,6 +69,10 @@ def _pct(x):
     return f"{'+' if x >= 0 else '-'}{abs(x) * 100:.1f}%"
 
 
+def _usd(x):
+    return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}"
+
+
 def nice(s):
     return "FOMO" if s == "FOMO" else " ".join(w.capitalize() for w in str(s or "").split())
 
@@ -96,7 +100,7 @@ def trade_events(before, after, seen=None):
             continue
         seen.add(k)
         r = p.get("ret", 0)
-        send(f"Closed {p['t']} {_pct(r)}", f"{p['t']} ${p['strike']:g} {'Call' if p['type'] == 'call' else 'Put'}: "
+        send(f"Closed {p['t']} {_pct(r)} ({_usd(p.get('pnl', 0))})", f"{p['t']} ${p['strike']:g} {'Call' if p['type'] == 'call' else 'Put'}: "
              f"${p['entry']:.2f} -> ${p['exit']:.2f} ({p.get('reason', '')})",
              priority=4 if abs(r) >= 0.15 else 3, tags="white_check_mark" if r > 0 else "x", view="positions")
     return seen
@@ -125,7 +129,7 @@ def recap(closed_today, still_open):
         avg = sum(p.get("ret", 0) for p in closed_today) / n
         best = max(closed_today, key=lambda p: p.get("ret", 0))
         worst = min(closed_today, key=lambda p: p.get("ret", 0))
-        body = (f"{n} trade{'s' if n != 1 else ''} closed, {won} won\nAverage {_pct(avg)}\n"
+        body = (f"{n} trade{'s' if n != 1 else ''} closed, {won} won\nAverage {_pct(avg)} · Total {_usd(sum(p.get('pnl', 0) for p in closed_today))}\n"
                 f"Best {best['t']} {_pct(best.get('ret', 0))} · Worst {worst['t']} {_pct(worst.get('ret', 0))}")
     else:
         body = "No trades closed today."
