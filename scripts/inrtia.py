@@ -26,7 +26,7 @@ SANDBOX = os.environ.get("TRADIER_ENV", "").strip().lower() == "sandbox"
 BASE = "https://sandbox.tradier.com/v1" if SANDBOX else "https://api.tradier.com/v1"
 CORE = ["NVDA", "TSLA", "AMD", "MU", "AAPL", "MSFT", "META", "AMZN", "GOOGL", "PLTR", "SMCI", "COIN", "MSTR", "AVGO",
         "NFLX", "SHOP", "SNOW", "CRWD", "ARM", "HOOD", "SOFI", "RIVN", "UBER", "INTC", "ORCL", "TSM", "NET", "DDOG", "AFRM", "RBLX"]
-DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.08, "max_iv_rv": 1.4,
+DEFAULT_CFG = {"size": 2500, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.03, "max_iv_rv": 1.4,
                "max_positions": 3, "max_trades_per_day": 5, "max_daily_loss": 500, "max_spread": 0.06,
                "dte_min": 7, "dte_max": 14, "delta_min": 0.45, "delta_max": 0.65, "delta_target": 0.55,
                "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
@@ -724,12 +724,11 @@ def forward(cfg, items, ape, state, sess, step=15):
                         reason = "Trailing stop"
                 a = ape.get(p["t"])
                 heat = round(a[0] / max(a[1], 1), 3) if a else None
-                if heat is not None:
-                    if p.get("armed") and p.get("heat") is not None and heat < p["heat"] * 0.9:
-                        reason = reason or "Buzz peaked"
+                if heat is not None:   # buzz is tracked for the record; past the target only the price drop sells
                     p["heat"] = heat if p.get("heat") is None else max(p["heat"], heat)
                 multi = bool(p.get("exit_by"))
-                if not reason and not multi and held >= cfg["hold_minutes"]:
+                # past the target, a rising winner is never sold just because time passed
+                if not reason and not multi and not p.get("armed") and held >= cfg["hold_minutes"]:
                     reason = "Time limit"
                 # close on the last check that can happen before flat_by
                 if not reason and mins + step > hm(cfg["flat_by"]) and (not multi or today >= p["exit_by"]):
@@ -859,6 +858,27 @@ def research(cfg, mood, earn):
 
 
 # ---------------------------------------------------------------- main
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import notify  # phone alerts through ntfy; does nothing without the NTFY_TOPIC secret
+except Exception:
+    notify = None
+
+
+def alerts(state, sess, items):
+    """Morning briefing (once, premarket from 8:00 ET) and daily recap (once, after 4:05 PM ET)."""
+    sent = load("notify.json", {})
+    today, mins = d2s(NOW.date()), NOW.hour * 60 + NOW.minute
+    if state == "premarket" and mins >= 8 * 60 and sess == NOW.date() and sent.get("briefing") != today:
+        notify.briefing(items, NOW.strftime("%a %b %-d"))
+        sent["briefing"] = today
+    if state in ("postmarket", "closed") and mins >= 16 * 60 + 5 and is_session(NOW.date()) and sent.get("recap") != today:
+        fw = load("forward.json", {"open": [], "closed": []})
+        notify.recap([p for p in fw["closed"] if str(p.get("closed", ""))[:10] == today], fw["open"])
+        sent["recap"] = today
+    save("notify.json", sent)
+
+
 def main():
     os.makedirs(DATA, exist_ok=True)
     cfg = dict(DEFAULT_CFG)
@@ -882,8 +902,13 @@ def main():
     if os.environ.get("WATCHER_ACTIVE") == "1":
         log("paper trading: the 1-minute watcher is running, so it handles trades")
     else:
+        before = load("forward.json", {"open": [], "closed": []})
         fw = forward(cfg, items, ape, state, sess)
         save("forward.json", fw)
+        if notify:
+            notify.trade_events(before, fw)
+    if notify:
+        alerts(state, sess, items)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}

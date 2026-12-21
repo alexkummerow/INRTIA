@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "scripts"))
 import inrtia as m  # noqa: E402
+import notify  # noqa: E402  (phone alerts; does nothing without the NTFY_TOPIC secret)
 
 MAX_RUN = dt.timedelta(hours=5, minutes=40)   # GitHub's limit is 6 hours per job
 STOP_AT = 16 * 60 + 5                          # 4:05 PM ET
@@ -91,7 +92,7 @@ def main():
         return
     deadline = min(started + MAX_RUN, started.replace(hour=STOP_AT // 60, minute=STOP_AT % 60, second=0, microsecond=0))
     m.log(f"watcher: running until {deadline:%H:%M} ET")
-    ape, ape_at, clock_at, refresh_at, mem = {}, None, started, None, {}
+    ape, ape_at, clock_at, refresh_at, mem, seen = {}, None, started, None, {}, set()
     while True:
         now = dt.datetime.now(m.ET)
         if now >= deadline:
@@ -114,6 +115,8 @@ def main():
             fw = m.forward(cfg, items, ape, state, sess, step=1)
             remember(fw, mem)
             changed = fingerprint(fw) != fingerprint(before)
+            if changed:
+                notify.trade_events(before, fw, seen)
             due = fw["open"] and (refresh_at is None or (now - refresh_at).total_seconds() >= 900)
             if changed or due:
                 m.save("forward.json", fw)
