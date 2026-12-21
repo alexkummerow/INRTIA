@@ -1,7 +1,8 @@
 name: INRTIA data
+# During market hours the 1-minute watcher runs this engine every 15 minutes (started by cron-job.org,
+# because GitHub skips scheduled runs). These schedules are only evening and weekend backups.
 on:
   schedule:
-    - cron: "*/15 12-21 * * 1-5"
     - cron: "30 1 * * 2-6"
     - cron: "0 15 * * 0"
   workflow_dispatch: {}
