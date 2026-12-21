@@ -22,7 +22,7 @@
   "mood_half_at": 10,
   "runup_sessions_max": 8,
   "runup_sessions_min": 2,
-  "size": 2500,
+  "size": 0,
   "sl": 0.1,
   "tp": 0.2,
   "trail": 0.03,
