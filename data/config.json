@@ -15,7 +15,7 @@
   "max_positions": 1000,
   "max_spread": 0.06,
   "max_trades_per_day": 1000,
-  "min_comments": 6,
+  "min_comments": 10,
   "min_open_interest": 500,
   "min_score": 55,
   "mode": "momentum",
@@ -25,6 +25,6 @@
   "size": 2500,
   "sl": 0.1,
   "tp": 0.2,
-  "trail": 0.08,
+  "trail": 0.03,
   "watchlist_extra": []
 }
