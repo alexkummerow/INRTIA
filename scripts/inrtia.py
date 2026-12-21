@@ -608,7 +608,8 @@ def setups(f, thr=1.2):
         if f["s"] > 0.15 and f["vel"] >= 0: o.append(("FOMO", 1))
         elif f["s"] < -0.15 and f["vel"] <= 0: o.append(("FEAR CASCADE", -1))
     if f["AAI"] >= 68 and f["s"] > 0.2 and abs(f["mom5"]) < 0.03 and f["ratio"] >= thr: o.append(("IGNITION", 1))
-    if f["ratio"] >= thr and abs(f["s"]) > 0.2 and abs(f["mom5"]) > 0.03 and (f["s"] > 0) == (f["mom5"] > 0):
+    # riding the crowd only while the move is young: once it is priced in (1.5+ normal weeks' move) we're the late buyer
+    if f["ratio"] >= thr and abs(f["s"]) > 0.2 and abs(f["mom5"]) > 0.03 and (f["s"] > 0) == (f["mom5"] > 0) and f["priced"] < 1.5:
         o.append(("CONTINUATION", 1 if f["mom5"] > 0 else -1))
     if f["fear"] >= 3 and f["ret1"] > 0 and f["close"] > f["low3"]: o.append(("RECOVERY", 1))
     if f["s"] > 0.5 and f["accel"] < 0 and f["mom5"] < f["mom_prev"] and f["age"] >= 2: o.append(("EXHAUSTION", -1))
@@ -688,7 +689,7 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
         has_c = bool(e.get("plan") and e["plan"]["n"] > 0)
         # options always get pricier before a report, so the IV/RV test doesn't apply to run-ups
         cheap = e["setup"] == "EARNINGS RUN-UP" or e.get("iv_rv") is None or e["iv_rv"] <= cfg["max_iv_rv"]
-        e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE") or e["priced"] < 1.5)),
+        e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION") or e["priced"] < 1.5)),
                        "confirm": e["confirm"], "contract": has_c}
         has_c = has_c and e["checks"]["not_priced"]
         if not ok:
