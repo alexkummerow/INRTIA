@@ -503,10 +503,12 @@ def mood_series(mood, t, before, k=30):
     return out
 
 
-def features(t, sess, mood, prices, gap, earn=None):
+def features(t, sess, mood, prices, gap, earn=None, live=None):
     K, H = CFG["buzz_smooth"], CFG["mood_half_at"]
     ms = mood_series(mood, t, d2s(sess), 30)
     px = [r for r in prices if r[0] < d2s(sess)]
+    if live and px:   # live trading: today's price so far counts as today's close (research never passes it)
+        px.append((d2s(sess), live, live, live, live, px[-1][5]))
     if len(ms) < 8 or len(px) < 12 or not ms[-1][3]:
         return None
     # buzz uses each bucket's share of all chatter, scaled to a typical bucket, so weekend-heavy Friday buckets
@@ -653,7 +655,10 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
         gap = None
         if gap_known and qt.get("open") and qt.get("prevclose"):
             gap = num(qt["open"]) / num(qt["prevclose"]) - 1
-        f = features(t, sess, mood, prices, gap, earn.get(t))
+        # during the session, count today's move too: daily history only runs through yesterday's close,
+        # so without this a stock already up 6% today still looked "not priced in"
+        live = num(qt.get("last")) if state in ("open", "postmarket") and sess == NOW.date() else None
+        f = features(t, sess, mood, prices, gap, earn.get(t), live=live or None)
         if not f:
             continue
         if f["close"] < 5 or f["avg_vol"] < 1_000_000:
