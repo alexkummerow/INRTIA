@@ -50,6 +50,17 @@ def fake_api(method, **p):
 
 
 yt.api = fake_api
+
+# fake AI reader: checks what it is sent, returns scores in the real reply format
+SENT = []
+def fake_claude(prompt):
+    SENT.append(prompt)
+    tickers = [line.split()[1] for line in prompt.splitlines() if line.startswith("### ")]
+    body = {t: {"n": 3, "mood": 0.6 if t != "MU" else -0.4, "calls": 0.5, "puts": 0.1 if t != "MU" else 0.6,
+                "fear": 0.2, "excitement": 0.7, "lean": "calls" if t != "MU" else "puts", "story": "earnings"} for t in tickers}
+    return {"content": [{"type": "text", "text": "Here you go: " + json.dumps(body)}], "usage": {"input_tokens": 900, "output_tokens": 120}}
+yt.crowd_reader.KEY = "mock"
+yt.crowd_reader._call = fake_claude
 real_now = yt.datetime
 
 
@@ -72,6 +83,15 @@ assert t["MU"]["videos_24h"] == 1 and t["MU"]["comments_24h"] == 2
 assert "TSLA" not in t or t["TSLA"]["videos_24h"] == 0                                # v4 was too old to be found
 assert t["PLTR"]["videos_24h"] == 1 and t["PLTR"]["comments_24h"] == 2
 assert "IT" not in t and "NOW" not in t                                              # common words ignored
+rd = latest["reading"]
+print("reading:", rd)
+assert SENT and "### NVDA" in SENT[0] and "loading NVDA calls" in SENT[0]
+assert rd["NVDA"]["lean"] == "calls" and rd["NVDA"]["story"] == "earnings"
+assert "MU" not in rd   # only 2 posts per run: below the 3-post minimum, so not read
+assert "title" not in json.dumps(json.load(open(f"{WORK}/data/youtube/state.json")))   # titles never saved
+import glob as _g
+saved = open(_g.glob(f"{WORK}/data/youtube/reading/*.csv")[0]).read()
+assert "loading" not in saved and "nvidia" not in saved.lower()                          # no post text saved
 state = json.load(open(f"{WORK}/data/youtube/state.json"))
 assert set(state["videos"]) == {"v1", "v2", "v3", "v5"}
 # quota error is handled: saves and exits cleanly
