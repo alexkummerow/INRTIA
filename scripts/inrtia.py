@@ -928,6 +928,26 @@ def whispers(items, sess, cfg):
     return top, stats, grads
 
 
+def broker_timing(items, cfg, sess, state, cap=10):
+    """Display only: Tradier's view of each whisper (price move, and how pricey its options are) for the page's
+    early / building / too-late colors. Runs after the paper test, and never feeds a score, a status or a trade."""
+    out = {}
+    loose = {**cfg, "min_open_interest": 50, "max_spread": 0.5}  # only reading the option price level, not trading it
+    ws = [i for i in items if i.get("phase") != "Dormancy" and i["comments"] > i.get("comments_prev", 0)
+          and WHISPER_MIN <= i["comments"] < cfg["min_comments"]]
+    ws.sort(key=lambda i: (i["priced"] >= 1.5, -i["comments"]))
+    for i in ws[:cap]:
+        o = {"priced": i["priced"], "mom5": i["mom5"], "iv_rv": None}
+        try:
+            c, _ = pick_contract(i["t"], 1 if i["s"] >= 0 else -1, loose, sess, state == "open", i.get("last") or i["close"], i["rv"])
+            if c and c["iv"] and i["rv"]:
+                o["iv_rv"] = round(c["iv"] / i["rv"], 2)
+        except Exception as ex:
+            log("timing:", i["t"], ex)
+        out[i["t"]] = o
+    return out
+
+
 def alerts(state, sess, items, whisper_list=None):
     """Morning briefing (once, premarket from 8:00 ET) and daily recap (once, after 4:05 PM ET)."""
     sent = load("notify.json", {})
@@ -975,12 +995,17 @@ def main():
         for e in grads:
             notify.graduated(e, cfg["min_comments"])
         alerts(state, sess, items, wl)
+    try:
+        timing = broker_timing(items, cfg, sess, state) if items else {}
+    except Exception as ex:
+        timing = {}
+        log("timing: skipped,", ex)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
     save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
                           "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60],
-                          "whispers": wl, "whisper_stats": wstats})
+                          "whispers": wl, "whisper_stats": wstats, "timing": timing})
     res = load("research.json", None)
     if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
         counts = {}
