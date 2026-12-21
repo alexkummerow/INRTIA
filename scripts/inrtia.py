@@ -612,7 +612,14 @@ def setups(f, thr=1.2):
     if f["s"] > 0.5 and f["accel"] < 0 and f["mom5"] < f["mom_prev"] and f["age"] >= 2: o.append(("EXHAUSTION", -1))
     if f["s"] > 0.3 and f["mom10"] < -0.06: o.append(("DENIAL", -1))
     if f["s"] < -0.6 and f["ratio"] >= max(thr, 1.8) and f["ret1"] < -0.03: o.append(("CAPITULATION", 1))
+    # once the crowd is worn out, don't ride it: no new calls on fading excitement, no new puts on fading fear.
+    # only the setups that bet against a tired crowd (Exhaustion, Denial, Recovery, Capitulation) stay.
+    if f["phase"] == "Exhaustion":
+        o = [(s, d) for s, d in o if s not in RIDE_CROWD]
     return o
+
+
+RIDE_CROWD = ("EARNINGS RUN-UP", "FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION")
 
 
 def evaluate(f):
