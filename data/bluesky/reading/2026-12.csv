@@ -169,3 +169,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T21:22:17Z,NVDA,3,-0.4,0,0,0.3,0.05,none,"market selloff, chip stocks down"
 2026-12-22T21:22:17Z,INTC,3,0.2,0,0,0.05,0.1,none,13F institutional discount watchlist
 2026-12-22T21:22:17Z,DELL,3,0.1,0,0,0.05,0.05,none,13F institutional discount watchlist
+2026-12-22T21:37:20Z,WMT,3,0.4,0,0,0,0.3,none,big-box retail technicals
+2026-12-22T21:37:20Z,QQQ,2,-0.2,0.5,0.5,0.4,0.3,none,"chip selloff, Fed hike"
+2026-12-22T21:37:20Z,FEIM,3,-0.3,0,1,0.2,0,puts,insider share sales
+2026-12-22T21:37:20Z,USAR,3,-0.6,0,0,0.4,0.2,none,AI panel bearish takes
+2026-12-22T21:37:20Z,IREN,3,-0.3,0,0,0.4,0.1,none,capex and margin worries
+2026-12-22T21:37:20Z,NU,3,0.5,0,0,0.1,0.3,none,AI agents in accounts
+2026-12-22T21:37:20Z,AMAT,3,0.0,0,0,0,0,none,executive special transactions
