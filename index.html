@@ -85,6 +85,11 @@ nav a.on{color:var(--ink);border-color:var(--gold)}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
 .stat div{padding:14px 12px 14px 0;font-size:13px;color:var(--mute)}.stat b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:30px;color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
+.find{display:flex;gap:8px;margin:-6px 0 18px}.find input{flex:1;text-transform:uppercase}.find input::placeholder{text-transform:none}
+.look{border:1px solid var(--ink);border-radius:12px;background:var(--card);padding:18px 18px 16px;margin:0 0 22px}
+.look .lh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.look .lh h2{margin:0}.look .lx{margin-left:auto;min-height:36px;padding:0 12px}
+.look .verdict{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.35;margin:10px 0 4px}
+.fd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--up);vertical-align:1px}.fd.old{background:#a8741a}.fd.bad{background:var(--dn)}
 .sec{margin-top:36px}.sec h2{margin-bottom:12px}
 ol.how{padding-left:20px}ol.how li{margin-bottom:10px}
 .lead{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.35;margin:10px 0 0}
@@ -103,6 +108,8 @@ code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px;ove
 
 <section class="view" id="v-today">
 <div class="top"><div><p class="meta" id="t-date" style="margin:0 0 8px"></p><h1 id="t-head">Loading…</h1></div><p class="meta" id="t-age"></p></div>
+<form id="t-find" class="find" role="search"><input id="t-q" placeholder="Look up a ticker, like NKE" aria-label="Look up a ticker" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button>Look up</button></form>
+<div id="t-look"></div>
 <div id="t-body"></div>
 </section>
 
@@ -189,7 +196,7 @@ function crowdRows(skip){const items=SIG.items||[],need=SIG.config?.min_comments
  const all=[...items,...[...wh.values()].filter(w=>!have.has(w.t)).map(w=>({...w,comments_prev:w.prev}))].map(x=>({...(SIG.timing?.[x.t]||{}),...x,iv_rv:x.iv_rv??SIG.timing?.[x.t]?.iv_rv,mom5:x.mom5??SIG.timing?.[x.t]?.mom5,priced:x.priced??SIG.timing?.[x.t]?.priced})).filter(x=>!skip.has(x.t)&&x.phase!=='Dormancy');
  const byT=(a,b)=>TMO[timing(a).k]-TMO[timing(b).k]||b.comments-a.comments;
  return{need,wh,whisper:all.filter(x=>x.comments>=3&&x.comments<need&&x.comments>(x.comments_prev??0)).sort(byT),loud:all.filter(x=>x.comments>=need).sort(byT)}}
-function missing(x){const m=[],s=x.s??0;if(x.ambig)m.push('signals point both ways');
+function missing(x){const m=[],s=Math.abs(x.s??0)<0.005?0:(x.s??0);if(x.ambig)m.push('signals point both ways');
  if(x.ratio!=null&&x.ratio<1.2)m.push(`buzz ${f2(x.ratio,1)}× normal, needs 1.2×`);
  if(Math.abs(s)<0.15)m.push(`mood too mixed to pick calls or puts (${s>0?'+':''}${f2(s,2)})`);
  else if(x.vel!=null&&(s>0?x.vel<0:x.vel>0))m.push(`the crowd is ${s>0?'cooling off':'calming down'}, not building`);
@@ -216,6 +223,40 @@ function crowdWatch(active=[]){const st=SIG.whisper_stats||{},{need,wh,whisper,l
  <div class="tkey"><span class="tm-early"><i></i>Early</span><span class="tm-build"><i></i>Building</span><span class="tm-late"><i></i>Too late or priced in</span><span class="tm-none"><i></i>Quiet, reversal or no Reddit data</span></div>
  ${(()=>{const all=[...rows.map(x=>crowdRow(x,wh,need)),...els.map(([t,c])=>elsewhereRow(t,c))],cap=8;
   return all.length?`<div class="list">${(cwAll?all:all.slice(0,cap)).join('')}</div>${all.length>cap?`<button id="cw-more" style="margin-top:10px;width:100%">${cwAll?'Show fewer':`Show ${all.length-cap} more`}</button>`:''}`:'<p class="note">Nothing stirring right now.</p>'})()}${track}</div>`}
+
+/* ---------- freshness: is the page live, and when is the next check ---------- */
+function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:ET_TZ,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=k=>p.find(x=>x.type===k).value;return{wd:g('weekday'),m:+g('hour')*60+ +g('minute')}}
+function nextCheck(){const{wd,m}=etNow(),wk=!['Sat','Sun'].includes(wd);let d;
+ if(wk&&m>=8*60+5&&m<16*60+10)d=15-(m%15)||15;                      // watcher: engine every 15 min on trading days
+ else{const h=Math.floor(m/60);d=(h<8||h>=17)?(m%60<10?10-m%60:70-m%60):(17*60+10-m)} // evening job: :10 each hour 5 PM-7 AM
+ return new Date(Date.now()+d*6e4)}
+function fresh(){const mins=(Date.now()-new Date(SIG.generated))/6e4,k=mins<=75?'':mins<=180?' old':' bad',word=k?(k===' old'?'Running behind':'Not updating'):'Live';
+ return`<span class="fd${k}"></span>${word} · updated ${ago(SIG.generated)} · next check ~${nextCheck().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${k===' bad'?' · check the Actions tab':''}`}
+
+/* ---------- look up any ticker ---------- */
+let look=null;
+function lookupCard(t){const x=(SIG.items||[]).find(i=>i.t===t),need=SIG.config?.min_comments??10,c=chatter(t),r=crowdRead(t),close='<button class="lx" id="t-lx" aria-label="Close">Close</button>';
+ if(!x){const off=c&&c.n?`It isn't on WallStreetBets' busiest list right now, but it has ${c.n} mentions on Bluesky and YouTube in the last 24 hours${r&&r.lean!=='none'?`, with the crowd buying ${r.lean}`:''}.`:'It isn\'t being talked about enough right now: it\'s not on WallStreetBets\' busiest list or INRTIA\'s core list.';
+  return`<div class="look"><div class="lh"><h2>${esc(t)}</h2><span class="pill">Not tracked today</span>${close}</div><p class="verdict">${off}</p><p class="note" style="margin:4px 0 0">INRTIA can only score stocks it has Reddit history for. If talk about ${esc(t)} picks up, it will appear here automatically.</p></div>`}
+ const m=timing(x),pi=PHASES.indexOf(x.phase),thin=x.comments<need,lbl={go:'Buy',prep:'Prepare',wait:'Wait',skip:'Not a trade'}[x.status],s=x.s??0;
+ const ck=[[!thin,'Enough chatter',`${x.comments} comment${x.comments===1?'':'s'}, needs ${need}`],[(x.ratio??0)>=1.2,'Talked about more than usual',`${f2(x.ratio,1)}× normal, needs 1.2×`],[Math.abs(s)>=0.15,'Crowd picks a side',s>0.15?'upbeat':s<-0.15?'fearful':'mixed'],[x.phase!=='Exhaustion','Talk not fading',esc(x.phase)],[(x.priced??0)<1.5,'Not priced in',x.mom5!=null?`${pct(x.mom5,0)} this week`:''],[!!x.setup&&!x.ambig,'Matches a setup',x.ambig?'signals point both ways':x.setup?nice(x.setup):'none yet']];
+ const mi=missing(x),why=thin?`only ${x.comments} comment${x.comments===1?'':'s'} so far, needs ${need}`:(mi.length?mi.join('; '):'no setup pattern matches yet');
+ const verdict=x.status==='skip'?`Not a trade yet: ${why}.`:`It's on Today as <b>${lbl}</b>${x.dir?` (${x.dir>0?'call':'put'})`:''}.`;
+ return`<div class="look"><div class="lh"><h2>${esc(t)}</h2><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${lbl}</span>${tmPill(x)}${close}</div>
+  <p class="verdict">${verdict}</p>
+  <div class="stage tm-${m.k}" style="margin-top:10px"><div class="sbar">${PHASES.map((_,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</div>Stage ${pi+1} of 5 · <b>${esc(x.phase)}</b> <span class="mute">· ${m.why}</span></div>
+  <div class="chk" style="margin-top:14px">${ck.map(([v,t2,n])=>`<div><span class="dot${v?'':' x'}"></span>${t2}<small>${n}</small></div>`).join('')}</div>
+  ${c&&c.n||r?`<p class="note" style="margin:12px 0 0">${[c&&c.n?`Bluesky ${c.bsky} · YouTube ${c.yt} mentions in 24h`:'',x.reddit_mentions!=null?`Reddit mentions now ${x.reddit_mentions} vs ${x.reddit_mentions_24h??'—'} a day ago`:'',r&&r.lean!=='none'?`crowd buying ${r.lean}`:'',r?.story?esc(r.story):''].filter(Boolean).join(' · ')}</p>`:''}
+  ${x.status!=='skip'?`<div class="btns" style="margin-top:14px"><button class="pri" id="t-see" data-t="${esc(t)}">See the order</button></div>`:''}</div>`}
+function renderLook(){const el=$('#t-look');if(!el)return;el.innerHTML=look&&SIG?lookupCard(look):'';
+ const x=$('#t-lx');if(x)x.onclick=()=>{look=null;$('#t-q').value='';renderLook()};
+ const se=$('#t-see');if(se)se.onclick=()=>{sel=se.dataset.t;look=null;renderToday();const p=$('#t-panel');if(p)p.scrollIntoView({behavior:'smooth'})}}
+
+/* ---------- closest to a trade: the conversations nearest to passing ---------- */
+function closestRows(){const need=SIG.config?.min_comments??10;return(SIG.items||[]).filter(x=>x.status==='skip'&&x.comments>=need)
+  .map(x=>[x,missing(x).length?missing(x):['no setup pattern matches yet']]).sort((a,b)=>a[1].length-b[1].length||(b[0].ratio??0)-(a[0].ratio??0)).slice(0,3)}
+function closestSec(){const rows=closestRows();if(!rows.length)return'';
+ return`<div class="sec" style="margin-top:4px"><h3>Closest to a trade</h3><p class="note" style="margin:6px 0 10px">Enough chatter, but one or two checks still missing. Tap one to see all its checks.</p><div class="list">${rows.map(([x,mi])=>`<button class="opp tmr tm-${timing(x).k}" data-look="${esc(x.t)}" style="cursor:pointer"><span class="nm">${esc(x.t)}<small class="mute">${esc(x.phase)}</small></span>${tmPill(x)}<span class="sub"><b>Needs:</b> ${mi.join('; ')}</span></button>`).join('')}</div></div>`}
 
 /* ---------- plain-language summary ---------- */
 const STAGE={Dormancy:'quiet, little talk',Emergence:'talk is starting',Acceleration:'talk is speeding up',Euphoria:'peak excitement',Exhaustion:'talk is fading'};
@@ -249,11 +290,11 @@ function renderToday(){
  const go=items.filter(x=>x.status==='go').length,prep=items.filter(x=>x.status==='prep').length;
  $('#t-date').textContent=SIG.market==='open'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · market open`:SIG.market==='premarket'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · premarket`:`Market closed · plan for ${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})}`;
  $('#t-head').textContent=live?(go?`${go} trade${go>1?'s':''} ready`:prep?`${prep} waiting on the open`:'No trades ready'):(prep?`${prep} to watch ${SIG.market==='premarket'?'at the open':wk}`:'Nothing to watch yet');
- $('#t-age').textContent=`Updated ${ago(SIG.generated)}`;
+ $('#t-age').innerHTML=fresh();renderLook();
  if(!SIG.status?.tradier){$('#t-body').innerHTML=`<div class="empty">Waiting for price data.</div>`;return}
  const active=items.filter(x=>x.status!=='skip').sort((a,b)=>(ORDER[a.status]??3)-(ORDER[b.status]??3)||b.score-a.score);
  const list=showAll?active:active.slice(0,5),skipped=items.length-active.length;
- if(!active.length){$('#t-body').innerHTML=`<div class="empty">Nothing passes the checks right now. ${skipped} tickers looked at and skipped.</div>${crowdWatch()}`;const cw=$('#cw-more');if(cw)cw.onclick=()=>{cwAll=!cwAll;renderToday()};return}
+ if(!active.length){$('#t-body').innerHTML=`<p class="note" style="margin:0 0 18px">No trade passes every check right now · ${skipped} stocks checked.</p>${closestSec()}${crowdWatch(closestRows().map(r=>r[0]))}`;const cw=$('#cw-more');if(cw)cw.onclick=()=>{cwAll=!cwAll;renderToday()};return}
  if(!sel||!active.find(x=>x.t===sel))sel=active[0].t;
  $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${{go:'Buy',prep:'Prepare',wait:'Wait'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))} · <b class="tm-${timing(x).k}" style="color:var(--tm)">${timing(x).label}</b>${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
  ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${crowdWatch(active)}</div><div class="panel" id="t-panel"></div></div>`;
@@ -339,6 +380,9 @@ function route(){let h=location.hash.slice(1);if(h==='admin'){store.set('admin',
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 document.addEventListener('click',e=>{const o=e.target.closest('.opp[data-t]');if(o){sel=o.dataset.t;renderToday();if(innerWidth<900)$('#t-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 async function refresh(){[SIG,FW,RES,BSKY,YT]=await Promise.all([load('signals.json'),load('forward.json'),load('research.json'),load('bluesky/latest.json'),load('youtube/latest.json')]);render()}
+$('#t-find').onsubmit=e=>{e.preventDefault();const t=$('#t-q').value.trim().replace(/^\$/,'').toUpperCase();if(!/^[A-Z]{1,5}(\.[A-Z]{1,2})?$/.test(t))return;look=t;$('#t-q').blur();renderLook();$('#t-look').scrollIntoView({behavior:'smooth',block:'start'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b){look=b.dataset.look;$('#t-q').value=look;renderLook();$('#t-look').scrollIntoView({behavior:'smooth',block:'start'})}});
+setInterval(()=>{if(SIG&&cur==='today')$('#t-age').innerHTML=fresh()},60*1000);
 route();refresh();setInterval(refresh,5*60*1000);
 }
 </script>
