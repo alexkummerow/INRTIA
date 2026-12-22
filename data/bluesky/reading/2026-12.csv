@@ -176,3 +176,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T21:37:20Z,IREN,3,-0.3,0,0,0.4,0.1,none,capex and margin worries
 2026-12-22T21:37:20Z,NU,3,0.5,0,0,0.1,0.3,none,AI agents in accounts
 2026-12-22T21:37:20Z,AMAT,3,0.0,0,0,0,0,none,executive special transactions
+2026-12-22T21:52:19Z,CDNS,4,-0.7,0,0.25,0.7,0.1,puts,chip export curbs selloff
+2026-12-22T21:52:19Z,CRWV,3,0.1,0.33,0.33,0.1,0.4,none,mixed options flow signals
+2026-12-22T21:52:19Z,NVDA,2,-0.2,0,0,0.3,0.3,none,chip sale rules Huang
+2026-12-22T21:52:19Z,AMAT,3,0.0,0,0,0,0,none,executive special transactions
