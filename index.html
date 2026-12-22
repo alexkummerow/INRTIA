@@ -303,7 +303,7 @@ function renderToday(){
  renderPanel()}
 function renderPanel(){const cfg=SIG.config,x=(SIG.items||[]).find(i=>i.t===sel);if(!x)return;const c=x.contract,p=c&&(x.plan||planOf(c,cfg)),put=x.dir<0,ok=x.status==='go',pi=PHASES.indexOf(x.phase),ck=x.checks||{};
  const sess=SIG.session,day=dTxt(sess,{weekday:'short',month:'short',day:'numeric'});
- const entryM=hm(cfg.entry_after),flat=hm(cfg.flat_by),exitM=Math.min(entryM+cfg.hold_minutes,flat),runup=x.setup==='EARNINGS RUN-UP'&&x.exit_by;
+ const entryM=hm(cfg.entry_after),flat=hm(cfg.flat_by)-Math.max(0,960-(SIG.close_at??960)),exitM=Math.min(entryM+cfg.hold_minutes,flat),runup=x.setup==='EARNINGS RUN-UP'&&x.exit_by;
  const exitTxt=runup?`${dTxt(x.exit_by)}, by ${when(x.exit_by,flat)} (before earnings)`:`${when(sess,exitM)}, or ${when(sess,flat)} at the latest`;
  const checks=[[ck.setup,'Clear setup'],[ck.score,'Strong enough',x.setup?`score ${x.score}, needs ${cfg.min_score}`:''],
   runup?[ck.not_priced,'Report still ahead',`sell by ${dTxt(x.exit_by,{weekday:'short'})}`]:[ck.not_priced,'Not yet priced in',x.iv_rv!=null?(x.iv_rv<1?'options cheap':x.iv_rv<=cfg.max_iv_rv?'options fair':'options pricey'):''],
@@ -354,7 +354,7 @@ function accuracySec(){const a=SIG?.accuracy;if(!a)return'';const A=a.all||{},p=
 const shKey=p=>p.symbol+'|'+p.opened,shOf=p=>(SH?.trades||[]).find(r=>r.key===shKey(p));
 function shTxt(v){return v.exit==null?`holding · last ${usd(v.bid)}`:`${esc(v.reason)} at ${usd(v.exit)} · <span class="${cls(v.pnl)}">${susd(v.pnl)}</span>`}
 function shLine(p){const r=shOf(p);if(!r)return'';return`<br><span class="mute">What if, crowd exit</span><br><span class="mute">· Same day: ${shTxt(r.day)}</span><br><span class="mute">· Multi-day: ${shTxt(r.multi)}</span>`}
-function shadowSec(){const s=SH?.summary;if(!s||!(SH.trades||[]).length)return'';const rows=[['Actual','Stock stop, same day',s.actual],['Crowd exit, same day','Hold dips while the crowd backs it, sell by 3:50',s.day],['Crowd exit, multi-day','Same, but may hold up to 3 sessions',s.multi]];
+function shadowSec(){const s=SH?.summary;if(!s||!(SH.trades||[]).length)return'';const rows=[['Actual','Stock stop, same day',s.actual],['Crowd exit, same day','Hold dips while the crowd backs it, sell by the end of the day',s.day],['Crowd exit, multi-day','Same, but may hold up to 3 sessions',s.multi]];
  const n=s.actual?.n||0,best=n?rows.slice().sort((a,b)=>b[2].total-a[2].total)[0]:null;
  const verdict=!n?`No trade has finished all three ways yet${s.pending?` (${s.pending} in progress)`:''}.`:n<30?`Only ${n} trade${n>1?'s':''} compared: too early to pick a winner. Decide at the end-of-round review.`:`${esc(best[0])} is ahead after ${n} trades. Confirm it in round 2 before using it with real money.`;
  return`<div style="margin:0 0 30px"><h2>Exit comparison</h2><p class="note" style="margin:8px 0 14px">Every paper trade, sold three ways. Only the first is real; the other two are tracked for comparison and never change a trade. Shadow prices are checked every 15 minutes, so treat them as estimates.</p>

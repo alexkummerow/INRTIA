@@ -92,6 +92,8 @@ The first five ride the crowd and are blocked once the move is priced in or the 
 | 3:50 PM New York time | Same-day trades closed |
 | Earnings run-ups | Sold in the session before the report |
 
+On early-close days (like Christmas Eve, 1:00 PM), the closing time comes from Tradier's market calendar and every same-day deadline moves up by the same amount: no new trades after 12:00 and everything sold by 12:50.
+
 Each paper trade buys 1 contract at the live ask, after a 65¢ commission each way.
 
 Why a stock stop instead of a −10% option stop: a trade starts down by the bid-ask spread, so −10% on the option sat inside normal noise and stopped out about 3 in 4 trades within 20 minutes in simulation, even when the signal was right. A grid of 1,280 exit settings across 18 market scenarios put the sweet spot at a 0.75× stock stop, a 35% backstop and an 8% trail. Results are judged on % return, with dollars alongside.
@@ -160,4 +162,5 @@ python3 tests/engine_mock.py     # the watcher's engine runs and pushes
 python3 tests/exit_mock.py       # stock stop, backstop, trailing exit
 python3 tests/accuracy_mock.py   # signal accuracy scoring
 python3 tests/shadow_mock.py     # shadow crowd exits
+python3 tests/early_close_mock.py  # early-close days (Christmas Eve): deadlines move up
 ```
