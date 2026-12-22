@@ -63,13 +63,25 @@ class Sampler:
             self.posts[ticker].append(text)
 
 
-def _call(prompt):
-    body = json.dumps({"model": MODEL, "max_tokens": 4000, "system": SYSTEM,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+def _post(payload):
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode(), headers={
         "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with urllib.request.urlopen(req, timeout=120) as r:
         return json.loads(r.read().decode())
+
+
+def _call(prompt):
+    # Scoring posts needs no long private reasoning, and newer models think by default: that thinking counts toward
+    # max_tokens and used to eat the whole budget, leaving no answer. So thinking is switched off; if a model
+    # refuses that setting, it is asked again without it and with far more room.
+    base = {"model": MODEL, "system": SYSTEM, "messages": [{"role": "user", "content": prompt}]}
+    try:
+        return _post({**base, "max_tokens": 4000, "thinking": {"type": "disabled"}})
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        print(f"reading: thinking can't be switched off on {MODEL}, retrying with more room")
+        return _post({**base, "max_tokens": 16000})
 
 
 def _clip(x, lo, hi):
