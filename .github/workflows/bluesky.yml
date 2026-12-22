@@ -25,6 +25,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      # a few recent post texts per stock, waiting up to 3 hours to be read by the AI. Kept in GitHub's
+      # Actions cache between runs, never committed to the repo.
+      - name: Restore the reading pool
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: bluesky-pending-${{ github.run_id }}
+          restore-keys: bluesky-pending-
+
       - name: Install
         run: pip install "websockets>=13,<18"
 
