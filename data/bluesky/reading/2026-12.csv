@@ -36,3 +36,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T11:37:18Z,DELL,2,-0.1,0,0,0.2,0.1,none,13F holder distribution near lows
 2026-12-22T11:52:37Z,NVDA,3,0.1,0,0,0.3,0.1,none,China export restrictions
 2026-12-22T12:07:18Z,META,3,-0.4,0,0,0.2,0.1,none,"WhatsApp AI access, regulators"
+2026-12-22T12:22:31Z,NVDA,5,-0.6,0,0.2,0.6,0.2,puts,House chip export curbs
+2026-12-22T12:22:31Z,ASML,4,-0.6,0,0,0.6,0.1,none,US export restrictions
+2026-12-22T12:22:31Z,INOD,4,0.1,0,0,0,0.1,none,"quant trade, institutional holdings"
+2026-12-22T12:22:31Z,SMH,3,-0.4,0,0,0.4,0.1,none,House chip export curbs
