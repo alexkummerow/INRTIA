@@ -986,6 +986,95 @@ def accuracy(items, sess):
             "recent": [{k: e.get(k) for k in ("t", "session", "dir", "setup", "status", "day", "next")} for e in recent]}
 
 
+# ---------------------------------------------------------------- shadow exits (measure only, never trade)
+SHADOW_MAX_SESSIONS = 3     # multi-day version: sell at the end of the 3rd session held at the latest
+SHADOW_NEAR_EXP = 2         # ...or when the contract has 2 calendar days or less left
+
+
+def crowd_turned(i, direction):
+    """Why the crowd has turned against a trade, or None if it still backs it. Only the crowd read counts here,
+    not the contract or the opening move, which are entry checks."""
+    if not i:
+        return "Crowd faded"                      # dropped out of the scored list: not enough chatter left
+    if i.get("phase") in ("Euphoria", "Exhaustion"):
+        return "Crowd peaked"                     # the late crowd has arrived: the theory's exit
+    if not i.get("setup") or i.get("ambig") or i.get("dir") != direction:
+        return "Crowd turned"                     # the signal is gone, mixed or flipped
+    if (i.get("checks") or {}).get("score") is False:
+        return "Crowd cooled"
+    return None
+
+
+def shadow(cfg, items, state, sess):
+    """Shadow exits: for every paper trade, two alternative exits that hold through price dips while the crowd
+    still backs the trade. 'day' sells by flat_by the same day; 'multi' may hold up to 3 sessions. Both keep the
+    option backstop. Checked on each engine run (every 15 minutes), so the prices are estimates. Reads
+    forward.json, writes shadow.json only: it never opens, closes or changes a real paper trade."""
+    fw = load("forward.json", {"open": [], "closed": []})
+    sh = load("shadow.json", {"trades": []})
+    have = {r["key"] for r in sh["trades"]}
+    for p in fw["open"] + fw["closed"]:
+        k = p["symbol"] + "|" + p["opened"]
+        if k not in have:
+            base = {"exit": None, "closed": None, "reason": None, "bid": p.get("bid"), "checked": None}
+            sh["trades"].append({"key": k, "t": p["t"], "symbol": p["symbol"], "dir": p["dir"], "setup": p.get("setup"),
+                                 "strike": p.get("strike"), "type": p.get("type"), "exp": p.get("exp"), "n": p.get("n", 1),
+                                 "entry": p["entry"], "opened": p["opened"], "exit_by": p.get("exit_by"),
+                                 "day": dict(base), "multi": dict(base)})
+            have.add(k)
+    by_t = {i["t"]: i for i in items}
+    live = [r for r in sh["trades"] if r["day"]["exit"] is None or r["multi"]["exit"] is None]
+    today, mins = NOW.date(), NOW.hour * 60 + NOW.minute
+    last_check = mins + 15 > hm(cfg["flat_by"])           # the last engine run that can happen before flat_by
+    q = quotes(list(dict.fromkeys(r["symbol"] for r in live))) if live and TOKEN and state == "open" else {}
+    for r in live:
+        opened = dt.date.fromisoformat(r["opened"][:10])
+        held = sum(1 for k in range((today - opened).days + 1) if is_session(opened + dt.timedelta(days=k)))
+        bid = num((q.get(r["symbol"]) or {}).get("bid"), None)
+        turned = crowd_turned(by_t.get(r["t"]), r["dir"]) if items else None
+        for name in ("day", "multi"):
+            v = r[name]
+            if v["exit"] is not None:
+                continue
+            reason = None
+            if (name == "day" and opened < today) or (name == "multi" and held > SHADOW_MAX_SESSIONS):
+                # its exit day has passed without a check (a run was missed): close at the last price seen
+                reason = "Market closed before exit"
+            elif state == "open" and bid is not None:
+                v["bid"], v["checked"] = bid, NOW.strftime("%Y-%m-%d %H:%M")
+                exp_left = (dt.date.fromisoformat(r["exp"]) - today).days if r.get("exp") else 99
+                if bid <= r["entry"] * (1 - cfg["sl"]):
+                    reason = "Backstop"
+                elif turned:
+                    reason = turned
+                elif name == "day" and last_check:
+                    reason = "End of day"
+                elif name == "multi" and last_check and (held >= SHADOW_MAX_SESSIONS or exp_left <= SHADOW_NEAR_EXP
+                                                         or (r.get("exit_by") and d2s(today) >= r["exit_by"])):
+                    reason = "Day limit" if held >= SHADOW_MAX_SESSIONS else "Near expiration" if exp_left <= SHADOW_NEAR_EXP else "Before earnings"
+            if reason:
+                px = v["bid"] if v["bid"] is not None else r["entry"]
+                pnl = (px - r["entry"]) * 100 * r["n"] - cfg["commission_per_contract"] * r["n"] * 2
+                v.update({"exit": px, "closed": NOW.isoformat(timespec="minutes"), "reason": reason, "pnl": round(pnl, 2),
+                          "ret": round(pnl / (r["entry"] * 100 * r["n"]), 4)})
+    sh["trades"] = sh["trades"][-2000:]
+
+    actual = {p["symbol"] + "|" + p["opened"]: p for p in fw["closed"]}
+
+    def grp(rows):
+        if not rows:
+            return {"n": 0}
+        return {"n": len(rows), "wins": sum(1 for x in rows if x["pnl"] > 0), "total": round(sum(x["pnl"] for x in rows), 2),
+                "avg": round(statistics.mean(x["ret"] for x in rows), 4), "worst": round(min(x["pnl"] for x in rows), 2)}
+    # compare only trades where all three versions have finished, so the rows are like for like
+    done = [r for r in sh["trades"] if r["key"] in actual and r["day"]["exit"] is not None and r["multi"]["exit"] is not None]
+    sh["summary"] = {"actual": grp([actual[r["key"]] for r in done]), "day": grp([r["day"] for r in done]),
+                     "multi": grp([r["multi"] for r in done]), "pending": len(sh["trades"]) - len(done),
+                     "generated": NOW.isoformat(timespec="minutes")}
+    save("shadow.json", sh)
+    return sh
+
+
 def broker_timing(items, cfg, sess, state, cap=10):
     """Display only: Tradier's view of each whisper (price move, and how pricey its options are) for the page's
     early / building / too-late colors. Runs after the paper test, and never feeds a score, a status or a trade."""
@@ -1071,6 +1160,11 @@ def main():
     except Exception as ex:
         acc = None
         log("accuracy: skipped,", ex)
+    if os.environ.get("INRTIA_SHADOW") != "0":
+        try:
+            shadow(cfg, items, state, sess)
+        except Exception as ex:
+            log("shadow: skipped,", ex)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
