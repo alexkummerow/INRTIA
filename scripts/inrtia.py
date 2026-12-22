@@ -26,7 +26,9 @@ SANDBOX = os.environ.get("TRADIER_ENV", "").strip().lower() == "sandbox"
 BASE = "https://sandbox.tradier.com/v1" if SANDBOX else "https://api.tradier.com/v1"
 CORE = ["NVDA", "TSLA", "AMD", "MU", "AAPL", "MSFT", "META", "AMZN", "GOOGL", "PLTR", "SMCI", "COIN", "MSTR", "AVGO",
         "NFLX", "SHOP", "SNOW", "CRWD", "ARM", "HOOD", "SOFI", "RIVN", "UBER", "INTC", "ORCL", "TSM", "NET", "DDOG", "AFRM", "RBLX"]
-DEFAULT_CFG = {"size": 0, "tp": 0.20, "sl": 0.10, "hold_minutes": 240, "mode": "momentum", "trail": 0.03, "max_iv_rv": 1.4,
+# exits: stock_stop = sell when the STOCK moves this many normal daily moves against the signal (the thesis is wrong);
+#        sl = backstop on the option itself; tp = start trailing at +20%; trail = sell on this drop from the high.
+DEFAULT_CFG = {"size": 0, "tp": 0.20, "sl": 0.35, "stock_stop": 0.75, "hold_minutes": 240, "mode": "momentum", "trail": 0.08, "max_iv_rv": 1.4,
                "max_positions": 3, "max_trades_per_day": 5, "max_daily_loss": 500, "max_spread": 0.06,
                "dte_min": 7, "dte_max": 14, "delta_min": 0.45, "delta_max": 0.65, "delta_target": 0.55,
                "min_open_interest": 500, "min_score": 55, "commission_per_contract": 0.65,
@@ -365,6 +367,13 @@ def pick_contract(t, direction, cfg, sess, live, spot=None, rv=None, exp_after=N
     return None, "; ".join(f"{k} ({v})" for k, v in top) or "no contracts returned"
 
 
+def stock_stop_level(price, direction, rv, cfg):
+    """Stock price that says the crowd was wrong: stock_stop normal daily moves against the signal."""
+    if not price or not rv or not cfg.get("stock_stop"):
+        return None
+    return round(price * (1 - direction * cfg["stock_stop"] * rv / math.sqrt(252)), 2)
+
+
 def plan(c, cfg):
     entry = c["ask"]
     n = max(1, int(cfg["size"] // (entry * 100))) if entry > 0 else 0   # at least 1 contract
@@ -684,6 +693,7 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
             e["contract_note"] = why
             if c:
                 e["contract"], e["plan"] = c, plan(c, cfg)
+                e["plan"]["stock_stop"] = stock_stop_level(e.get("last") or e["close"], e["dir"], e["rv"], cfg)
                 e["iv_rv"] = round(c["iv"] / e["rv"], 2) if c["iv"] and e["rv"] else None
     for e in items:
         ok = e["setup"] and not e["ambig"]
@@ -717,7 +727,7 @@ def forward(cfg, items, ape, state, sess, step=15):
     today = d2s(NOW.date())
     mins = NOW.hour * 60 + NOW.minute
     if fw["open"]:
-        q = quotes([p["symbol"] for p in fw["open"]])
+        q = quotes(list(dict.fromkeys([p["symbol"] for p in fw["open"]] + [p["t"] for p in fw["open"]])))
         still = []
         for p in fw["open"]:
             qt = q.get(p["symbol"]) or {}
@@ -728,8 +738,12 @@ def forward(cfg, items, ape, state, sess, step=15):
                 p["peak"] = max(p.get("peak", 0), bid)
                 rr = bid / p["entry"] - 1
                 held = (NOW - dt.datetime.fromisoformat(p["opened"])).total_seconds() / 60
-                if not p.get("armed") and rr <= -cfg["sl"]:
-                    reason = "Stop"
+                spot = num((q.get(p["t"]) or {}).get("last"), None)
+                lvl = p.get("stock_stop")
+                if not p.get("armed") and lvl and spot and (spot <= lvl if p["dir"] > 0 else spot >= lvl):
+                    reason = "Stock stop"      # the stock moved against the crowd's call: the thesis is wrong
+                elif not p.get("armed") and rr <= -cfg["sl"]:
+                    reason = "Stop"            # backstop on the option itself
                 elif cfg["mode"] == "strict" and rr >= cfg["tp"]:
                     reason = "Target"
                 elif cfg["mode"] != "strict" and (p.get("armed") or rr >= cfg["tp"]):
@@ -784,7 +798,8 @@ def forward(cfg, items, ape, state, sess, step=15):
             n = max(1, int(cfg["size"] // (ask * 100)))   # size 0 = always 1 contract
             p = {"t": e["t"], "dir": e["dir"], "setup": e["setup"], "state": e["state"], "phase": e["phase"], "score": e["score"], "symbol": c["symbol"],
                  "strike": c["strike"], "type": c["type"], "exp": c["exp"], "n": n, "entry": ask, "bid": bid if bid is not None else c["bid"],
-                 "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last")}
+                 "opened": NOW.isoformat(timespec="minutes"), "underlying_open": e.get("last"),
+                 "stock_stop": stock_stop_level(e.get("last"), e["dir"], e.get("rv"), cfg)}
             if e.get("exit_by"):
                 p["exit_by"] = e["exit_by"]
             p["weekday"] = NOW.strftime("%a")
