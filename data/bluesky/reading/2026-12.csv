@@ -199,3 +199,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T22:52:18Z,AVGO,2,0.0,0,0,0.05,0.15,none,"dark pool block, congressional trade"
 2026-12-22T22:52:18Z,BWB,2,0.3,0,0,0,0.2,none,$30M buyback approval
 2026-12-22T22:52:18Z,CEG,2,0.2,0,0,0,0.25,none,PJM capacity auction results
+2026-12-22T23:07:35Z,NVDA,3,0.1,0,0,0.1,0.2,none,CEO succession plan news
+2026-12-22T23:07:35Z,MP,3,0.4,0,0,0,0.4,none,"Government support, dark pool volume"
+2026-12-22T23:07:35Z,SPY,2,0.0,0,0,0,0.1,none,Large dark pool orders
+2026-12-22T23:07:35Z,CLOV,2,-0.4,0,0.6,0.2,0,puts,Executives selling shares
