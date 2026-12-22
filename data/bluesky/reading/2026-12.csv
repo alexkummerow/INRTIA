@@ -40,3 +40,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T12:22:31Z,ASML,4,-0.6,0,0,0.6,0.1,none,US export restrictions
 2026-12-22T12:22:31Z,INOD,4,0.1,0,0,0,0.1,none,"quant trade, institutional holdings"
 2026-12-22T12:22:31Z,SMH,3,-0.4,0,0,0.4,0.1,none,House chip export curbs
+2026-12-22T12:37:18Z,GE,1,0.6,0,0,0,0.3,none,GE 5-year returns outperform
+2026-12-22T12:37:18Z,QQQ,2,0.4,0,0,0.1,0.3,none,growth stocks rebound
+2026-12-22T12:37:18Z,NVDA,2,-0.4,0,0,0.3,0.1,none,AI spending doubts
