@@ -127,6 +127,20 @@ def briefing(items, session, whispers=None):
                 priority=3, tags="sunrise")
 
 
+def prepared(items, session):
+    """A stock just turned Prepare (passes every check that can be done before the open)."""
+    lines = []
+    for i in items[:5]:
+        kind = "Call" if i["dir"] > 0 else "Put"
+        c = i.get("contract") or {}
+        order = f"\n   ${c['strike']:g} {kind.lower()} exp {c['exp'][5:]} ~${c['ask']:.2f}" if c.get("strike") else ""
+        lines.append(f"{i['t']} {kind} · {nice(i.get('setup'))} · score {i.get('score')}{order}")
+    title = (f"{items[0]['t']} {'Call' if items[0]['dir'] > 0 else 'Put'}: Prepare for {session}" if len(items) == 1
+             else f"{len(items)} to Prepare for {session}")
+    return send(title, "\n".join(lines) + "\nBuys after the open if the opening move agrees.",
+                priority=4, tags="bell", view="today")
+
+
 def graduated(e, need):
     """A whisper reached the comment minimum: it's a conversation now, and INRTIA reads it for real."""
     days = e.get("days", 0)

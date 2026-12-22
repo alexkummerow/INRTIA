@@ -952,9 +952,17 @@ def alerts(state, sess, items, whisper_list=None):
     """Morning briefing (once, premarket from 8:00 ET) and daily recap (once, after 4:05 PM ET)."""
     sent = load("notify.json", {})
     today, mins = d2s(NOW.date()), NOW.hour * 60 + NOW.minute
+    ready = [i for i in items if i.get("status") == "prep"]
+    told = set((sent.get("prepared") or {}).get(d2s(sess), []))
     if state == "premarket" and mins >= 8 * 60 and sess == NOW.date() and sent.get("briefing") != today:
         notify.briefing(items, NOW.strftime("%a %b %-d"), whisper_list)
         sent["briefing"] = today
+        told |= {i["t"] for i in ready}   # the briefing already named them
+    new = [i for i in ready if i["t"] not in told]
+    if new:   # a stock turned Prepare since the last alert: tell right away, any hour, once per session
+        notify.prepared(new, sess.strftime("%a %b %-d"))
+        told |= {i["t"] for i in new}
+    sent["prepared"] = {d2s(sess): sorted(told)}
     if state in ("postmarket", "closed") and mins >= 16 * 60 + 5 and is_session(NOW.date()) and sent.get("recap") != today:
         fw = load("forward.json", {"open": [], "closed": []})
         notify.recap([p for p in fw["closed"] if str(p.get("closed", ""))[:10] == today], fw["open"])
