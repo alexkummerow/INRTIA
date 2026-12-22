@@ -50,3 +50,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T13:07:16Z,NVDA,2,-0.5,0,0.5,0.5,0.1,puts,China chip export curbs
 2026-12-22T13:22:18Z,CL,2,-0.6,0,0,0.3,0.2,none,crude short liquidations
 2026-12-22T13:22:18Z,XOM,2,0.3,0,0,0,0.2,none,institutional 13F stake buying
+2026-12-22T13:37:18Z,NVDA,3,0.4,0,0,0.1,0.2,none,AI chip export controls
+2026-12-22T13:37:18Z,NKE,2,-0.6,0,0,0.5,0.05,puts,"analyst cuts target, stock slump"
+2026-12-22T13:37:18Z,ASTS,2,0.7,0,0,0.05,0.7,none,carrier D2D deal surge
