@@ -4,3 +4,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-21T09:05:22Z,AVGO,4,0.2,0.25,0,0.35,0.15,calls,"AI chip selloff, bubble fears"
 2026-12-21T09:05:22Z,AMD,4,0.3,0.25,0,0.25,0.25,calls,Record data center revenue
 2026-12-22T09:07:45Z,MU,5,0.2,0.2,0,0.3,0.3,none,"earnings reaction, margin outlook"
+2026-12-22T17:36:08Z,NVDA,10,-0.3,0.2,0.2,0.4,0.3,none,chip export ban selloff
+2026-12-22T17:36:08Z,SLV,5,0.2,0.4,0.2,0.2,0.3,calls,silver ETF physical backing debate
+2026-12-22T17:36:08Z,SPY,3,0.1,0.3,0.1,0.2,0.4,none,PCE inflation report ahead
+2026-12-22T17:36:08Z,GOOGL,2,0.4,0.4,0,0.1,0.2,calls,dip after one-year low
+2026-12-22T17:36:08Z,MU,2,-0.4,0,0.1,0.3,0.1,none,stock falls after earnings
