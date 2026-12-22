@@ -149,3 +149,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T20:07:18Z,DG,3,-0.6,0,0,0.4,0,none,Insider share sales
 2026-12-22T20:07:18Z,NVDA,2,-0.3,0,0,0.3,0.1,none,Chip export controls bill
 2026-12-22T20:07:18Z,AMD,2,-0.2,0,0,0.3,0.1,none,Chip export controls bill
+2026-12-22T20:22:21Z,MP,3,0.7,0.67,0,0.1,0.6,calls,China chip-bill rare earths rally
+2026-12-22T20:22:21Z,AAPL,1,0.0,0,0,0.2,0,none,iOS security update
+2026-12-22T20:22:21Z,SPY,2,0.4,0.5,0,0.2,0.4,calls,large options and dark pool flow
+2026-12-22T20:22:21Z,QQQ,2,0.1,0,0,0.1,0.2,none,large dark pool orders
