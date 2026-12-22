@@ -85,13 +85,16 @@ The first five ride the crowd and are blocked once the move is priced in or the 
 | Rule | Action |
 | --- | --- |
 | +20% | Doesn't sell: starts watching for the top |
-| Then | Sells on the first 3% drop from the contract's high |
-| −10% | Stop |
+| Then | Sells on the first 8% drop from the contract's high |
+| Stock stop | Sells if the stock moves 0.75× its normal daily move against the signal (about 2–3% for a volatile stock): the crowd's call was wrong |
+| −35% | Backstop on the option itself, for anything the stock stop misses |
 | 4 hours | Time limit, never applied to a trade already past +20% |
 | 3:50 PM New York time | Same-day trades closed |
 | Earnings run-ups | Sold in the session before the report |
 
-Each paper trade buys 1 contract at the live ask, after a 65¢ commission each way. Results are judged on % return, with dollars alongside.
+Each paper trade buys 1 contract at the live ask, after a 65¢ commission each way.
+
+Why a stock stop instead of a −10% option stop: a trade starts down by the bid-ask spread, so −10% on the option sat inside normal noise and stopped out about 3 in 4 trades within 20 minutes in simulation, even when the signal was right. A grid of 1,280 exit settings across 18 market scenarios put the sweet spot at a 0.75× stock stop, a 35% backstop and an 8% trail. Results are judged on % return, with dollars alongside.
 
 ## The page
 
@@ -145,4 +148,6 @@ python3 tests/mock_run.py        # the whole engine against a fake market
 python3 tests/whisper_mock.py    # whispers, graduation alerts, briefing line
 python3 tests/watch_mock.py      # the 1-minute watcher (set INRTIA_ENGINE=0)
 python3 tests/engine_mock.py     # the watcher's engine runs and pushes
+python3 tests/exit_mock.py       # stock stop, backstop, trailing exit
+python3 tests/accuracy_mock.py   # signal accuracy scoring
 ```
