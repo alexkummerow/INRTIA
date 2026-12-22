@@ -119,3 +119,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T17:22:16Z,MSFT,2,-0.2,0,0,0.3,0.1,none,"AI safety warning, tech rotation"
 2026-12-22T17:22:16Z,GOOGL,3,0.4,0,0,0,0.3,none,"Waymo ride growth, DeepMind security"
 2026-12-22T17:22:16Z,SPY,3,0.2,0.33,0.33,0.2,0.5,none,"0DTE options gains, putcall"
+2026-12-22T17:37:20Z,AMGN,2,0.1,0,0,0,0.1,none,signed material deal
+2026-12-22T17:37:20Z,NVDA,3,0.1,0.33,0,0.1,0.4,none,"S&P downgrade, price targets"
