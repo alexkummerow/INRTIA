@@ -623,7 +623,8 @@ def setups(f, thr=1.2):
         o.append(("CONTINUATION", 1 if f["mom5"] > 0 else -1))
     if f["fear"] >= 3 and f["ret1"] > 0 and f["close"] > f["low3"]: o.append(("RECOVERY", 1))
     if f["s"] > 0.5 and f["accel"] < 0 and f["mom5"] < f["mom_prev"] and f["age"] >= 2: o.append(("EXHAUSTION", -1))
-    if f["s"] > 0.3 and f["mom10"] < -0.06: o.append(("DENIAL", -1))
+    # denial = the crowd stays bullish while the stock is STILL sinking; a stock already bouncing back isn't in denial
+    if f["s"] > 0.3 and f["mom10"] < -0.06 and f["mom5"] < 0: o.append(("DENIAL", -1))
     if f["s"] < -0.6 and f["ratio"] >= max(thr, 1.8) and f["ret1"] < -0.03: o.append(("CAPITULATION", 1))
     # once the crowd is worn out, don't ride it: no new calls on fading excitement, no new puts on fading fear.
     # only the setups that bet against a tired crowd (Exhaustion, Denial, Recovery, Capitulation) stay.
