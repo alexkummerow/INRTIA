@@ -124,3 +124,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T17:52:20Z,MU,4,0.3,0.5,0.25,0.2,0.3,calls,AI memory demand thesis
 2026-12-22T17:52:20Z,QQQ,2,-0.5,0,0.5,0.5,0.4,puts,weak consumer confidence data
 2026-12-22T17:52:20Z,NVDA,3,-0.4,0,0,0.5,0.2,none,"export controls, credit downgrade"
+2026-12-22T18:07:18Z,ASML,3,-0.4,0,0,0.4,0.1,none,China export chip bill
+2026-12-22T18:07:18Z,DJT,3,-0.7,0,0,0.3,0.1,puts,all-time low selloff
+2026-12-22T18:07:18Z,SPY,2,0.4,0.5,0,0,0.5,calls,"gap up, promo posts"
+2026-12-22T18:07:18Z,AAPL,2,-0.2,0,0,0.2,0.1,none,intraday support breakdown
