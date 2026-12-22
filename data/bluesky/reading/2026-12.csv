@@ -140,3 +140,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T18:52:38Z,SPY,3,-0.4,0,0,0.6,0.1,none,"consumer confidence crash, inflation dat"
 2026-12-22T18:52:38Z,NVDA,3,-0.5,0,0,0.5,0.1,none,"S&P downgrade, export controls"
 2026-12-22T18:52:38Z,AAPL,3,0.2,0,0,0.2,0.2,none,security flaw warning
+2026-12-22T19:07:20Z,MSTR,5,0.5,0.6,0,0.1,0.5,calls,quant buy signal promotion
+2026-12-22T19:07:20Z,AMD,2,-0.4,0,0,0.4,0.1,none,AI chip export controls
+2026-12-22T19:07:20Z,INTC,2,-0.3,0,0,0.2,0.1,none,options flow alerts
