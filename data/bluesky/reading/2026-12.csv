@@ -194,3 +194,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T22:37:16Z,ZIP,3,-0.4,0,1,0.2,0,puts,insider share sales
 2026-12-22T22:37:16Z,OKTA,3,-0.3,0,0.67,0.1,0,puts,insider share sales
 2026-12-22T22:37:16Z,NVDA,3,-0.7,0,0.33,0.4,0,puts,China chip export backlash
+2026-12-22T22:52:18Z,VST,4,0.3,0.25,0.25,0.05,0.3,none,PJM capacity auction price cap
+2026-12-22T22:52:18Z,NVDA,4,-0.4,0,0,0.35,0.1,none,"S&P downgrade, chip export curbs"
+2026-12-22T22:52:18Z,AVGO,2,0.0,0,0,0.05,0.15,none,"dark pool block, congressional trade"
+2026-12-22T22:52:18Z,BWB,2,0.3,0,0,0,0.2,none,$30M buyback approval
+2026-12-22T22:52:18Z,CEG,2,0.2,0,0,0,0.25,none,PJM capacity auction results
