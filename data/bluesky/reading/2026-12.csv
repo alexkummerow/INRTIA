@@ -62,3 +62,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T14:22:20Z,QQQ,2,-0.3,0,0.5,0.4,0.1,puts,"overnight gaps, Micron earnings"
 2026-12-22T14:22:20Z,NVDA,3,-0.5,0,0.33,0.5,0.1,none,China chip export bill
 2026-12-22T14:22:20Z,SPY,2,0.4,0.5,0,0.1,0.4,calls,gap-up after rallies
+2026-12-22T14:37:37Z,SONY,4,0.3,0,0,0,0.4,none,Zelda movie news
+2026-12-22T14:37:37Z,SOXL,3,-0.7,0,0,0.5,0.1,none,Long liquidations flush
+2026-12-22T14:37:37Z,SNDK,2,-0.6,0,0.5,0.5,0.2,puts,"Earnings puts, liquidations"
+2026-12-22T14:37:37Z,SPY,2,0.2,0,0,0.2,0.1,none,"Gamma walls, jobs data"
