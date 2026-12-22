@@ -138,6 +138,8 @@ def main():
     started = dt.datetime.now(m.ET)
     m.NOW = started
     state, sess, _ = m.market_clock()
+    global STOP_AT
+    STOP_AT = m.close_min(started.date()) + 5      # 1:05 PM on an early-close day like Christmas Eve
     mins = started.hour * 60 + started.minute
     engine = Engine()
     if sess != started.date() or mins >= STOP_AT:

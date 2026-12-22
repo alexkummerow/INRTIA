@@ -40,6 +40,24 @@ DEFAULT_CFG = {"size": 0, "tp": 0.20, "sl": 0.35, "stock_stop": 0.75, "hold_minu
 NOW = dt.datetime.now(ET)
 CFG = dict(DEFAULT_CFG)   # replaced in main(); features() reads the chatter-quality settings from here
 OPEN_DAYS = {}            # market calendar from Tradier: date -> "open"/"closed"
+CLOSE_AT = {}             # date -> minute of the day the session closes (960 = 4:00 PM; 780 on a 1:00 PM early close)
+
+
+def close_min(d=None):
+    return CLOSE_AT.get(d2s(d or NOW.date()), 960)
+
+
+def early_by(d=None):
+    """Minutes the session closes early (180 on Christmas Eve), so every same-day deadline moves up with it."""
+    return max(0, 960 - close_min(d))
+
+
+def flat_min(cfg, d=None):
+    return hm(cfg["flat_by"]) - early_by(d)
+
+
+def until_min(cfg, d=None):
+    return hm(cfg["entry_until"]) - early_by(d)
 
 
 # ---------------------------------------------------------------- helpers
@@ -132,16 +150,19 @@ def market_clock():
         cal = tradier("/markets/calendar", month=f"{m[1]:02d}", year=m[0])
         for d in aslist(((cal or {}).get("calendar") or {}).get("days", {}).get("day")):
             days[d.get("date")] = d.get("status")
+            end = ((d.get("open") or {}).get("end") or "") if d.get("status") == "open" else ""
+            if end:
+                CLOSE_AT[d.get("date")] = hm(end)
     OPEN_DAYS.update(days)
     clk = (tradier("/markets/clock") or {}).get("clock") or {}
     state = clk.get("state")
-    is_open = lambda d: days.get(d2s(d)) == "open" if days else d.weekday() < 5
+    is_open = lambda d: days[d2s(d)] == "open" if d2s(d) in days else d.weekday() < 5   # a day the calendar lacks: weekdays
     mins = NOW.hour * 60 + NOW.minute
     if not state:
         if not is_open(today):
             state = "closed"
         else:
-            state = "premarket" if 240 <= mins < 570 else "open" if 570 <= mins < 960 else "postmarket" if 960 <= mins < 1200 else "closed"
+            state = "premarket" if 240 <= mins < 570 else "open" if 570 <= mins < close_min(today) else "postmarket" if close_min(today) <= mins < 1200 else "closed"
     if is_open(today) and state in ("premarket", "open") or (is_open(today) and mins < 240):
         sess = today
     else:
@@ -259,7 +280,7 @@ def update_buzz(ape, state):
     buzz = load(f"buzz/{key}.json", {})
     day = buzz.setdefault(d2s(NOW.date()), {})
     mins = NOW.hour * 60 + NOW.minute
-    slot = "pre" if (state == "premarket" or (state == "open" and mins < 600)) else "post" if state in ("postmarket", "closed") and mins >= 960 else None
+    slot = "pre" if (state == "premarket" or (state == "open" and mins < 600)) else "post" if state in ("postmarket", "closed") and mins >= close_min() else None
     if slot and slot not in day:
         day[slot] = ape
         day[slot + "_at"] = NOW.strftime("%H:%M")
@@ -683,7 +704,7 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
         items.append(e)
     items.sort(key=lambda x: (x["setup"] is None or x["ambig"], -x["score"]))
     mins = NOW.hour * 60 + NOW.minute
-    in_window = state == "open" and sess == NOW.date() and hm(cfg["entry_after"]) <= mins <= hm(cfg["entry_until"])
+    in_window = state == "open" and sess == NOW.date() and hm(cfg["entry_after"]) <= mins <= until_min(cfg)
     for e in items[:10]:
         if e["setup"] and not e["ambig"] and e["score"] >= cfg["min_score"] - 10:
             runup = e["setup"] == "EARNINGS RUN-UP"
@@ -760,13 +781,13 @@ def forward(cfg, items, ape, state, sess, step=15):
                 if not reason and not multi and not p.get("armed") and held >= cfg["hold_minutes"]:
                     reason = "Time limit"
                 # close on the last check that can happen before flat_by
-                if not reason and mins + step > hm(cfg["flat_by"]) and (not multi or today >= p["exit_by"]):
+                if not reason and mins + step > flat_min(cfg) and (not multi or today >= p["exit_by"]):
                     reason = "Before earnings" if multi else "End of day"
             elif p.get("exit_by") and state != "open":
-                if today > p["exit_by"] or (today == p["exit_by"] and mins >= 960):
+                if today > p["exit_by"] or (today == p["exit_by"] and mins >= close_min()):
                     reason = "Market closed before exit"  # a late run missed the planned exit: last bid seen
                     bid = p.get("bid", p["entry"])
-            elif state != "open" and (p["opened"][:10] < today or mins >= 960):
+            elif state != "open" and (p["opened"][:10] < today or mins >= close_min()):
                 reason = "Market closed before exit"  # a late run missed the close: exit at the last bid seen
                 bid = p.get("bid", p["entry"])
             if reason:
@@ -1025,7 +1046,7 @@ def shadow(cfg, items, state, sess):
     by_t = {i["t"]: i for i in items}
     live = [r for r in sh["trades"] if r["day"]["exit"] is None or r["multi"]["exit"] is None]
     today, mins = NOW.date(), NOW.hour * 60 + NOW.minute
-    last_check = mins + 15 > hm(cfg["flat_by"])           # the last engine run that can happen before flat_by
+    last_check = mins + 15 > flat_min(cfg)           # the last engine run that can happen before flat_by
     q = quotes(list(dict.fromkeys(r["symbol"] for r in live))) if live and TOKEN and state == "open" else {}
     for r in live:
         opened = dt.date.fromisoformat(r["opened"][:10])
@@ -1169,7 +1190,7 @@ def main():
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
     save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
-                          "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60],
+                          "gap_known": gap_known, "close_at": close_min(sess), "config": cfg, "status": status, "items": items[:60],
                           "whispers": wl, "whisper_stats": wstats, "timing": timing, "accuracy": acc})
     res = load("research.json", None)
     if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
