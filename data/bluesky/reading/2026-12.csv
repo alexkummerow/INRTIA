@@ -109,3 +109,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T16:37:33Z,NVDA,2,-0.3,0,0.5,0.2,0.1,puts,"bearish call flow, succession plan"
 2026-12-22T16:37:33Z,SPY,3,-0.3,0,0.7,0.3,0.4,puts,"0DTE put bets, market top"
 2026-12-22T16:37:33Z,AMD,3,-0.7,0,0.7,0.6,0.1,puts,"chip curbs, China revenue exposure"
+2026-12-22T16:52:38Z,AAPL,1,-0.4,0,0,0.3,0.1,none,stop loss hit
+2026-12-22T16:52:38Z,USAR,2,0.2,0,0,0.1,0.3,none,rare earth hedge rally
