@@ -99,3 +99,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T15:52:19Z,AZO,1,0.1,0,0,0,0.1,none,stock price vs targets
 2026-12-22T15:52:19Z,MU,3,-0.4,0.33,0,0.4,0.2,calls,"post-earnings selloff, China renegotiati"
 2026-12-22T15:52:19Z,SPY,1,0.7,0,1,0,0.6,puts,bought $728 put
+2026-12-22T16:07:17Z,NVDA,4,-0.3,0,0,0.4,0.2,none,export controls chip selloff
+2026-12-22T16:07:17Z,SMH,2,-0.6,0,0.5,0.6,0.1,puts,chip export bill selloff
+2026-12-22T16:07:17Z,QQQ,2,-0.1,0,0,0.2,0.1,none,"jobless claims, AI doom jokes"
