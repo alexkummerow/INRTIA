@@ -6,3 +6,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T04:10:23Z,META,3,0.4,0.33,0,0.1,0.3,calls,"breakout level, rate worries"
 2026-12-22T04:23:33Z,MSTR,2,0.2,0,0,0.1,0.3,none,Strategy BTC purchases
 2026-12-22T04:23:33Z,ASTS,2,0.3,0,0,0.1,0.3,none,ASTS price levels
+2026-12-22T05:28:16Z,ROCK,2,0.2,0,0,0,0.1,none,quant model trade recap
+2026-12-22T05:28:16Z,INOD,2,0.2,0,0,0,0.1,none,quant model trade recap
+2026-12-22T05:28:16Z,PLTR,3,0.6,0.33,0,0,0.5,calls,"stock up, candlestick patterns"
+2026-12-22T05:28:16Z,MU,3,0.4,0.67,0,0.2,0.2,calls,AI memory cycle thesis
