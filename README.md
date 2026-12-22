@@ -96,6 +96,15 @@ Each paper trade buys 1 contract at the live ask, after a 65¢ commission each w
 
 Why a stock stop instead of a −10% option stop: a trade starts down by the bid-ask spread, so −10% on the option sat inside normal noise and stopped out about 3 in 4 trades within 20 minutes in simulation, even when the signal was right. A grid of 1,280 exit settings across 18 market scenarios put the sweet spot at a 0.75× stock stop, a 35% backstop and an 8% trail. Results are judged on % return, with dollars alongside.
 
+### Shadow exits (measured, never traded)
+
+Every paper trade is also tracked two other ways, to test whether exits should follow the crowd instead of the price:
+
+- **Crowd exit, same day:** hold through price dips while the crowd still backs the trade; sell by 3:50 PM.
+- **Crowd exit, multi-day:** the same, but it may hold overnight, up to 3 sessions, or until 2 days before expiration.
+
+"The crowd turned" means the stock reaches Euphoria or Exhaustion, the setup disappears, flips direction or turns mixed, the score drops below the minimum, or the stock drops out of the scored list. Both versions keep the −35% backstop. They're checked on each engine run (every 15 minutes), so their prices are estimates. They're saved in `data/shadow.json` and compared on the Results page; they never open, close or change a real paper trade. Set `INRTIA_SHADOW=0` to switch them off. The winner is picked at the end-of-round review, not mid-round.
+
 ## The page
 
 - **Today:** the top setups, the stage, the checks, and the exact order with an exit plan and a Copy order button.
@@ -120,7 +129,7 @@ The morning briefing (with whispers), Bought, Closed (with % and $), "whisper be
 | `scripts/crowd_reader.py` | AI crowd reading with the Claude API, with a daily token budget |
 | `scripts/bluesky_reader.py`, `scripts/youtube_reader.py` | Chatter readers |
 | `data/config.json` | The rules. Edit on GitHub; the next run uses them |
-| `data/*.json` | Signals, paper trades, research, whispers, mood history |
+| `data/*.json` | Signals, paper trades, shadow exits, research, whispers, mood history |
 | `.github/workflows/` | `inrtia-watch.yml`, `inrtia.yml` (backups), `bluesky.yml`, `youtube.yml` |
 | `tests/` | Offline tests with a fake market |
 
@@ -150,4 +159,5 @@ python3 tests/watch_mock.py      # the 1-minute watcher (set INRTIA_ENGINE=0)
 python3 tests/engine_mock.py     # the watcher's engine runs and pushes
 python3 tests/exit_mock.py       # stock stop, backstop, trailing exit
 python3 tests/accuracy_mock.py   # signal accuracy scoring
+python3 tests/shadow_mock.py     # shadow crowd exits
 ```
