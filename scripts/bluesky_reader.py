@@ -12,7 +12,11 @@ Files it writes:
   data/bluesky/history/YYYY-MM.csv   one row per ticker per run
   data/bluesky/latest.json           rollup the INRTIA page reads (1h / 24h / 7-day)
 
-Only counts are stored - no post text, no user names.
+Only counts are stored in the repo - no post text, no user names.
+
+For the AI reading, a few recent post texts per stock are kept for up to 3 hours in
+.cache/bluesky_pending.json, so a stock can be read once enough posts have built up across runs.
+That file is never committed: the workflow keeps it in GitHub's Actions cache between runs.
 """
 import asyncio
 import csv
@@ -46,6 +50,8 @@ ENDPOINTS = [os.environ["JETSTREAM_URL"]] if os.environ.get("JETSTREAM_URL") els
 MAX_RUN_SECONDS = int(os.environ.get("MAX_RUN_SECONDS", 8 * 60))  # stop and save before the job times out
 FIRST_RUN_LOOKBACK_MIN = 15      # the very first run starts this far back
 MAX_TAGS_PER_POST = 5            # posts listing more cashtags than this are usually spam/lists
+PENDING = ROOT / ".cache" / "bluesky_pending.json"   # not in git (see the docstring)
+PENDING_HOURS = 3                # how long a post waits to be read with others about the same stock
 
 # $TICKER or $BRK.B, not $100, not part of a word.
 CASHTAG = re.compile(r"(?<![\w$])\$([A-Za-z]{1,5}(?:\.[A-Za-z]{1,2})?)(?![\w.])")
@@ -211,6 +217,37 @@ def rollup(now):
             "tickers": tickers}
 
 
+def pending_sampler(win, end, known=None):
+    """Adds this run's sampled posts to the 3-hour pending pool and returns a Sampler over the pool."""
+    try:
+        pool = json.loads(PENDING.read_text())
+    except Exception:
+        pool = {}
+    cutoff = (end - timedelta(hours=PENDING_HOURS)).timestamp()
+    stamp = end.timestamp()
+    for t, posts in win.sampler.posts.items():
+        if known and t not in known:   # only real stocks get read, so only they wait in the pool
+            continue
+        pool.setdefault(t, []).extend([stamp, p] for p in posts)
+    s = crowd_reader.Sampler()
+    for t in list(pool):
+        keep = [x for x in pool[t] if x[0] >= cutoff][-crowd_reader.POSTS_PER_TICKER:]
+        if keep:
+            pool[t] = keep
+            for _, p in keep:
+                s.add(t, p)
+        else:
+            del pool[t]
+    return s, pool
+
+
+def save_pending(pool, sent):
+    for t in sent:          # read (or tried): start that stock's pool over
+        pool.pop(t, None)
+    PENDING.parent.mkdir(parents=True, exist_ok=True)
+    PENDING.write_text(json.dumps(pool, separators=(",", ":")))
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     state_file = OUT / "state.json"
@@ -226,9 +263,16 @@ def main():
 
     save_window(cursor, end, win)
     state_file.write_text(json.dumps({"cursor_us": end, "updated": iso(end)}, indent=1))
-    crowd_reader.read(win.sampler, OUT, datetime.fromtimestamp(end / 1e6, timezone.utc), min_posts=3,
-                      only=crowd_reader.known_stocks(ROOT / "data"))
+    end_dt = datetime.fromtimestamp(end / 1e6, timezone.utc)
+    known = crowd_reader.known_stocks(ROOT / "data")
+    sampler, pool = pending_sampler(win, end_dt, known)
+    sent = []
+    crowd_reader.read(sampler, OUT, end_dt, min_posts=3, only=known, sent=sent)
+    save_pending(pool, sent)
     latest = rollup(datetime.now(timezone.utc))
+    if known:   # flag real stocks, so the page can skip words and tokens written like tickers ($ANT, $HOME)
+        for t, v in latest["tickers"].items():
+            v["stock"] = t in known
     latest["reading"] = crowd_reader.rollup(OUT, datetime.now(timezone.utc))
     (OUT / "latest.json").write_text(json.dumps(latest, separators=(",", ":")))
     top = ", ".join(f"${t} {v['m24h']}" for t, v in list(latest["tickers"].items())[:10])

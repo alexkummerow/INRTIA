@@ -64,7 +64,7 @@ class Sampler:
 
 
 def _call(prompt):
-    body = json.dumps({"model": MODEL, "max_tokens": 2000, "system": SYSTEM,
+    body = json.dumps({"model": MODEL, "max_tokens": 4000, "system": SYSTEM,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -76,6 +76,30 @@ def _clip(x, lo, hi):
     try:
         return round(max(lo, min(hi, float(x))), 3)
     except (TypeError, ValueError):
+        return None
+
+
+def parse_reply(text):
+    """The model's JSON reply as {TICKER: {...}}. Tolerates code fences, words around the JSON, "$NVDA"-style keys
+    and a reply cut off part-way (keeps every ticker that came through whole)."""
+    text = re.sub(r"```(?:json)?", "", text or "")
+    a, b = text.find("{"), text.rfind("}")
+    data = None
+    if a >= 0 and b > a:
+        try:
+            data = json.loads(text[a:b + 1])
+        except json.JSONDecodeError:
+            data = None
+    if not isinstance(data, dict):
+        data = {k: v for k, v in ((k, _loads(v)) for k, v in
+                re.findall(r'"\$?([A-Za-z]{1,5}(?:\.[A-Za-z]{1,2})?)"\s*:\s*(\{[^{}]*\})', text)) if v is not None}
+    return {str(k).lstrip("$").upper(): v for k, v in data.items() if isinstance(v, dict)}
+
+
+def _loads(s):
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
         return None
 
 
@@ -103,7 +127,7 @@ def known_stocks(data_dir):
     return {t.upper() for t in out if t}
 
 
-def read(sampler, out_dir, end, min_posts=3, call=None, only=None):
+def read(sampler, out_dir, end, min_posts=3, call=None, only=None, sent=None):
     """Reads the sampled posts, appends scores to out_dir/reading/YYYY-MM.csv. Returns {ticker: scores}.
     only: if given, read just these tickers (e.g. real stocks, so crypto chatter isn't paid for)."""
     call = call or _call
@@ -114,6 +138,8 @@ def read(sampler, out_dir, end, min_posts=3, call=None, only=None):
              if sampler.count[t] >= min_posts and (not only or t in only)][:MAX_TICKERS]
     if not picks:
         return {}
+    if sent is not None:
+        sent.extend(picks)
     usage_file = out_dir / "reading" / "usage.json"
     usage_file.parent.mkdir(parents=True, exist_ok=True)
     usage = json.loads(usage_file.read_text()) if usage_file.exists() else {}
@@ -135,12 +161,13 @@ def read(sampler, out_dir, end, min_posts=3, call=None, only=None):
     usage[day] = usage.get(day, 0) + int(u.get("input_tokens", 0)) + int(u.get("output_tokens", 0))
     usage_file.write_text(json.dumps({k: v for k, v in usage.items() if k >= (end - timedelta(days=31)).strftime("%Y-%m-%d")}))
     text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-    m = re.search(r"\{.*\}", text, re.S)
-    try:
-        data = json.loads(m.group(0)) if m else {}
-    except json.JSONDecodeError:
-        print("reading: could not parse the model's reply")
+    data = parse_reply(text)
+    if not data:   # the reply holds scores only, never post text, so a short piece of it is safe to log
+        print(f"reading: could not use the reply (stop: {resp.get('stop_reason')}): {text[:160]!r}")
         return {}
+    missing = [t for t in picks if not (data.get(t) or {}).get("n")]
+    if missing:
+        print(f"reading: no usable scores for {', '.join(missing)} (model found no posts about them)")
     out = {}
     for t in picks:
         d = data.get(t) or {}
