@@ -121,3 +121,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T17:22:16Z,SPY,3,0.2,0.33,0.33,0.2,0.5,none,"0DTE options gains, putcall"
 2026-12-22T17:37:20Z,AMGN,2,0.1,0,0,0,0.1,none,signed material deal
 2026-12-22T17:37:20Z,NVDA,3,0.1,0.33,0,0.1,0.4,none,"S&P downgrade, price targets"
+2026-12-22T17:52:20Z,MU,4,0.3,0.5,0.25,0.2,0.3,calls,AI memory demand thesis
+2026-12-22T17:52:20Z,QQQ,2,-0.5,0,0.5,0.5,0.4,puts,weak consumer confidence data
+2026-12-22T17:52:20Z,NVDA,3,-0.4,0,0,0.5,0.2,none,"export controls, credit downgrade"
