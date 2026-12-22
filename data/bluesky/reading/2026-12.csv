@@ -105,3 +105,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T16:22:19Z,SPY,4,-0.4,0.25,0.5,0.5,0.4,puts,"consumer confidence drop, recession fear"
 2026-12-22T16:22:19Z,MU,4,0.5,0.5,0.25,0.2,0.4,calls,AI memory supercycle thesis
 2026-12-22T16:22:19Z,COHR,3,-0.2,0,0,0.3,0.2,none,China AI data center curbs
+2026-12-22T16:37:33Z,GLXY,7,0.2,0.3,0,0.2,0.3,none,"CEO insider buy, BitGo ruling"
+2026-12-22T16:37:33Z,NVDA,2,-0.3,0,0.5,0.2,0.1,puts,"bearish call flow, succession plan"
+2026-12-22T16:37:33Z,SPY,3,-0.3,0,0.7,0.3,0.4,puts,"0DTE put bets, market top"
+2026-12-22T16:37:33Z,AMD,3,-0.7,0,0.7,0.6,0.1,puts,"chip curbs, China revenue exposure"
