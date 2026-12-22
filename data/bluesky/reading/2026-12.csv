@@ -186,3 +186,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T22:07:17Z,MU,3,-0.4,0,0,0.3,0.1,none,price target cut
 2026-12-22T22:07:17Z,QQQ,3,-0.4,0,0,0.3,0.1,none,chip export curbs selloff
 2026-12-22T22:07:17Z,NVDA,3,-0.4,0,0,0.3,0.1,none,"credit downgrade, export bills"
+2026-12-22T22:22:18Z,META,2,0.4,0,0,0,0.3,none,"KeyBanc target cut, dark pool"
+2026-12-22T22:22:18Z,AMZN,2,0.0,0,0.5,0,0.1,puts,congressional stock sale disclosure
+2026-12-22T22:22:18Z,OKTA,2,-0.3,0,1,0.1,0,puts,insider share sales
+2026-12-22T22:22:18Z,BAM,2,0.4,0,0,0,0.2,none,hydro portfolio acquisition
