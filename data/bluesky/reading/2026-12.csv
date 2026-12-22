@@ -111,3 +111,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T16:37:33Z,AMD,3,-0.7,0,0.7,0.6,0.1,puts,"chip curbs, China revenue exposure"
 2026-12-22T16:52:38Z,AAPL,1,-0.4,0,0,0.3,0.1,none,stop loss hit
 2026-12-22T16:52:38Z,USAR,2,0.2,0,0,0.1,0.3,none,rare earth hedge rally
+2026-12-22T17:07:21Z,NVDA,4,-0.3,0,0,0.3,0.1,none,S&P rating downgrade
+2026-12-22T17:07:21Z,MU,3,0.6,0.67,0,0.1,0.5,calls,AI memory leverage thesis
+2026-12-22T17:07:21Z,INTC,3,-0.4,0,0.33,0.4,0.1,puts,China AI chip commitments doubt
