@@ -96,3 +96,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T15:37:22Z,NVDA,3,-0.2,0,0,0.4,0.1,none,"China export controls, OpenAI moat"
 2026-12-22T15:37:22Z,AMD,3,-0.4,0,0.33,0.5,0.1,puts,AI export controls selloff
 2026-12-22T15:37:22Z,QQQ,3,-0.5,0,0.33,0.4,0.1,puts,"bearish put flow, dark pool"
+2026-12-22T15:52:19Z,AZO,1,0.1,0,0,0,0.1,none,stock price vs targets
+2026-12-22T15:52:19Z,MU,3,-0.4,0.33,0,0.4,0.2,calls,"post-earnings selloff, China renegotiati"
+2026-12-22T15:52:19Z,SPY,1,0.7,0,1,0,0.6,puts,bought $728 put
