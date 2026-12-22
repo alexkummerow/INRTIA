@@ -114,3 +114,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T17:07:21Z,NVDA,4,-0.3,0,0,0.3,0.1,none,S&P rating downgrade
 2026-12-22T17:07:21Z,MU,3,0.6,0.67,0,0.1,0.5,calls,AI memory leverage thesis
 2026-12-22T17:07:21Z,INTC,3,-0.4,0,0.33,0.4,0.1,puts,China AI chip commitments doubt
+2026-12-22T17:22:16Z,NVDA,5,-0.4,0,0,0.5,0.1,none,S&P credit downgrade governance
+2026-12-22T17:22:16Z,TEAM,6,0.4,0.5,0,0,0.2,calls,"quant buy signals, CEO purchase"
+2026-12-22T17:22:16Z,MSFT,2,-0.2,0,0,0.3,0.1,none,"AI safety warning, tech rotation"
+2026-12-22T17:22:16Z,GOOGL,3,0.4,0,0,0,0.3,none,"Waymo ride growth, DeepMind security"
+2026-12-22T17:22:16Z,SPY,3,0.2,0.33,0.33,0.2,0.5,none,"0DTE options gains, putcall"
