@@ -87,3 +87,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T15:07:20Z,AVGO,3,0.5,0.33,0,0,0.3,calls,infrastructure software growth
 2026-12-22T15:07:20Z,UAL,3,0.2,0,0,0.1,0.2,none,analyst Strong Buy rating
 2026-12-22T15:07:20Z,WFC,3,0.1,0,0,0,0.1,none,congressional trading disclosures
+2026-12-22T15:22:20Z,SOXL,4,-0.8,0.25,0.25,0.7,0.1,none,leveraged long liquidations
+2026-12-22T15:22:20Z,SPY,1,0.0,0,0,0,0,none,
+2026-12-22T15:22:20Z,QQQ,4,-0.6,0,0.25,0.6,0,puts,chip stocks drag
+2026-12-22T15:22:20Z,ASTS,3,0.5,0.33,0,0,0.5,calls,carrier satellite partnership news
+2026-12-22T15:22:20Z,DJT,3,-0.6,0,0,0.3,0,none,hitting all-time lows
