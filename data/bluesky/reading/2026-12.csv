@@ -132,3 +132,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T18:22:15Z,COST,2,0.0,0,0.5,0.2,0.1,puts,insider share sale
 2026-12-22T18:22:15Z,AVGO,3,-0.4,0,0.6,0.4,0.2,puts,"CEO share sale, bearish options"
 2026-12-22T18:22:15Z,MP,3,0.7,0.7,0,0,0.6,calls,chip export restrictions rally
+2026-12-22T18:37:20Z,NFLX,3,-0.4,0,0.33,0.3,0.3,puts,options flow puts
+2026-12-22T18:37:20Z,TLT,1,-0.2,0,0,0.3,0.1,none,inflation rates data
+2026-12-22T18:37:20Z,AMZN,2,0.2,0.5,0.5,0.1,0.2,none,price levels resistance
+2026-12-22T18:37:20Z,NBIS,3,0.0,0.33,0,0.2,0.3,none,6.4 share drop
+2026-12-22T18:37:20Z,QQQ,1,-0.3,0,0,0.2,0,none,buyer fatigue rejection
