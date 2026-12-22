@@ -92,3 +92,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T15:22:20Z,QQQ,4,-0.6,0,0.25,0.6,0,puts,chip stocks drag
 2026-12-22T15:22:20Z,ASTS,3,0.5,0.33,0,0,0.5,calls,carrier satellite partnership news
 2026-12-22T15:22:20Z,DJT,3,-0.6,0,0,0.3,0,none,hitting all-time lows
+2026-12-22T15:37:22Z,SNDK,2,0.2,0.5,0,0.2,0.3,calls,"quant buy signal, 13F flows"
+2026-12-22T15:37:22Z,NVDA,3,-0.2,0,0,0.4,0.1,none,"China export controls, OpenAI moat"
+2026-12-22T15:37:22Z,AMD,3,-0.4,0,0.33,0.5,0.1,puts,AI export controls selloff
+2026-12-22T15:37:22Z,QQQ,3,-0.5,0,0.33,0.4,0.1,puts,"bearish put flow, dark pool"
