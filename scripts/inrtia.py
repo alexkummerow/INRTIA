@@ -928,6 +928,48 @@ def whispers(items, sess, cfg):
     return top, stats, grads
 
 
+# ---------------------------------------------------------------- signal accuracy (record only, never trades)
+def accuracy(items, sess):
+    """Direction scoreboard. Every call or put signal is logged once per stock per session, with the price when it
+    first appeared, then scored by whether the stock moved that way by that session's close and the next session's.
+    Traded or not, so it builds evidence much faster than the paper trades do. Never changes a score or a trade."""
+    book = load("accuracy.json", {"log": []})
+    sd, have = d2s(sess), {(e["session"], e["t"]) for e in book["log"]}
+    for i in items:
+        if i.get("setup") and not i.get("ambig") and i.get("dir") and (sd, i["t"]) not in have:
+            ref = i.get("last") or i.get("close")
+            if ref:
+                book["log"].append({"t": i["t"], "session": sd, "dir": i["dir"], "setup": i["setup"], "status": i["status"],
+                                    "phase": i.get("phase"), "ref": round(ref, 4), "at": NOW.isoformat(timespec="minutes")})
+    today = d2s(NOW.date())
+    for e in book["log"]:
+        if e.get("next") is not None or e["session"] >= today:   # a session is scored once its daily close exists
+            continue
+        rows = history(e["t"], s2d(e["session"]) - dt.timedelta(days=5)) if TOKEN else []
+        day = next((r[4] for r in rows if r[0] == e["session"]), None)
+        nxt = next((r[4] for r in rows if r[0] > e["session"]), None)
+        if day and e.get("day") is None:
+            e["day"] = round(day / e["ref"] - 1, 4)
+        if nxt:
+            e["next"] = round(nxt / e["ref"] - 1, 4)
+    book["log"] = book["log"][-3000:]
+    save("accuracy.json", book)
+    done = [e for e in book["log"] if e.get("day") is not None]
+
+    def grp(rows):
+        if not rows:
+            return {"n": 0}
+        nx = [e for e in rows if e.get("next") is not None]
+        return {"n": len(rows), "right": sum(1 for e in rows if e["day"] * e["dir"] > 0),
+                "n_next": len(nx), "right_next": sum(1 for e in nx if e["next"] * e["dir"] > 0),
+                "avg": round(statistics.mean(e["day"] * e["dir"] for e in rows), 4)}
+    recent = sorted(done, key=lambda e: (e["session"], e["at"]))[-10:][::-1]
+    return {"all": grp(done), "calls": grp([e for e in done if e["dir"] > 0]), "puts": grp([e for e in done if e["dir"] < 0]),
+            "setups": {k: grp([e for e in done if e["setup"] == k]) for k in sorted({e["setup"] for e in done})},
+            "pending": len(book["log"]) - len(done),
+            "recent": [{k: e.get(k) for k in ("t", "session", "dir", "setup", "status", "day", "next")} for e in recent]}
+
+
 def broker_timing(items, cfg, sess, state, cap=10):
     """Display only: Tradier's view of each whisper (price move, and how pricey its options are) for the page's
     early / building / too-late colors. Runs after the paper test, and never feeds a score, a status or a trade."""
@@ -1008,12 +1050,17 @@ def main():
     except Exception as ex:
         timing = {}
         log("timing: skipped,", ex)
+    try:
+        acc = accuracy(items, sess) if TOKEN else None
+    except Exception as ex:
+        acc = None
+        log("accuracy: skipped,", ex)
     status = {"tradier": bool(TOKEN), "sandbox": SANDBOX, "apewisdom": len(ape), "mood_days": len(mood),
               "earnings": sum(1 for v in earn.values() if v),
               "mood_last": max(mood) if mood else None}
     save("signals.json", {"generated": NOW.isoformat(timespec="minutes"), "market": state, "session": d2s(sess),
                           "gap_known": gap_known, "config": cfg, "status": status, "items": items[:60],
-                          "whispers": wl, "whisper_stats": wstats, "timing": timing})
+                          "whispers": wl, "whisper_stats": wstats, "timing": timing, "accuracy": acc})
     res = load("research.json", None)
     if (state in ("postmarket", "closed") and (not res or res.get("generated", "")[:10] != d2s(NOW.date()))) or (res is None and len(mood) >= 40):
         counts = {}
