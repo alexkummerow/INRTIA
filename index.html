@@ -189,11 +189,18 @@ function crowdRows(skip){const items=SIG.items||[],need=SIG.config?.min_comments
  const all=[...items,...[...wh.values()].filter(w=>!have.has(w.t)).map(w=>({...w,comments_prev:w.prev}))].map(x=>({...(SIG.timing?.[x.t]||{}),...x,iv_rv:x.iv_rv??SIG.timing?.[x.t]?.iv_rv,mom5:x.mom5??SIG.timing?.[x.t]?.mom5,priced:x.priced??SIG.timing?.[x.t]?.priced})).filter(x=>!skip.has(x.t)&&x.phase!=='Dormancy');
  const byT=(a,b)=>TMO[timing(a).k]-TMO[timing(b).k]||b.comments-a.comments;
  return{need,wh,whisper:all.filter(x=>x.comments>=3&&x.comments<need&&x.comments>(x.comments_prev??0)).sort(byT),loud:all.filter(x=>x.comments>=need).sort(byT)}}
+function missing(x){const m=[],s=x.s??0;if(x.ambig)m.push('signals point both ways');
+ if(x.ratio!=null&&x.ratio<1.2)m.push(`buzz ${f2(x.ratio,1)}× normal, needs 1.2×`);
+ if(Math.abs(s)<0.15)m.push(`mood too mixed to pick calls or puts (${s>0?'+':''}${f2(s,2)})`);
+ else if(x.vel!=null&&(s>0?x.vel<0:x.vel>0))m.push(`the crowd is ${s>0?'cooling off':'calming down'}, not building`);
+ if(x.phase==='Exhaustion')m.push('talk is fading');
+ if(x.priced!=null&&x.priced>=1.5)m.push('the move is already priced in');
+ return m}
 function crowdRow(x,wh,need){const m=timing(x),pi=PHASES.indexOf(x.phase),c=chatter(x.t),r=crowdRead(x.t),w=wh.get(x.t);
  const kind=x.comments<need?`<b>Whisper</b> ${x.comments} of ${need}`:`<b>Conversation</b> ${x.comments} comments`;
  const live=x.reddit_mentions!=null?`Reddit mentions now ${x.reddit_mentions}${x.reddit_mentions_24h?` vs ${x.reddit_mentions_24h} a day ago${x.reddit_mentions>=2*x.reddit_mentions_24h?' <b class="up">surging</b>':x.reddit_mentions*2<=x.reddit_mentions_24h?' <b class="dn">cooling</b>':''}`:''}`:'';
  const bits=[kind,`was ${x.comments_prev??0}`,live,c?.bsky?`Bluesky ${c.bsky}`:'',c?.yt?`YouTube ${c.yt}`:'',LEAN[leanOf(x)],r&&r.lean!=='none'?`crowd buying ${r.lean}`:'',r?.story?esc(r.story):'',w?.since&&w.since!==SIG.session?`since ${dTxt(w.since,{month:'short',day:'numeric'})}`:''];
- return`<div class="opp tmr tm-${m.k}"><span class="nm">${esc(x.t)}<small class="mute">${esc(x.phase)}</small></span>${tmPill(x)}<span class="mini" role="img" aria-label="Stage ${pi+1} of 5, ${esc(x.phase)}">${PHASES.map((_,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</span><span class="why">${m.why}</span><span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}
+ return`<div class="opp tmr tm-${m.k}"><span class="nm">${esc(x.t)}<small class="mute">${esc(x.phase)}</small></span>${tmPill(x)}<span class="mini" role="img" aria-label="Stage ${pi+1} of 5, ${esc(x.phase)}">${PHASES.map((_,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</span><span class="why">${m.why}</span>${x.comments>=need&&!x.setup?(()=>{const mi=missing(x);return mi.length?`<span class="sub"><b>Not a trade yet:</b> ${mi.join('; ')}</span>`:''})():''}<span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}
 function elsewhereRow(t,c){const r=crowdRead(t),bits=[`<b>Bluesky and YouTube only</b> ${c.n} mentions in 24h`,r&&r.lean!=='none'?`crowd buying ${r.lean}`:'',r?.story?esc(r.story):''];
  return`<div class="opp tmr tm-none"><span class="nm">${esc(t)}<small class="mute">No Reddit data</small></span><span class="pill tm tm-none">${c.isNew?'New':c.ratio!=null?f2(c.ratio,1)+'× usual':'Elsewhere'}</span><span class="why">Talked about off Reddit, not yet on WallStreetBets</span><span class="sub">${bits.filter(Boolean).join(' · ')}</span></div>`}
 const CRYPTO=new Set(['BTC','ETH','SOL','XRP','DOGE','ADA','AVAX','LINK','DOT','LTC','BNB','SHIB','PEPE','TRX','XLM','SUI','HYPE','USDT','USDC']);let cwAll=false;
