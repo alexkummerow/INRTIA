@@ -409,3 +409,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T21:52:19Z,SMH,3,0.1,0,0,0,0.2,none,dark pool order flow
 2026-12-23T22:07:17Z,SNOW,7,-0.3,0,0.3,0.3,0.1,puts,executive insider sales filings
 2026-12-23T22:07:17Z,QQQ,3,0.0,0,0,0,0.1,none,large dark pool order
+2026-12-23T22:22:22Z,SPY,4,0.4,0,0,0.1,0.4,none,"Dow above 50,000, tech rebound"
+2026-12-23T22:22:22Z,DIS,2,0.3,0,0,0,0.3,none,"DAZN sale talks, win streak"
+2026-12-23T22:22:22Z,NFLX,2,0.2,0,0,0.1,0.2,none,"Top mover, resistance breakout"
+2026-12-23T22:22:22Z,CRM,3,-0.3,0,1,0.1,0,puts,Executive share sales
+2026-12-23T22:22:22Z,NVDA,2,0.2,0,0,0.1,0.2,none,China chip export restrictions
