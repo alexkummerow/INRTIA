@@ -273,3 +273,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T12:45:35Z,MP,3,0.3,0,0,0.1,0.4,none,rare earth export curbs
 2026-12-23T12:45:35Z,NVDA,3,-0.2,0,0,0.3,0.1,none,"S&P downgrade, chip smuggling"
 2026-12-23T12:52:33Z,AAPL,2,0.1,0,0,0.05,0.05,none,AAPL valuation vs semis
+2026-12-23T13:07:15Z,NVDA,3,-0.1,0,0,0.4,0.1,none,"credit downgrade, AI receivables"
+2026-12-23T13:07:15Z,MP,2,0.4,0,0,0.1,0.6,none,China rare earth curbs
