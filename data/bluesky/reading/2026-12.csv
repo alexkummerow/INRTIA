@@ -208,3 +208,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T23:37:17Z,ANIP,2,0.2,0,0,0.1,0.3,none,"insider sale, SEC filing"
 2026-12-22T23:37:17Z,CDNS,2,-0.7,0,0.5,0.5,0.1,puts,steep one-day selloff
 2026-12-22T23:37:17Z,NVDA,1,-0.2,0,0,0.2,0.1,none,China chip sales politics
+2026-12-23T00:07:20Z,PPTA,4,0.0,0,0,0,0,none,insider special transactions filings
+2026-12-23T00:07:20Z,ZS,3,0.3,0,0,0,0.2,none,zero-trust security sector analysis
+2026-12-23T00:07:20Z,QQQ,3,-0.2,0,0,0.2,0.1,none,chip weakness market recap
