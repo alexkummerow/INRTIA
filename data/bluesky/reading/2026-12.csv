@@ -414,3 +414,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T22:22:22Z,NFLX,2,0.2,0,0,0.1,0.2,none,"Top mover, resistance breakout"
 2026-12-23T22:22:22Z,CRM,3,-0.3,0,1,0.1,0,puts,Executive share sales
 2026-12-23T22:22:22Z,NVDA,2,0.2,0,0,0.1,0.2,none,China chip export restrictions
+2026-12-23T22:37:22Z,NVDA,3,0.5,0,0,0,0.3,none,AI chip stock rally
+2026-12-23T22:37:22Z,UNH,3,0.2,0,0,0.1,0.1,none,"earnings preview, 13F dislocation"
+2026-12-23T22:37:22Z,BILL,4,-0.1,0,0,0.2,0,none,"merger agreement, executive transactions"
+2026-12-23T22:37:22Z,TSM,2,0.2,0,0,0,0.1,none,13F valuation dislocation
+2026-12-23T22:37:22Z,GEV,2,0.2,0,0,0,0.1,none,13F valuation dislocation
+2026-12-23T22:37:22Z,FCX,2,0.2,0,0,0,0.1,none,13F valuation dislocation
