@@ -420,3 +420,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T22:37:22Z,TSM,2,0.2,0,0,0,0.1,none,13F valuation dislocation
 2026-12-23T22:37:22Z,GEV,2,0.2,0,0,0,0.1,none,13F valuation dislocation
 2026-12-23T22:37:22Z,FCX,2,0.2,0,0,0,0.1,none,13F valuation dislocation
+2026-12-23T22:52:17Z,PBR,6,0.0,0,0,0,0,none,executive insider transaction alerts
+2026-12-23T22:52:17Z,MAX,3,-0.3,0,0.67,0.1,0,puts,officer share sales
