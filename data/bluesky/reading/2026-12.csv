@@ -327,3 +327,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T16:22:21Z,AAPL,1,0.5,0,0,0,0.5,none,Grok iMessage integration news
 2026-12-23T16:22:21Z,DELL,2,0.2,0,0,0.1,0.2,none,13F institutional buying
 2026-12-23T16:22:21Z,CRM,2,0.1,0,0,0.1,0.1,none,13F institutional buying
+2026-12-23T16:37:22Z,NVDA,3,0.2,0.2,0.1,0.2,0.3,none,"SpaceX chip demand, options flow"
+2026-12-23T16:37:22Z,META,2,0.0,0,0,0.1,0.1,none,"smart glasses privacy, headcount cuts"
+2026-12-23T16:37:22Z,MP,3,0.6,0.3,0,0.1,0.6,calls,China rare-earth export curbs
