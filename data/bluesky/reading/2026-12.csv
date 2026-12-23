@@ -295,3 +295,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T14:22:18Z,MU,2,0.3,0,0,0,0.2,none,Micron 2026 rally recap
 2026-12-23T14:22:18Z,AMD,2,-0.2,0,0.3,0.1,0.1,puts,premarket short setup rejection
 2026-12-23T14:22:18Z,CRM,2,-0.2,0,0,0.2,0,none,13F institutional selloff divergence
+2026-12-23T14:37:15Z,SPY,4,0.1,0.25,0,0.3,0.2,none,"inflation data, gamma levels"
+2026-12-23T14:37:15Z,SNDK,3,0.3,0.33,0.33,0.2,0.3,none,"liquidation, undervalued AI pick"
+2026-12-23T14:37:15Z,TSLA,1,0.0,0,0,0,0.1,none,
+2026-12-23T14:37:15Z,AMZN,2,-0.2,0,0.5,0.3,0,puts,"overhead supply, congress sale"
+2026-12-23T14:37:15Z,NVDA,2,0.0,0,0,0.3,0.1,none,AI regulation pressure
