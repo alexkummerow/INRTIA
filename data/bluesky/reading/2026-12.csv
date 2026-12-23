@@ -300,3 +300,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T14:37:15Z,TSLA,1,0.0,0,0,0,0.1,none,
 2026-12-23T14:37:15Z,AMZN,2,-0.2,0,0.5,0.3,0,puts,"overhead supply, congress sale"
 2026-12-23T14:37:15Z,NVDA,2,0.0,0,0,0.3,0.1,none,AI regulation pressure
+2026-12-23T14:52:22Z,META,3,0.0,0,0,0.3,0.1,none,"privacy disclosure, India probe"
+2026-12-23T14:52:22Z,IREN,3,0.2,0,0,0,0.2,none,premarket movers list
+2026-12-23T14:52:22Z,NAT,3,0.5,0,0,0,0.2,none,director insider buying
+2026-12-23T14:52:22Z,MSFT,3,0.4,0.33,0,0,0.3,calls,"capex, Feb calls gain"
+2026-12-23T14:52:22Z,KBH,3,-0.1,0,0,0.1,0,none,"Q4 miss, UBS cut target"
+2026-12-23T14:52:22Z,SAN,2,0.1,0,0,0,0.1,none,6-K deal filing
+2026-12-23T14:52:22Z,NUAI,3,0.7,0,0,0,0.6,none,$5.2B data center lease
