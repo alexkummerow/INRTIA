@@ -13,3 +13,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-22T23:15:29Z,AMD,4,-0.5,0,0,0.5,0.1,none,China chip bill selloff
 2026-12-22T23:15:29Z,MU,4,-0.2,0.1,0,0.2,0.1,none,Micron earnings reaction
 2026-12-22T23:15:29Z,MP,2,0.6,0,0,0,0.5,none,MP jumps on China fight
+2026-12-23T06:12:44Z,NVDA,10,-0.6,0.2,0.3,0.7,0.3,puts,S&P downgrade selloff
+2026-12-23T06:12:44Z,MU,2,0.3,0.5,0,0.2,0.3,calls,Micron sales surge
+2026-12-23T06:12:44Z,GOOGL,2,0.3,0.5,0,0.1,0.1,calls,Google cheap vs Apple
+2026-12-23T06:12:44Z,AAPL,2,-0.4,0,0.5,0.1,0.1,puts,Apple valuation criticism
