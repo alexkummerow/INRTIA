@@ -246,3 +246,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T07:07:15Z,QQQ,2,-0.4,0,0,0.5,0.1,none,Anthropic loss warning
 2026-12-23T07:07:15Z,DIA,1,0.0,0,0,0,0.1,none,Crypto token liquidation alerts
 2026-12-23T07:52:19Z,SOXL,3,0.3,0,0,0.1,0.4,none,liquidation alerts short squeeze
+2026-12-23T08:37:16Z,NVDA,1,-0.4,0,0,0.4,0.1,none,"export controls, downgrade"
+2026-12-23T08:37:16Z,DELL,2,0.0,0,0,0.1,0.1,none,institutional price floor
+2026-12-23T08:37:16Z,CRM,2,0.0,0,0,0.1,0.1,none,institutional price floor
