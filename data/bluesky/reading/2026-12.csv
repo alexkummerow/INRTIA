@@ -226,3 +226,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T02:07:30Z,AAPL,4,0.1,0,0,0.2,0.1,none,"security flaw, AR patent"
 2026-12-23T02:07:30Z,AMZN,3,-0.2,0,0.33,0.1,0.05,puts,congressman sold shares
 2026-12-23T02:07:30Z,NVDA,4,-0.6,0,0.25,0.5,0.1,puts,"chip selloff, rating cut"
+2026-12-23T02:22:17Z,TER,3,0.2,0.1,0.1,0.1,0.3,none,quant model swing setup
+2026-12-23T02:22:17Z,SOXL,3,-0.8,0,0,0.6,0.1,none,long liquidations wipeout
+2026-12-23T02:22:17Z,GOOGL,2,0.1,0.5,0,0,0.1,calls,AI ads competition
