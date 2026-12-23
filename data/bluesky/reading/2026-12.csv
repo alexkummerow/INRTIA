@@ -262,3 +262,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T11:37:17Z,MP,4,0.8,0,0,0,0.6,none,MP Materials surge volume
 2026-12-23T11:37:17Z,DIA,3,0.0,0,0,0,0.1,none,crypto arbitrage alerts
 2026-12-23T11:37:17Z,NVDA,3,-0.4,0,0,0.4,0.1,none,supply commitments drag earnings
+2026-12-23T11:52:32Z,SOXL,3,-0.8,0,0,0.7,0.1,none,semiconductor selloff liquidations
+2026-12-23T11:52:32Z,CDNS,2,-0.6,0,0.5,0.4,0,puts,chip export restrictions
