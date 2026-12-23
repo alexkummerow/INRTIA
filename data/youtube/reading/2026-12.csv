@@ -25,3 +25,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T13:59:55Z,SPY,4,0.0,0,0,0.1,0.1,none,"PCE day, chart patterns"
 2026-12-23T13:59:55Z,MP,4,0.7,0.3,0,0,0.7,calls,"rare earth rally, chip crash"
 2026-12-23T13:59:55Z,APLD,3,0.8,0.7,0,0,0.7,calls,"buy-the-dip hype, 3-7x predictions"
+2026-12-23T19:59:47Z,NVDA,15,0.0,0.1,0.1,0.4,0.2,none,"Nvidia earnings, chip selloff"
+2026-12-23T19:59:47Z,MU,3,-0.1,0,0,0.2,0.1,none,"Micron earnings beat, stock fell"
+2026-12-23T19:59:47Z,AAPL,3,0.2,0.3,0,0,0.2,calls,Apple near highs
+2026-12-23T19:59:47Z,KBH,4,-0.5,0,0,0.4,0.1,none,"Earnings miss, orders crash"
+2026-12-23T19:59:47Z,NFLX,3,-0.4,0,0,0.2,0,none,"Streaming competition, content complaint"
+2026-12-23T19:59:47Z,NKE,2,-0.4,0,0,0.3,0,none,Nike situation unclear
