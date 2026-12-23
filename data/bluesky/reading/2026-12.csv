@@ -361,3 +361,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T20:07:18Z,NVDA,5,0.3,0.2,0,0.3,0.5,calls,chip bill veto PwC auditor scandal
 2026-12-23T20:07:18Z,SPY,3,0.1,0.5,0.5,0.4,0.3,none,large put flow macro selloff worries
 2026-12-23T20:07:18Z,SNDK,3,0.6,0.3,0,0.1,0.6,calls,bullish call flow short squeeze
+2026-12-23T20:22:19Z,NVDA,4,0.2,0.25,0,0.15,0.2,none,"CoreWeave stake, credit rating cut"
+2026-12-23T20:22:19Z,QQQ,2,-0.3,0.5,0,0.35,0.4,calls,"options wins, tape weakness"
+2026-12-23T20:22:19Z,AAPL,2,0.3,0,0,0,0.1,none,"Outperform rating, earnings breakdown"
