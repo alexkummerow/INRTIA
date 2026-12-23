@@ -395,3 +395,14 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T21:22:35Z,TWST,3,-0.6,0,0.7,0.2,0,puts,"insider selling, CEO sale"
 2026-12-23T21:22:35Z,QQQ,2,0.4,0.5,0,0,0.3,calls,volume and sentiment talk
 2026-12-23T21:22:35Z,PINS,3,-0.5,0,0.7,0.1,0,puts,insider share sales
+2026-12-23T21:37:19Z,IREN,5,0.1,0.2,0,0.2,0.4,none,"quant signals, call sweep"
+2026-12-23T21:37:19Z,AVGO,3,0.2,0.1,0.4,0.2,0.3,puts,"insider share sales, Burry"
+2026-12-23T21:37:19Z,NVDA,3,0.5,0.1,0,0,0.5,none,"gamma exposure, 3 gain"
+2026-12-23T21:37:19Z,AMD,2,0.4,0.5,0,0,0.5,calls,large call sweep
+2026-12-23T21:37:19Z,IWM,3,-0.2,0,0.3,0.4,0.1,puts,"dark pool, failed bounces"
+2026-12-23T21:37:19Z,VRT,2,0.5,0.3,0,0,0.3,calls,AI datacenter boom
+2026-12-23T21:37:19Z,SPY,3,0.1,0,0,0.1,0.1,none,"low volume, dark pool"
+2026-12-23T21:37:19Z,QQQ,2,0.5,0.6,0,0,0.4,calls,"large call flow, Nasdaq rally"
+2026-12-23T21:37:19Z,MP,2,0.1,0,0.1,0.2,0.2,none,China export ban talk
+2026-12-23T21:37:19Z,SOFI,2,0.3,0,0,0.1,0.3,none,EDX Markets crypto partnership
+2026-12-23T21:37:19Z,PINS,3,-0.3,0,0.6,0.2,0,puts,insider share sales
