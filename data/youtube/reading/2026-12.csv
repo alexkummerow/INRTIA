@@ -17,3 +17,11 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T06:12:44Z,MU,2,0.3,0.5,0,0.2,0.3,calls,Micron sales surge
 2026-12-23T06:12:44Z,GOOGL,2,0.3,0.5,0,0.1,0.1,calls,Google cheap vs Apple
 2026-12-23T06:12:44Z,AAPL,2,-0.4,0,0.5,0.1,0.1,puts,Apple valuation criticism
+2026-12-23T13:59:55Z,NVDA,5,-0.2,0.2,0.2,0.3,0.2,none,"downgrade, chip selloff, PCE"
+2026-12-23T13:59:55Z,SOFI,6,0.1,0.2,0.2,0.1,0.2,none,"moat questions, Revolut competition"
+2026-12-23T13:59:55Z,NFLX,6,-0.4,0.1,0.3,0.3,0.1,puts,"AI content threat, YouTube competition"
+2026-12-23T13:59:55Z,CRM,2,-0.4,0,0,0.3,0,none,customers pushing back
+2026-12-23T13:59:55Z,AXP,3,-0.2,0,0.3,0.1,0,none,"valuation debate, PE concerns"
+2026-12-23T13:59:55Z,SPY,4,0.0,0,0,0.1,0.1,none,"PCE day, chart patterns"
+2026-12-23T13:59:55Z,MP,4,0.7,0.3,0,0,0.7,calls,"rare earth rally, chip crash"
+2026-12-23T13:59:55Z,APLD,3,0.8,0.7,0,0,0.7,calls,"buy-the-dip hype, 3-7x predictions"
