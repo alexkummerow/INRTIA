@@ -385,3 +385,13 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T21:07:17Z,MELI,4,0.4,0.4,0,0.2,0.4,none,pre-earnings buy zone
 2026-12-23T21:07:17Z,BSX,4,0.6,0.4,0,0,0.3,none,earnings guidance raised
 2026-12-23T21:07:17Z,AMZN,2,-0.1,0,0,0.2,0.1,none,post-earnings guidance
+2026-12-23T21:22:35Z,CRDO,2,-0.4,0,0.5,0.3,0.2,puts,"large put flow, director resignation"
+2026-12-23T21:22:35Z,INTU,2,-0.3,0,0.5,0.2,0,puts,"insider share sale, SaaS selloff"
+2026-12-23T21:22:35Z,PLTR,2,0.7,1,0,0,0.7,calls,breakout above $114
+2026-12-23T21:22:35Z,SAP,3,0.7,1,0,0,0.4,calls,"strong EPS growth, cloud momentum"
+2026-12-23T21:22:35Z,GM,2,-0.4,0,0,0.4,0.1,none,"auto tariffs, earnings pressure"
+2026-12-23T21:22:35Z,NFLX,3,0.1,0,0,0,0.2,none,earnings without subscriber data
+2026-12-23T21:22:35Z,APH,3,0.8,1,0,0,0.5,calls,EPS growth surge
+2026-12-23T21:22:35Z,TWST,3,-0.6,0,0.7,0.2,0,puts,"insider selling, CEO sale"
+2026-12-23T21:22:35Z,QQQ,2,0.4,0.5,0,0,0.3,calls,volume and sentiment talk
+2026-12-23T21:22:35Z,PINS,3,-0.5,0,0.7,0.1,0,puts,insider share sales
