@@ -223,3 +223,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T01:37:19Z,MSFT,2,0.1,0,0,0.1,0.1,none,AI monetization doubts
 2026-12-23T01:37:19Z,PEP,3,0.0,0,0,0,0,none,Congressional trading flows
 2026-12-23T01:52:20Z,META,3,0.1,0,0,0.1,0.2,none,AI ad revenue growth
+2026-12-23T02:07:30Z,AAPL,4,0.1,0,0,0.2,0.1,none,"security flaw, AR patent"
+2026-12-23T02:07:30Z,AMZN,3,-0.2,0,0.33,0.1,0.05,puts,congressman sold shares
+2026-12-23T02:07:30Z,NVDA,4,-0.6,0,0.25,0.5,0.1,puts,"chip selloff, rating cut"
