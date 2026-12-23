@@ -353,3 +353,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T18:52:17Z,USAR,3,0.4,0.33,0,0.2,0.6,calls,rare earth export truce
 2026-12-23T18:52:17Z,QQQ,2,0.5,0.5,0,0,0.4,calls,"tech rally, index levels"
 2026-12-23T18:52:17Z,SPY,3,0.1,0,0,0.3,0.3,none,"jobless claims, rate worries"
+2026-12-23T19:07:18Z,AAPL,1,0.2,0,0,0,0.2,none,off-exchange volume spike
+2026-12-23T19:07:18Z,TSLA,2,-0.6,0,0,0.3,0,none,FSD safety gap scrutiny
