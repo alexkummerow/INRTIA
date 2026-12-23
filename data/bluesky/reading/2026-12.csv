@@ -321,3 +321,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T16:07:19Z,NVDA,2,-0.2,0,0,0.4,0.1,none,"succession plan, insider stake"
 2026-12-23T16:07:19Z,FEIM,3,0.7,0.67,0,0,0.8,calls,1180 gain hype
 2026-12-23T16:07:19Z,AMD,2,-0.3,0,0,0.3,0.2,none,gap-down technical levels
+2026-12-23T16:22:21Z,INTC,4,0.5,0.25,0,0.1,0.6,calls,"bullish call flow, 13F buying"
+2026-12-23T16:22:21Z,TLT,1,0.0,0,0,0.2,0.1,none,PCE inflation data
+2026-12-23T16:22:21Z,SPY,2,0.4,0,0,0.1,0.3,none,SPY quant signals
+2026-12-23T16:22:21Z,AAPL,1,0.5,0,0,0,0.5,none,Grok iMessage integration news
+2026-12-23T16:22:21Z,DELL,2,0.2,0,0,0.1,0.2,none,13F institutional buying
+2026-12-23T16:22:21Z,CRM,2,0.1,0,0,0.1,0.1,none,13F institutional buying
