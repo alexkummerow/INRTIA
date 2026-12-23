@@ -313,3 +313,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T15:07:16Z,ORCL,3,0.1,0,0,0.1,0.2,none,"workforce cuts, analyst targets"
 2026-12-23T15:07:16Z,QQQ,3,0.2,0,0.67,0.2,0.4,puts,large put block trades
 2026-12-23T15:22:21Z,NVDA,3,0.3,0.33,0,0.35,0.45,calls,rebound vs rating cut
+2026-12-23T15:37:16Z,SPY,3,0.3,0,0.33,0.1,0.5,puts,Core PCE inflation cooler
+2026-12-23T15:37:16Z,NVO,1,0.2,0,0,0,0.1,none,Share buyback progress
+2026-12-23T15:37:16Z,ONDS,2,0.6,0,0,0,0.5,none,NATO defense contract win
+2026-12-23T15:37:16Z,AAPL,2,-0.6,0,0,0.2,0.1,none,Siri turned off complaints
