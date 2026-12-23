@@ -229,3 +229,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T02:22:17Z,TER,3,0.2,0.1,0.1,0.1,0.3,none,quant model swing setup
 2026-12-23T02:22:17Z,SOXL,3,-0.8,0,0,0.6,0.1,none,long liquidations wipeout
 2026-12-23T02:22:17Z,GOOGL,2,0.1,0.5,0,0,0.1,calls,AI ads competition
+2026-12-23T02:37:17Z,QQQ,2,0.1,0,0,0,0.2,none,"index levels, short volume"
+2026-12-23T02:37:17Z,SPY,3,0.2,0,0,0,0.2,none,"Elliott wave, dark pool"
