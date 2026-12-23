@@ -269,3 +269,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T12:37:31Z,AMD,2,-0.3,0,0,0.4,0.1,none,China chip export restrictions
 2026-12-23T12:37:31Z,AMAT,2,0.2,0,0,0.1,0.3,none,13F filing-floor promotion
 2026-12-23T12:37:31Z,NFLX,2,0.1,0,0,0.1,0.2,none,13F filing-floor promotion
+2026-12-23T12:45:35Z,USAR,3,0.3,0,0,0.1,0.4,none,rare earth export curbs
+2026-12-23T12:45:35Z,MP,3,0.3,0,0,0.1,0.4,none,rare earth export curbs
+2026-12-23T12:45:35Z,NVDA,3,-0.2,0,0,0.3,0.1,none,"S&P downgrade, chip smuggling"
