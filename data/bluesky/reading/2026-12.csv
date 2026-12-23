@@ -258,3 +258,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T10:37:34Z,DELL,2,0.2,0,0,0,0.2,none,13F price floor watchlist
 2026-12-23T11:07:16Z,NVDA,5,0.4,0.2,0,0.2,0.5,none,SpaceX mega chip order
 2026-12-23T11:07:16Z,ASML,3,-0.2,0,0,0.5,0.1,none,China export control risk
+2026-12-23T11:37:17Z,SMH,4,-0.3,0,0,0.3,0.1,none,chip selloff China export curbs
+2026-12-23T11:37:17Z,MP,4,0.8,0,0,0,0.6,none,MP Materials surge volume
+2026-12-23T11:37:17Z,DIA,3,0.0,0,0,0,0.1,none,crypto arbitrage alerts
+2026-12-23T11:37:17Z,NVDA,3,-0.4,0,0,0.4,0.1,none,supply commitments drag earnings
