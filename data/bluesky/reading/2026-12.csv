@@ -523,3 +523,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T18:07:35Z,MU,2,-0.3,0,0,0.3,0,none,leading indicator market weakness
 2026-12-24T18:07:35Z,CRWV,3,0.1,0,0.3,0.3,0.3,none,debt concerns versus rally
 2026-12-24T18:07:35Z,SPY,1,0.4,1,0,0,0.4,calls,"dark pool order, holiday win"
+2026-12-24T18:22:23Z,AAPL,2,0.3,0,0,0.05,0.35,none,market cap rankings
+2026-12-24T18:22:23Z,META,2,-0.5,0,0,0.5,0.1,none,Dutch smart glasses ban
