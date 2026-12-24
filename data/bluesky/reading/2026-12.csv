@@ -485,3 +485,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T14:52:18Z,SPY,5,0.6,0.6,0,0.05,0.55,calls,"gamma walls, call flow"
 2026-12-24T14:52:18Z,AVGO,4,-0.1,0.25,0.25,0.35,0.3,none,"Burry stake, bearish coil"
 2026-12-24T14:52:18Z,HOOD,2,0.5,0.5,0,0.05,0.5,calls,CEO pay package
+2026-12-24T15:07:15Z,MRVL,3,0.1,0,0,0.3,0.3,none,Lumentum acquisition FTC review
+2026-12-24T15:07:15Z,NVDA,3,0.1,0,0,0.2,0.4,none,"SpaceX buyer, export controls"
