@@ -512,3 +512,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T17:22:18Z,INTC,2,-0.2,0,0,0.1,0,none,off-exchange volume shift
 2026-12-24T17:22:18Z,MSTR,3,0.5,0.33,0,0,0.5,calls,"bitcoin bounce, crypto rally"
 2026-12-24T17:22:18Z,SPY,2,0.1,0,0,0,0.1,none,after-hours vs intraday returns
+2026-12-24T17:37:14Z,META,3,0.3,0.33,0,0.3,0.5,calls,AI user churn warning
+2026-12-24T17:37:14Z,AVGO,2,-0.2,0,0,0.4,0.1,none,CEO share sale disclosure
+2026-12-24T17:37:14Z,QQQ,2,0.5,0.5,0,0.1,0.4,calls,"bullish structure, AI trade"
+2026-12-24T17:37:14Z,PANW,3,0.6,0.33,0,0,0.5,calls,cybersecurity spending strength
+2026-12-24T17:37:14Z,SPY,1,0.5,0,0,0,0.4,none,positive market sentiment
