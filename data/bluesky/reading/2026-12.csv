@@ -517,3 +517,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T17:37:14Z,QQQ,2,0.5,0.5,0,0.1,0.4,calls,"bullish structure, AI trade"
 2026-12-24T17:37:14Z,PANW,3,0.6,0.33,0,0,0.5,calls,cybersecurity spending strength
 2026-12-24T17:37:14Z,SPY,1,0.5,0,0,0,0.4,none,positive market sentiment
+2026-12-24T17:52:16Z,GOOGL,2,0.2,0,0,0,0.1,none,"cloud stocks rally, dark pool"
+2026-12-24T17:52:16Z,NVDA,2,0.1,0,0,0.1,0.2,none,congress trades disclosed
