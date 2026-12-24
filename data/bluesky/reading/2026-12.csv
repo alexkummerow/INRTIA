@@ -479,3 +479,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T14:07:20Z,AMZN,2,-0.2,0,0,0.3,0.1,none,"OpenAI deal, AI capex"
 2026-12-24T14:07:20Z,AMD,2,0.5,0,0.5,0.2,0.3,none,"Candlestick patterns, AI inventory"
 2026-12-24T14:07:20Z,QQQ,3,0.2,0,0,0.1,0.2,none,"Premarket levels, GEX outlook"
+2026-12-24T14:22:17Z,NVDA,4,0.5,0.25,0,0.1,0.4,none,2028 earnings forecast
+2026-12-24T14:22:17Z,META,4,-0.4,0,0.25,0.3,0.2,puts,"insider selling, AI doubts"
