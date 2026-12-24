@@ -441,3 +441,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T01:07:37Z,MP,2,-0.3,0,0,0.1,0.1,none,dark pool bearish volume
 2026-12-24T01:07:37Z,NVDA,2,0.3,0,0,0,0.3,none,SpaceX $250B chip deal
 2026-12-24T01:07:37Z,QQQ,2,0.1,0,0,0,0.1,none,gamma levels and resistance
+2026-12-24T01:37:19Z,PATH,5,0.4,0.6,0,0.05,0.35,calls,quant model long signal
