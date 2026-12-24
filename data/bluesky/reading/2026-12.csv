@@ -476,3 +476,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T13:52:16Z,SPY,3,0.2,0,0,0.1,0.1,none,"Premarket levels, gamma exposure"
 2026-12-24T13:52:16Z,NVDA,2,0.5,0,0,0,0.4,none,SpaceX chip purchase plans
 2026-12-24T13:52:16Z,META,3,-0.4,0,0,0.2,0,none,Dutch smart glasses ban
+2026-12-24T14:07:20Z,AMZN,2,-0.2,0,0,0.3,0.1,none,"OpenAI deal, AI capex"
+2026-12-24T14:07:20Z,AMD,2,0.5,0,0.5,0.2,0.3,none,"Candlestick patterns, AI inventory"
+2026-12-24T14:07:20Z,QQQ,3,0.2,0,0,0.1,0.2,none,"Premarket levels, GEX outlook"
