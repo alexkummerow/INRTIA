@@ -534,3 +534,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T19:37:15Z,MU,1,0.2,0,0,0,0.1,none,Institutional dark pool flow
 2026-12-24T20:07:20Z,TSLA,3,0.2,0.33,0,0.35,0.4,none,"CyberCab safety criticism, ARKK holdings"
 2026-12-24T20:52:19Z,NVDA,3,-0.2,0,0,0.3,0.1,none,"chip smuggling scandal, export bill"
+2026-12-24T21:07:18Z,GOOG,2,0.0,0,0,0.2,0.1,none,securities class action
+2026-12-24T21:07:18Z,MSFT,2,0.2,0,0,0.1,0.4,none,earnings and bullish mood
