@@ -46,3 +46,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T17:20:26Z,AVGO,2,0.2,0,0,0.1,0.1,none,"buy zone, bull put spread"
 2026-12-24T17:20:26Z,SOFI,2,0.5,0.5,0,0,0.5,calls,earnings beat growth
 2026-12-24T17:20:26Z,NFLX,2,0.2,0.5,0,0,0.1,calls,Q3 earnings forecast
+2026-12-24T23:02:48Z,NVDA,10,0.2,0.1,0.1,0.3,0.3,none,"China chip policy, earnings"
+2026-12-24T23:02:48Z,MU,5,-0.1,0,0.1,0.3,0.2,none,"memory stocks, earnings pressure"
+2026-12-24T23:02:48Z,MSFT,2,0.2,0,0,0,0.1,none,"market rally, Anthropic"
+2026-12-24T23:02:48Z,SNDK,3,0.0,0,0,0.1,0.1,none,"stock split, price range"
+2026-12-24T23:02:48Z,SOFI,2,0.0,0,0,0.1,0.1,none,"price targets, bank competition"
+2026-12-24T23:02:48Z,ADBE,3,0.0,0,0,0,0.1,none,buy now pay later
