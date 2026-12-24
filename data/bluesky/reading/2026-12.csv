@@ -470,3 +470,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T13:37:17Z,AVGO,2,0.6,0.5,0,0,0.4,calls,"Burry buying, chip leadership"
 2026-12-24T13:37:17Z,DAL,1,0.5,0,0,0,0.2,none,Berkshire share purchase
 2026-12-24T13:37:17Z,AAPL,1,0.0,0,0,0,0,none,
+2026-12-24T13:52:16Z,NUAI,4,0.7,0.25,0,0,0.5,none,"Price target raised, Texas AI lease"
+2026-12-24T13:52:16Z,SOXL,2,0.2,0,0.33,0.2,0.4,none,"Short squeeze, semiconductor momentum"
+2026-12-24T13:52:16Z,MSTR,2,-0.4,0,0.5,0.3,0.1,puts,"Bearish pattern, SELL rating"
+2026-12-24T13:52:16Z,SPY,3,0.2,0,0,0.1,0.1,none,"Premarket levels, gamma exposure"
+2026-12-24T13:52:16Z,NVDA,2,0.5,0,0,0,0.4,none,SpaceX chip purchase plans
+2026-12-24T13:52:16Z,META,3,-0.4,0,0,0.2,0,none,Dutch smart glasses ban
