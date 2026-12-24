@@ -519,3 +519,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T17:37:14Z,SPY,1,0.5,0,0,0,0.4,none,positive market sentiment
 2026-12-24T17:52:16Z,GOOGL,2,0.2,0,0,0,0.1,none,"cloud stocks rally, dark pool"
 2026-12-24T17:52:16Z,NVDA,2,0.1,0,0,0.1,0.2,none,congress trades disclosed
+2026-12-24T18:07:35Z,AMZN,6,0.1,0,0.1,0.2,0.2,none,options flow and insider selling
+2026-12-24T18:07:35Z,MU,2,-0.3,0,0,0.3,0,none,leading indicator market weakness
+2026-12-24T18:07:35Z,CRWV,3,0.1,0,0.3,0.3,0.3,none,debt concerns versus rally
+2026-12-24T18:07:35Z,SPY,1,0.4,1,0,0,0.4,calls,"dark pool order, holiday win"
