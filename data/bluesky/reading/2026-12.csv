@@ -451,3 +451,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T07:37:35Z,SOXS,3,0.0,0,0,0,0.2,none,Citadel 13F position disclosure
 2026-12-24T07:52:19Z,DIA,3,0.1,0,0,0.2,0.5,none,automated DIAUSDT market alerts
 2026-12-24T09:07:16Z,AAPL,3,0.0,0,0,0.1,0.05,none,earnings revenue breakdown
+2026-12-24T09:22:19Z,WYFI,5,0.2,0.2,0,0.1,0.2,none,quant model buy signal
+2026-12-24T09:22:19Z,AMZN,2,-0.4,0,0,0.1,0.2,none,earnings revenue breakdown
+2026-12-24T09:22:19Z,GOOGL,2,0.1,0,0,0,0.1,none,"earnings, Gemini AI development"
