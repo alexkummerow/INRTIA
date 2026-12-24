@@ -454,3 +454,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T09:22:19Z,WYFI,5,0.2,0.2,0,0.1,0.2,none,quant model buy signal
 2026-12-24T09:22:19Z,AMZN,2,-0.4,0,0,0.1,0.2,none,earnings revenue breakdown
 2026-12-24T09:22:19Z,GOOGL,2,0.1,0,0,0,0.1,none,"earnings, Gemini AI development"
+2026-12-24T10:22:18Z,BAC,3,0.2,0,0,0.1,0.2,none,13F institutional value buying
+2026-12-24T10:22:18Z,BMY,2,0.2,0,0,0.1,0.2,none,13F institutional value buying
