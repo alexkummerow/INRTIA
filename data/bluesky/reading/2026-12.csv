@@ -433,3 +433,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T23:47:09Z,IWM,3,0.1,0,0,0,0,none,GEX closing recap
 2026-12-23T23:52:17Z,MU,3,-0.2,0,0,0.2,0.1,none,chip sector turnover split
 2026-12-24T00:07:17Z,ANET,3,-0.2,0,0.33,0.15,0.2,puts,executive share sales
+2026-12-24T00:22:18Z,ASPI,6,0.0,0,0,0,0,none,"insider transactions, annual meeting"
+2026-12-24T00:22:18Z,CIFR,4,-0.4,0,0.25,0.1,0,puts,"insider selling, director share sale"
+2026-12-24T00:22:18Z,TSLA,3,0.1,0,0,0.1,0.2,none,"Cybercab first delivery, dark pool volum"
