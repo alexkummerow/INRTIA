@@ -31,3 +31,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-23T19:59:47Z,KBH,4,-0.5,0,0,0.4,0.1,none,"Earnings miss, orders crash"
 2026-12-23T19:59:47Z,NFLX,3,-0.4,0,0,0.2,0,none,"Streaming competition, content complaint"
 2026-12-23T19:59:47Z,NKE,2,-0.4,0,0,0.3,0,none,Nike situation unclear
+2026-12-24T00:28:44Z,NVDA,5,0.4,0.2,0,0.2,0.4,none,Nvidia rebound China trade
+2026-12-24T00:28:44Z,AMD,1,0.5,0.5,0,0,0.3,calls,AMD gains after tip
+2026-12-24T00:28:44Z,MU,2,-0.2,0,0,0.3,0.1,none,Micron dip earnings reaction
+2026-12-24T00:28:44Z,INTC,1,-0.4,0,0,0.5,0.1,none,Intel stock crash
+2026-12-24T00:28:44Z,SOFI,2,0.5,0.4,0,0,0.6,calls,SoFi gamma squeeze hype
