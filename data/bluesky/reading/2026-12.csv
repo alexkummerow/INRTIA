@@ -546,3 +546,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T22:37:17Z,AAPL,4,0.3,0.25,0,0.05,0.3,none,earnings and analyst upside
 2026-12-24T22:52:16Z,SYM,5,0.35,0.6,0,0.05,0.3,calls,quant model long signal
 2026-12-24T22:52:16Z,NVDA,2,0.3,0,0,0,0.25,none,NVDA daily stock move
+2026-12-24T23:37:17Z,MSTR,3,0.4,0,0,0,0.4,none,"crowd picks, optimism, volume comparison"
+2026-12-24T23:37:17Z,AAPL,3,0.2,0,0,0,0.2,none,"valuation debate, sentiment score"
