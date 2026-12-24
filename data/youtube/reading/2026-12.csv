@@ -41,3 +41,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T08:57:50Z,MU,5,0.4,0.4,0,0.1,0.4,calls,dip buying 2027 picks
 2026-12-24T08:57:50Z,GOOGL,3,0.2,0.3,0,0.2,0.2,calls,"30 drop, buy-the-dip"
 2026-12-24T08:57:50Z,SOFI,3,-0.2,0,0,0.4,0.1,none,penny stock correction worries
+2026-12-24T17:20:26Z,NVDA,10,0.3,0.2,0.1,0.2,0.4,none,"analyst buy verdicts, SpaceX chips"
+2026-12-24T17:20:26Z,SPY,2,0.5,0,0,0,0.5,none,"Santa rally, Dow 50000"
+2026-12-24T17:20:26Z,AVGO,2,0.2,0,0,0.1,0.1,none,"buy zone, bull put spread"
+2026-12-24T17:20:26Z,SOFI,2,0.5,0.5,0,0,0.5,calls,earnings beat growth
+2026-12-24T17:20:26Z,NFLX,2,0.2,0.5,0,0,0.1,calls,Q3 earnings forecast
