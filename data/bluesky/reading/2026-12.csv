@@ -487,3 +487,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-24T14:52:18Z,HOOD,2,0.5,0.5,0,0.05,0.5,calls,CEO pay package
 2026-12-24T15:07:15Z,MRVL,3,0.1,0,0,0.3,0.3,none,Lumentum acquisition FTC review
 2026-12-24T15:07:15Z,NVDA,3,0.1,0,0,0.2,0.4,none,"SpaceX buyer, export controls"
+2026-12-24T15:22:19Z,SMH,2,0.3,0,0,0.1,0.4,none,13F discount price-floor promotion
+2026-12-24T15:22:19Z,SPY,3,0.7,0.67,0,0,0.6,calls,"SPY call win, market rally"
+2026-12-24T15:22:19Z,MO,3,0.2,0.33,0,0.1,0.3,none,Imperial Brands takeover bid
+2026-12-24T15:22:19Z,QQQ,1,0.2,0,0,0.2,0.1,none,"premarket levels, drawdown stats"
+2026-12-24T15:22:19Z,META,2,-0.7,0,0,0.5,0.1,none,Dutch smart glasses ban
+2026-12-24T15:22:19Z,IBIT,2,0.3,0,0,0.1,0.4,none,13F discount price-floor promotion
