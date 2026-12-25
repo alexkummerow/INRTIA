@@ -593,3 +593,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T18:37:19Z,COIN,3,-0.6,0,0,0.6,0.1,none,Coinbase deposit bug theft
 2026-12-25T18:52:18Z,IBIT,2,0.1,0,0,0.2,0.3,none,"Bitcoin options expiry, 13F entry prices"
 2026-12-25T19:07:23Z,TSLA,3,0.1,0,0,0.2,0.3,none,"FSD hype, R&D spending, GM comparison"
+2026-12-25T19:37:22Z,PATH,5,0.5,0.6,0,0.1,0.5,calls,quant model long signal
+2026-12-25T19:37:22Z,AVGO,2,0.4,0.3,0,0,0.3,calls,$20B buyback authorization
+2026-12-25T19:37:22Z,NFLX,2,-0.6,0,0.5,0.2,0.1,puts,poor live broadcast replays
