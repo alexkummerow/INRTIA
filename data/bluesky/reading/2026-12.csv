@@ -570,3 +570,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T12:37:18Z,SPY,1,0.3,0,0,0,0.1,none,value beating growth
 2026-12-25T12:52:17Z,MSFT,1,0.2,0,0,0,0.1,none,"Microsoft rotation, AI apps"
 2026-12-25T12:52:17Z,NVDA,3,-0.4,0,0,0.6,0.2,none,US China chip export ban
+2026-12-25T13:37:16Z,NVDA,4,-0.2,0,0,0.35,0.1,none,China chip export controls
+2026-12-25T13:37:16Z,GOOGL,2,-0.3,0,0,0.3,0.1,none,TPU threatens Nvidia pricing
+2026-12-25T13:37:16Z,AMD,2,-0.3,0,0,0.25,0.05,none,"insider selling, export controls"
