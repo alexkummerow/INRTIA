@@ -556,3 +556,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T01:37:18Z,PANW,3,0.1,0,0,0,0.1,none,congressional trading flow
 2026-12-25T02:37:15Z,USAR,5,0.6,0.4,0,0.1,0.5,calls,"quant buy signals, analyst targets"
 2026-12-25T02:37:15Z,GOOGL,3,0.4,0.33,0,0.1,0.3,calls,"dark pool volume, yearly performance"
+2026-12-25T03:37:17Z,SMH,2,0.3,0,0,0,0.1,none,13F institutional stake report
