@@ -596,3 +596,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T19:37:22Z,PATH,5,0.5,0.6,0,0.1,0.5,calls,quant model long signal
 2026-12-25T19:37:22Z,AVGO,2,0.4,0.3,0,0,0.3,calls,$20B buyback authorization
 2026-12-25T19:37:22Z,NFLX,2,-0.6,0,0.5,0.2,0.1,puts,poor live broadcast replays
+2026-12-25T19:52:17Z,NVDA,1,0.0,0,0,0,0,none,ETF concentration disclosure
