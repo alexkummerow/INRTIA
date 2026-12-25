@@ -573,3 +573,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T13:37:16Z,NVDA,4,-0.2,0,0,0.35,0.1,none,China chip export controls
 2026-12-25T13:37:16Z,GOOGL,2,-0.3,0,0,0.3,0.1,none,TPU threatens Nvidia pricing
 2026-12-25T13:37:16Z,AMD,2,-0.3,0,0,0.25,0.05,none,"insider selling, export controls"
+2026-12-25T13:52:31Z,MRVL,2,0.5,0.5,0,0.1,0.4,calls,13F institutional accumulation
+2026-12-25T13:52:31Z,INTC,1,0.4,0,0,0.1,0.3,none,13F institutional accumulation
