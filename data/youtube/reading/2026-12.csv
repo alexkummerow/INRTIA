@@ -62,3 +62,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T02:24:16Z,MSFT,2,-0.3,0,0,0.4,0.1,none,Dot-com bubble comparison
 2026-12-26T02:24:16Z,NVDA,2,0.4,0.33,0,0.1,0.4,calls,SpaceX chip purchase rumor
 2026-12-26T11:03:21Z,GOOGL,3,0.0,0,0,0,0,none,Alphabet earnings analysis
+2026-12-26T17:43:31Z,NVDA,7,-0.2,0.3,0.1,0.3,0.4,none,"50 drop, buy-the-dip debate"
+2026-12-26T17:43:31Z,MU,4,-0.4,0,0,0.4,0.1,none,"earnings beat, stock fell"
+2026-12-26T17:43:31Z,TSLA,2,-0.2,0,0,0.2,0.1,none,valuation concerns
+2026-12-26T17:43:31Z,GOOGL,1,-0.3,0,0,0.2,0.1,none,insider selling buybacks
+2026-12-26T17:43:31Z,MSFT,1,0.2,0,0,0,0.1,none,looks cheap valuation
+2026-12-26T17:43:31Z,RTX,3,-0.2,0,0,0.3,0.1,none,"GPU prices high, wait or buy"
+2026-12-26T17:43:31Z,AMD,1,0.2,0,0,0.1,0.1,none,GPU value versus Nvidia
