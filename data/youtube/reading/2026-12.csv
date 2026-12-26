@@ -69,3 +69,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T17:43:31Z,MSFT,1,0.2,0,0,0,0.1,none,looks cheap valuation
 2026-12-26T17:43:31Z,RTX,3,-0.2,0,0,0.3,0.1,none,"GPU prices high, wait or buy"
 2026-12-26T17:43:31Z,AMD,1,0.2,0,0,0.1,0.1,none,GPU value versus Nvidia
+2026-12-26T21:59:34Z,SPY,4,0.0,0,0,0.05,0.2,none,"premarket levels, 0DTE gamma setups"
+2026-12-26T21:59:34Z,NVDA,3,-0.3,0.33,0,0.3,0.2,none,"chip stocks falling, leveling off"
+2026-12-26T21:59:34Z,AMD,2,0.0,0,0,0,0.1,none,AMD vs Nvidia GPU prices
+2026-12-26T21:59:34Z,AAPL,2,0.0,0,0,0,0.1,none,"Apple IPO history, options outlook"
+2026-12-26T21:59:34Z,AMZN,2,-0.2,0,0,0.2,0,none,Amazon fell after earnings
