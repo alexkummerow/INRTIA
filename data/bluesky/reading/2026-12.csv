@@ -601,3 +601,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-25T21:22:40Z,COIN,3,-0.5,0,0,0.6,0.1,none,Coinbase deposit bug theft
 2026-12-25T22:37:18Z,NVDA,1,0.0,0,0,0,0,none,earnings revenue breakdown
 2026-12-26T00:52:25Z,SPY,3,0.1,0,0,0,0.1,none,weekly market recap
+2026-12-26T01:37:17Z,IREN,4,0.3,0.5,0,0.1,0.4,calls,quant model long entry signal
+2026-12-26T01:37:17Z,GOOGL,2,0.2,0.5,0,0.1,0.3,none,"Burry chip supplier stake, dark pool"
+2026-12-26T01:37:17Z,NVDA,3,0.3,0.3,0.3,0.3,0.3,none,AI chip export bill China
