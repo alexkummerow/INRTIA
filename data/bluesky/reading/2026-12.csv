@@ -609,3 +609,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T02:52:18Z,MU,2,0.5,0,0,0.1,0.2,none,"FY2026 earnings, quality score"
 2026-12-26T03:52:17Z,SPY,3,0.2,0,0,0.1,0.3,none,overnight vs intraday returns
 2026-12-26T04:07:38Z,MU,3,0.5,0,0,0.05,0.2,none,valuation and analyst ratings
+2026-12-26T04:52:15Z,AAOI,5,0.7,0.8,0,0.05,0.6,calls,quant long signal promo
