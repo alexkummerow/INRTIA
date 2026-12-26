@@ -632,3 +632,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T16:37:17Z,SPY,1,0.0,0,0,0,0.1,none,"VIX, expected move, breadth"
 2026-12-26T17:07:16Z,ASML,3,-0.2,0,0,0.3,0.1,none,China chip export controls
 2026-12-26T17:07:16Z,NVDA,3,0.1,0,0,0.2,0.4,none,China chip export controls
+2026-12-26T17:52:20Z,WYFI,5,0.2,0.2,0.2,0.1,0.3,none,"institutional flows, quant strategy prom"
+2026-12-26T17:52:20Z,SPY,3,0.1,0,0,0.3,0.1,none,"pension buying, VIX, Gulf tensions"
