@@ -610,3 +610,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T03:52:17Z,SPY,3,0.2,0,0,0.1,0.3,none,overnight vs intraday returns
 2026-12-26T04:07:38Z,MU,3,0.5,0,0,0.05,0.2,none,valuation and analyst ratings
 2026-12-26T04:52:15Z,AAOI,5,0.7,0.8,0,0.05,0.6,calls,quant long signal promo
+2026-12-26T05:52:17Z,HIMS,5,0.3,0.6,0,0.05,0.3,calls,quant model buy signals
