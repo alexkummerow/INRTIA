@@ -649,3 +649,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T22:07:16Z,QQQ,3,0.5,0.33,0,0.1,0.35,calls,Nasdaq trading above 50-day average
 2026-12-26T22:37:18Z,TSLA,2,0.1,0,0,0.1,0.3,none,Cybercab parked-van mockery
 2026-12-26T22:52:13Z,PANW,3,0.0,0,0,0,0,none,congressional trading disclosures
+2026-12-26T23:37:17Z,SOFI,3,0.5,0.33,0,0.05,0.3,none,quant model watchlist signals
+2026-12-26T23:37:17Z,NVDA,2,0.0,0,0,0.1,0.2,none,"short squeeze, AI news roundup"
