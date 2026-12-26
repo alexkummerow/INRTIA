@@ -613,3 +613,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T05:52:17Z,HIMS,5,0.3,0.6,0,0.05,0.3,calls,quant model buy signals
 2026-12-26T07:22:19Z,AAPL,2,0.0,0,0,0,0.1,none,"Soros stake, earnings breakdown"
 2026-12-26T08:37:16Z,NVDA,3,0.0,0,0,0.1,0.1,none,earnings revenue breakdown comparison
+2026-12-26T10:52:19Z,SOXS,2,0.2,0,0,0.1,0.3,none,Citadel 13F stake
