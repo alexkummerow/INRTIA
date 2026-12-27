@@ -85,3 +85,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-27T16:59:37Z,NVDA,3,-0.2,0,0.33,0.3,0.1,puts,Burry exits Nvidia calls
 2026-12-27T16:59:37Z,TSLA,3,0.1,0.33,0,0.3,0.3,calls,dip buying after drop
 2026-12-27T16:59:37Z,MU,3,0.1,0,0,0.3,0.2,none,buyback versus post-earnings fall
+2026-12-27T22:25:37Z,NVDA,6,0.4,0.3,0.1,0.1,0.4,none,AI stock picks and analysis
+2026-12-27T22:25:37Z,AAPL,4,0.2,0.25,0.25,0.1,0.2,none,earnings preview and options pricing
+2026-12-27T22:25:37Z,GOOGL,3,0.2,0.3,0.1,0.1,0.2,none,buy-or-wait debate and options setups
+2026-12-27T22:25:37Z,MU,4,-0.3,0.1,0.2,0.4,0.2,none,record earnings but stock fell
+2026-12-27T22:25:37Z,SPY,3,0.1,0.2,0.1,0.1,0.2,none,0DTE gamma and options setups
+2026-12-27T22:25:37Z,TSLA,2,0.0,0.1,0.1,0.1,0.2,none,lottery-ticket call or put debate
