@@ -664,3 +664,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-27T13:07:16Z,MU,3,0.3,0,0,0.25,0.3,none,AI memory demand outlook
 2026-12-27T13:52:19Z,PANW,3,0.1,0,0,0,0.1,none,congressional stock trade disclosures
 2026-12-27T14:22:17Z,SPY,2,0.3,0,0,0.2,0.5,none,"200-day reclaim, bull cross"
+2026-12-27T14:37:30Z,QQQ,2,0.3,0.5,0,0.3,0.3,calls,"200-day reclaim, chip bill"
+2026-12-27T14:37:30Z,TSLA,1,0.3,0,0,0,0.1,none,"Waymo tariffs, grid batteries"
+2026-12-27T14:37:30Z,NVDA,3,0.2,0,0,0,0.3,none,"2027 predictions, retail trending"
