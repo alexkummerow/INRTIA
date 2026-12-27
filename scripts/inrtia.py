@@ -1007,6 +1007,105 @@ def accuracy(items, sess):
             "recent": [{k: e.get(k) for k in ("t", "session", "dir", "setup", "status", "day", "next")} for e in recent]}
 
 
+# ---------------------------------------------------------------- crowd lifecycle curve (measure only, never trade)
+LIFE_HORIZONS = (1, 2, 5, 10, 20)     # sessions after the day the crowd was read
+LIFE_MIN_COMMENTS = 3                 # whispers count too: the point is to learn how much chatter is enough
+LIFE_MIN_MOOD = 0.15                  # a clear lean, the same bar the setups use
+LIFE_BENCH = "SPY"
+LIFE_BUDGET = 120                     # most price histories fetched per run, to stay inside Tradier's limits
+FUNDS = {"SPY", "QQQ", "IWM", "DIA", "VOO", "VTI", "TQQQ", "SQQQ", "SPXL", "SPXS", "UPRO", "SOXL", "SOXS", "SMH", "SOXX",
+         "ARKK", "XLF", "XLE", "XLK", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC", "GLD", "SLV", "GDX", "USO",
+         "TLT", "HYG", "LQD", "EEM", "EFA", "FXI", "KWEB", "UVXY", "VXX", "SVXY", "IBIT", "FBTC", "ETHA", "BITO", "MSTU",
+         "MSTX", "NVDL", "TSLL", "KRE", "XBI", "JETS", "TNA", "TZA", "LABU", "LABD", "BOIL", "KOLD", "UNG", "SCHD"}
+
+
+def _closes(t, start):
+    """Daily closes by date, fetched fresh (the shared history cache may start later than needed)."""
+    d = tradier("/markets/history", symbol=t, interval="daily", start=d2s(start), end=d2s(NOW.date()))
+    return {r["date"]: num(r["close"]) for r in aslist(((d or {}).get("history") or {}).get("day")) if r.get("close") is not None}
+
+
+def _bucket(v, edges, labels):
+    for e, l in zip(edges, labels):
+        if v < e:
+            return l
+    return labels[-1]
+
+
+def lifecycle(items, state):
+    """The crowd lifecycle curve. Once per session, after the close, every stock with a clear crowd mood is logged with
+    its stage, mood, chatter and setup. Later runs score it against the market (SPY) 1, 2, 5, 10 and 20 sessions on:
+    did the stock beat the market in the mood's direction? Market-adjusted, so a day when everything rallies can't make
+    the bulls look smart. Shows where the crowd leads price, where it reverses, and for how long. Never trades."""
+    book = load("lifecycle.json", {"log": []})
+    today, mins = NOW.date(), NOW.hour * 60 + NOW.minute
+    if not (is_session(today) and state != "open" and mins >= close_min(today)):
+        return None                                   # only after a session has closed
+    td = d2s(today)
+    if book.get("logged") != td:
+        for i in items:
+            s, c = i.get("s") or 0, i.get("comments") or 0
+            if abs(s) >= LIFE_MIN_MOOD and c >= LIFE_MIN_COMMENTS:
+                book["log"].append({"t": i["t"], "day": td, "dir": 1 if s > 0 else -1, "mood": round(s, 3),
+                                    "comments": c, "ratio": i.get("ratio"), "phase": i.get("phase"), "setup": i.get("setup"),
+                                    "status": i.get("status"), "score": i.get("score"), "fund": i["t"] in FUNDS})
+        book["logged"] = td
+    # score: once a day is enough (prices only change once per session); retried hourly if Tradier had a hiccup
+    if TOKEN and book.get("scored") != td:
+        stale = d2s(today - dt.timedelta(days=45))     # 20 sessions fit well inside 45 days; older gaps are missing prices
+        todo = [e for e in book["log"] if any(f"x{h}" not in e for h in LIFE_HORIZONS) and stale <= e["day"] < td]
+        need = {}
+        for e in todo:
+            need[e["t"]] = min(need.get(e["t"], e["day"]), e["day"])
+        tickers = sorted(need, key=lambda t: need[t])[:LIFE_BUDGET]
+        first = min(need.values()) if need else td
+        bench = _closes(LIFE_BENCH, s2d(first) - dt.timedelta(days=7)) if need else {}
+        bdays = sorted(bench)
+        closes = {t: _closes(t, s2d(need[t]) - dt.timedelta(days=7)) for t in tickers if t != LIFE_BENCH}
+        closes[LIFE_BENCH] = bench
+        for e in todo:
+            px = closes.get(e["t"])
+            if not px or e["day"] not in px or e["day"] not in bench:
+                continue
+            after = [d for d in bdays if d > e["day"]]
+            for h in LIFE_HORIZONS:
+                if f"x{h}" in e or len(after) < h:
+                    continue
+                d = after[h - 1]
+                if d not in px:
+                    continue
+                stock = px[d] / px[e["day"]] - 1
+                mkt = bench[d] / bench[e["day"]] - 1
+                e[f"x{h}"] = round(e["dir"] * (stock - mkt), 4)     # + means it beat the market the way the crowd leaned
+        if len(tickers) == len(need):
+            book["scored"] = td
+    book["log"] = book["log"][-20000:]
+
+    def grp(rows):
+        out = {}
+        for h in LIFE_HORIZONS:
+            v = [e[f"x{h}"] for e in rows if f"x{h}" in e]
+            out[str(h)] = {"n": len(v), "hit": round(sum(1 for x in v if x > 0) / len(v), 3), "avg": round(statistics.mean(v), 4)} if v else {"n": 0}
+        return out
+
+    def by(keyf, order):
+        return [{"k": k, **{"h": grp([e for e in book["log"] if keyf(e) == k])}} for k in order]
+    L = book["log"]
+    book["summary"] = {
+        "generated": NOW.isoformat(timespec="minutes"), "n": len(L), "days": len({e["day"] for e in L}),
+        "all": grp(L),
+        "stage": by(lambda e: e.get("phase"), ["Dormancy", "Emergence", "Acceleration", "Euphoria", "Exhaustion"]),
+        "lean": by(lambda e: "Bullish" if e["dir"] > 0 else "Bearish", ["Bullish", "Bearish"]),
+        "chatter": by(lambda e: _bucket(e["comments"], (10, 25, 50), ("3–9 comments", "10–24", "25–49", "50+")),
+                      ["3–9 comments", "10–24", "25–49", "50+"]),
+        "strength": by(lambda e: _bucket(abs(e["mood"]), (0.3, 0.5), ("Mild", "Clear", "Strong")), ["Mild", "Clear", "Strong"]),
+        "kind": by(lambda e: "Fund" if e.get("fund") else "Single stock", ["Single stock", "Fund"]),
+        "signal": by(lambda e: "Had a setup" if e.get("setup") else "Mood only", ["Had a setup", "Mood only"]),
+    }
+    save("lifecycle.json", book)
+    return book["summary"]
+
+
 # ---------------------------------------------------------------- shadow exits (measure only, never trade)
 SHADOW_MAX_SESSIONS = 3     # multi-day version: sell at the end of the 3rd session held at the latest
 SHADOW_NEAR_EXP = 2         # ...or when the contract has 2 calendar days or less left
@@ -1181,6 +1280,11 @@ def main():
     except Exception as ex:
         acc = None
         log("accuracy: skipped,", ex)
+    if os.environ.get("INRTIA_LIFECYCLE") != "0":
+        try:
+            lifecycle(items, state)
+        except Exception as ex:
+            log("lifecycle: skipped,", ex)
     if os.environ.get("INRTIA_SHADOW") != "0":
         try:
             shadow(cfg, items, state, sess)
