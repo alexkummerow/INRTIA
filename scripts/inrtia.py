@@ -577,7 +577,8 @@ def features(t, sess, mood, prices, gap, earn=None, live=None):
     dsd = statistics.pstdev(rets) or 0.02
     lc = [math.log(c + K) for c in comm[-4:]]
     slope, slope_prev = lc[-1] - lc[-2], lc[-2] - lc[-3]
-    priced = abs(mom5) / (dsd * math.sqrt(5))  # 5-day move in standard deviations
+    move_n = mom5 / (dsd * math.sqrt(5))       # 5-day move in this stock's normal weekly moves, signed
+    priced = abs(move_n)
     div = s - math.tanh(mom5 / (dsd * math.sqrt(5)))
     exh = max(0.0, min(1.0, abs(s) * min(age, 6) / 6 * (1.3 if accel < 0 else 0.6)))
     f = {"t": t, "s": round(s, 3), "vel": round(s - s_prev, 3), "ratio": round(ratio, 3), "accel": round(accel, 3),
@@ -585,7 +586,7 @@ def features(t, sess, mood, prices, gap, earn=None, live=None):
          "ret1": round(ret1, 4), "age": age, "fear": fear, "close": closes[-1], "low3": low3, "gap": gap,
          "AAI": round(50 + 50 * math.tanh(math.log(max(ratio, 0.01)) + accel)), "CSD": round(50 + 50 * math.tanh(div)),
          "PEI": round(100 * exh), "exh": exh, "avg_vol": statistics.mean(r[5] for r in px[-20:]),
-         "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2),
+         "buzz_slope": round(slope, 3), "buzz_accel": round(slope - slope_prev, 3), "priced": round(priced, 2), "move_n": round(move_n, 2),
          "rv": round(dsd * math.sqrt(252), 4), "thin": raw_last < CFG["min_comments"],
          "comments_prev": int(ms[-2][2]), "mood_raw": None if ms[-1][1] is None else round(ms[-1][1], 3)}
     rep = next_report(earn, sess)
@@ -629,15 +630,20 @@ def state_of(f):
     return "Uncertainty"
 
 
+AGAINST = 1.0   # normal weekly moves against the crowd's lean that rule out riding it
+
+
 def setups(f, thr=1.2):
     o = []
     e = f.get("earn")
     if (e and CFG["runup_sessions_min"] <= e["sessions"] <= CFG["runup_sessions_max"] and f["ratio"] >= thr
             and f["buzz_slope"] > 0 and abs(f["s"]) > 0.15):
         o.append(("EARNINGS RUN-UP", 1 if f["s"] > 0 else -1))
-    if f["phase"] in ("Emergence", "Acceleration") and f["ratio"] >= thr and f["priced"] < 1.5:
-        if f["s"] > 0.15 and f["vel"] >= 0: o.append(("FOMO", 1))
-        elif f["s"] < -0.15 and f["vel"] <= 0: o.append(("FEAR CASCADE", -1))
+    # priced in is measured in the crowd's direction: a big move the crowd's way means we're late (1.5+ normal weeks),
+    # and a big move AGAINST the crowd (1+ normal week) means the price disagrees with it, so neither is a ride
+    if f["phase"] in ("Emergence", "Acceleration") and f["ratio"] >= thr:
+        if f["s"] > 0.15 and f["vel"] >= 0 and -AGAINST < f["move_n"] < 1.5: o.append(("FOMO", 1))
+        elif f["s"] < -0.15 and f["vel"] <= 0 and -AGAINST < -f["move_n"] < 1.5: o.append(("FEAR CASCADE", -1))
     if f["AAI"] >= 68 and f["s"] > 0.2 and abs(f["mom5"]) < 0.03 and f["ratio"] >= thr: o.append(("IGNITION", 1))
     # riding the crowd only while the move is young: once it is priced in (1.5+ normal weeks' move) we're the late buyer
     if f["ratio"] >= thr and abs(f["s"]) > 0.2 and abs(f["mom5"]) > 0.03 and (f["s"] > 0) == (f["mom5"] > 0) and f["priced"] < 1.5:
@@ -666,7 +672,7 @@ def evaluate(f):
     if setup:
         extra = (f["exh"] if setup == "EXHAUSTION" else
                  max(0, min(1, 0.5 + f["buzz_accel"])) if setup == "EARNINGS RUN-UP" else
-                 max(0, min(1, 0.5 + f["buzz_accel"])) * max(0, 1 - f["priced"] / 1.5) if setup in ("FOMO", "FEAR CASCADE") else
+                 max(0, min(1, 0.5 + f["buzz_accel"])) * max(0, 1 - max(0, direction * f["move_n"]) / 1.5) if setup in ("FOMO", "FEAR CASCADE") else
                  min(1, abs(f["mom5"]) / 0.08 + 0.3))
         score = round(100 * max(0, min(1, 0.35 * min(1, abs(f["AAI"] - 50) / 50) + 0.25 * abs(f["s"]) + 0.2 * min(1, f["ratio"] / 3) + 0.2 * extra)))
     confirm = None if f["gap"] is None else (direction != 0 and abs(f["gap"]) > 0.001 and (f["gap"] > 0) == (direction > 0))
@@ -722,11 +728,13 @@ def build_signals(cfg, mood, ape, comm, state, sess, gap_known, earn):
         has_c = bool(e.get("plan") and e["plan"]["n"] > 0)
         # options always get pricier before a report, so the IV/RV test doesn't apply to run-ups
         cheap = e["setup"] == "EARNINGS RUN-UP" or e.get("iv_rv") is None or e["iv_rv"] <= cfg["max_iv_rv"]
-        e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION") or e["priced"] < 1.5)),
+        e["checks"] = {"setup": bool(ok), "score": e["score"] >= cfg["min_score"], "not_priced": bool(cheap and (e["setup"] not in ("FOMO", "FEAR CASCADE", "IGNITION", "CONTINUATION")
+                                                     or -AGAINST < e["dir"] * e.get("move_n", 0) < 1.5)),
                        "confirm": e["confirm"], "contract": has_c}
         has_c = has_c and e["checks"]["not_priced"]
-        if not ok:
-            e["status"] = "skip"
+        e["fund"] = e["t"] in FUNDS
+        if not ok or e["fund"]:
+            e["status"] = "skip"          # index funds aren't traded: the crowd is too small a part of what moves them
         elif e["score"] >= cfg["min_score"] and has_c and e["confirm"] is True and in_window:
             e["status"] = "go"
         elif e["score"] >= cfg["min_score"] and has_c and e["confirm"] is None:
