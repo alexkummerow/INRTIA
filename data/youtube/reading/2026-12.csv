@@ -74,3 +74,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-26T21:59:34Z,AMD,2,0.0,0,0,0,0.1,none,AMD vs Nvidia GPU prices
 2026-12-26T21:59:34Z,AAPL,2,0.0,0,0,0,0.1,none,"Apple IPO history, options outlook"
 2026-12-26T21:59:34Z,AMZN,2,-0.2,0,0,0.2,0,none,Amazon fell after earnings
+2026-12-27T01:39:40Z,NVDA,6,-0.1,0.2,0.2,0.3,0.2,none,"Congress trades, dip, earnings"
+2026-12-27T01:39:40Z,SPY,2,0.0,0,0,0.1,0.1,none,"options education, market basics"
+2026-12-27T01:39:40Z,GOOGL,2,0.5,0,0,0,0.5,none,Gemini rally hype
+2026-12-27T01:39:40Z,AVGO,3,0.7,0.67,0,0,0.6,calls,"Buyback, Burry AI chips"
+2026-12-27T01:39:40Z,TSLA,3,0.2,0.33,0,0.2,0.4,none,"Optimus, SpaceX, options losses"
