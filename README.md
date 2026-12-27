@@ -98,6 +98,10 @@ Each paper trade buys 1 contract at the live ask, after a 65¢ commission each w
 
 Why a stock stop instead of a −10% option stop: a trade starts down by the bid-ask spread, so −10% on the option sat inside normal noise and stopped out about 3 in 4 trades within 20 minutes in simulation, even when the signal was right. A grid of 1,280 exit settings across 18 market scenarios put the sweet spot at a 0.75× stock stop, a 35% backstop and an 8% trail. Results are judged on % return, with dollars alongside.
 
+### Crowd lifecycle (measured, never traded)
+
+After each close, every stock with a clear crowd mood (mood at least ±0.15, 3+ Reddit comments) is logged with its stage, mood, chatter and setup, traded or not. Later runs score it against the market (SPY) 1, 2, 5, 10 and 20 trading days on: did it beat SPY in the direction the crowd leaned? Market-adjusted, so a day when everything rallies doesn't make the bulls look right. The Results page shows hit rates by crowd stage, chatter level, mood strength, bullish vs bearish, single stock vs fund, and setup vs mood only. Above 50% means the crowd led the price; below means it reversed. Saved in `data/lifecycle.json`. Set `INRTIA_LIFECYCLE=0` to switch it off. Read a group only once it has 30+ checks.
+
 ### Shadow exits (measured, never traded)
 
 Every paper trade is also tracked two other ways, to test whether exits should follow the crowd instead of the price:
@@ -131,7 +135,7 @@ The morning briefing (with whispers), Bought, Closed (with % and $), "whisper be
 | `scripts/crowd_reader.py` | AI crowd reading with the Claude API, with a daily token budget |
 | `scripts/bluesky_reader.py`, `scripts/youtube_reader.py` | Chatter readers |
 | `data/config.json` | The rules. Edit on GitHub; the next run uses them |
-| `data/*.json` | Signals, paper trades, shadow exits, research, whispers, mood history |
+| `data/*.json` | Signals, paper trades, shadow exits, crowd lifecycle, research, whispers, mood history |
 | `.github/workflows/` | `inrtia-watch.yml`, `inrtia.yml` (backups), `bluesky.yml`, `youtube.yml` |
 | `tests/` | Offline tests with a fake market |
 
@@ -163,4 +167,5 @@ python3 tests/exit_mock.py       # stock stop, backstop, trailing exit
 python3 tests/accuracy_mock.py   # signal accuracy scoring
 python3 tests/shadow_mock.py     # shadow crowd exits
 python3 tests/early_close_mock.py  # early-close days (Christmas Eve): deadlines move up
+python3 tests/lifecycle_mock.py    # crowd lifecycle, scored against SPY
 ```

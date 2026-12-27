@@ -1,0 +1,28 @@
+{
+ "name": "INRTIA",
+ "short_name": "INRTIA",
+ "description": "Quantifying human nature",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f8f5ee",
+ "theme_color": "#8c2f2b",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

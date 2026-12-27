@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INRTIA</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f8f5ee">
+<meta name="apple-mobile-web-app-title" content="INRTIA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="INRTIA ranks short-term options setups from Reddit crowd psychology and walks you through each order.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,13 +42,14 @@ details>summary{cursor:pointer;color:var(--mute);font-size:14px;padding:10px 0;l
 header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .bar{display:flex;align-items:center;gap:14px;min-height:64px}
 .mark{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.22em;margin-right:auto}
+.mark{display:flex;align-items:center}.mark .logo{height:19px;width:auto;display:block}
 .mark small{font-family:Inter,sans-serif;font-size:12px;letter-spacing:0;font-weight:400;color:var(--mute);margin-left:10px}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:0 12px;min-height:40px;display:flex;align-items:center;border-bottom:2px solid transparent}
 nav a.on{color:var(--ink);border-color:var(--gold)}
 @media(max-width:560px){.mark small{display:none}.bar{gap:6px}nav a{padding:0 8px;font-size:13px}.mark{font-size:19px;letter-spacing:.16em}}
 </style>
-<header><div class="wrap bar"><span class="mark">INRTIA<small>Quantifying human nature</small></span><nav id="nav"><a href="#today">Today</a><a href="#positions">Results</a><a href="#research" data-admin>Research</a><a href="#setup" data-admin>Setup</a></nav></div></header>
+<header><div class="wrap bar"><span class="mark"><img class="logo" src="logo.png" alt="INRTIA" width="941" height="176"><small>Quantifying human nature</small></span><nav id="nav"><a href="#today">Today</a><a href="#positions">Results</a><a href="#research" data-admin>Research</a><a href="#setup" data-admin>Setup</a></nav></div></header>
 
 <style>
 .view{display:none;padding-block:30px 72px}.view.on{display:block}
@@ -115,7 +124,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px;ove
 
 <section class="view" id="v-positions">
 <div class="top"><div><p class="meta" style="margin:0 0 8px">Track record · real option prices · paper money</p><h1 id="p-head">Results</h1></div><p class="meta" id="p-age"></p></div>
-<div id="p-acc"></div><div id="p-stat"></div><div id="p-shadow"></div><div id="p-open"></div>
+<div id="p-life"></div><div id="p-acc"></div><div id="p-stat"></div><div id="p-shadow"></div><div id="p-open"></div>
 <div class="sec"><h2>Closed</h2><div id="p-closed"></div></div>
 </section>
 
@@ -155,7 +164,7 @@ const PHASES=['Dormancy','Emergence','Acceleration','Euphoria','Exhaustion'];
 const PLAIN={'EARNINGS RUN-UP':'Buzz is building ahead of an earnings report. Ride the run-up and sell the day before the report comes out.','FOMO':'Buzz is accelerating and the crowd is turning bullish, before price or option premiums have caught up.','FEAR CASCADE':'Fear is spreading fast, before price or option premiums have caught up.',IGNITION:'Buzz is surging before the price has moved.',CONTINUATION:'Crowd and price are moving the same way.',RECOVERY:'Fear is fading as price turns up.',EXHAUSTION:'Euphoria is peaking while momentum slows.',DENIAL:'The crowd stays bullish while price keeps falling.',CAPITULATION:'Panic selling may be ending.'};
 const earnTxt=e=>e?`Earnings ${dTxt(e.date,{weekday:'short',month:'short',day:'numeric'})} · ${e.sessions} session${e.sessions===1?'':'s'} away`:'';
 const nice=s=>!s?'':s==='FOMO'?'FOMO':s.split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ');
-let SIG=null,FW=null,RES=null,BSKY=null,YT=null,SH=null,sel=null,showAll=false;
+let SIG=null,FW=null,RES=null,BSKY=null,YT=null,SH=null,LIFE=null,sel=null,showAll=false;
 const store={get(k){try{return localStorage.getItem('inrtia.'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('inrtia.'+k):localStorage.setItem('inrtia.'+k,v)}catch(e){}}};
 async function load(name){try{const r=await fetch(`data/${name}?t=${Date.now()}`,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
 
@@ -238,11 +247,11 @@ let look=null;
 function lookupCard(t){const x=(SIG.items||[]).find(i=>i.t===t),need=SIG.config?.min_comments??10,c=chatter(t),r=crowdRead(t),close='<button class="lx" id="t-lx" aria-label="Close">Close</button>';
  if(!x){const off=c&&c.n?`It isn't on WallStreetBets' busiest list right now, but it has ${c.n} mentions on Bluesky and YouTube in the last 24 hours${r&&r.lean!=='none'?`, with the crowd buying ${r.lean}`:''}.`:'It isn\'t being talked about enough right now: it\'s not on WallStreetBets\' busiest list or INRTIA\'s core list.';
   return`<div class="look"><div class="lh"><h2>${esc(t)}</h2><span class="pill">Not tracked today</span>${close}</div><p class="verdict">${off}</p><p class="note" style="margin:4px 0 0">INRTIA can only score stocks it has Reddit history for. If talk about ${esc(t)} picks up, it will appear here automatically.</p></div>`}
- const m=timing(x),pi=PHASES.indexOf(x.phase),thin=x.comments<need,lbl={go:'Buy',prep:'Prepare',wait:'Wait',skip:'Not a trade'}[x.status],s=x.s??0;
+ const m=timing(x),pi=PHASES.indexOf(x.phase),thin=x.comments<need,tt=tradedToday(t),lbl=tt?tt.label:{go:'Buy',prep:'Prepare',wait:'Wait',skip:'Not a trade'}[x.status],s=x.s??0;
  const ck=[[!thin,'Enough chatter',`${x.comments} comment${x.comments===1?'':'s'}, needs ${need}`],[(x.ratio??0)>=1.2,'Talked about more than usual',`${f2(x.ratio,1)}× normal, needs 1.2×`],[Math.abs(s)>=0.15,'Crowd picks a side',s>0.15?'upbeat':s<-0.15?'fearful':'mixed'],[x.phase!=='Exhaustion','Talk not fading',esc(x.phase)],[(x.priced??0)<1.5,'Not priced in',x.mom5!=null?`${pct(x.mom5,0)} this week`:''],[!!x.setup&&!x.ambig,'Matches a setup',x.ambig?'signals point both ways':x.setup?nice(x.setup):'none yet']];
  const mi=missing(x),why=thin?`only ${x.comments} comment${x.comments===1?'':'s'} so far, needs ${need}`:(mi.length?mi.join('; '):'no setup pattern matches yet');
- const verdict=x.status==='skip'?`Not a trade yet: ${why}.`:`It's on Today as <b>${lbl}</b>${x.dir?` (${x.dir>0?'call':'put'})`:''}.`;
- return`<div class="look"><div class="lh"><h2>${esc(t)}</h2><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${lbl}</span>${tmPill(x)}${close}</div>
+ const verdict=x.status==='skip'?`Not a trade yet: ${why}.`:tt?(tt.label==='Holding'?'INRTIA is holding a trade in it right now.':`INRTIA already traded it today (${esc(lbl.replace('Traded today ',''))}); one trade per stock per day.`):`It's on Today as <b>${lbl}</b>${x.dir?` (${x.dir>0?'call':'put'})`:''}.`;
+ return`<div class="look"><div class="lh"><h2>${esc(t)}</h2><span class="pill ${tt?tt.cls:x.status==='go'?'go':x.status==='prep'?'prep':''}">${esc(lbl)}</span>${tmPill(x)}${close}</div>
   <p class="verdict">${verdict}</p>
   <div class="stage tm-${m.k}" style="margin-top:10px"><div class="sbar">${PHASES.map((_,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</div>Stage ${pi+1} of 5 · <b>${esc(x.phase)}</b> <span class="mute">· ${m.why}</span></div>
   <div class="chk" style="margin-top:14px">${ck.map(([v,t2,n])=>`<div><span class="dot${v?'':' x'}"></span>${t2}<small>${n}</small></div>`).join('')}</div>
@@ -287,7 +296,7 @@ function planOf(c,cfg){const entry=c.ask,n=entry>0?Math.max(1,Math.floor(cfg.siz
 function renderToday(){
  if(!SIG){$('#t-head').textContent='No data yet';$('#t-body').innerHTML=`<div class="empty">The data job hasn't run yet.</div>`;return}
  const items=SIG.items||[],sess=SIG.session,live=SIG.market==='open'&&SIG.gap_known,wk=dTxt(sess,{weekday:'long'});
- const go=items.filter(x=>x.status==='go').length,prep=items.filter(x=>x.status==='prep').length;
+ const go=items.filter(x=>x.status==='go'&&!tradedToday(x.t)).length,prep=items.filter(x=>x.status==='prep').length;
  $('#t-date').textContent=SIG.market==='open'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · market open`:SIG.market==='premarket'?`${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})} · premarket`:`Market closed · plan for ${dTxt(sess,{weekday:'long',month:'long',day:'numeric'})}`;
  $('#t-head').textContent=live?(go?`${go} trade${go>1?'s':''} ready`:prep?`${prep} waiting on the open`:'No trades ready'):(prep?`${prep} to watch ${SIG.market==='premarket'?'at the open':wk}`:'Nothing to watch yet');
  $('#t-age').innerHTML=fresh();renderLook();
@@ -296,7 +305,7 @@ function renderToday(){
  const list=showAll?active:active.slice(0,5),skipped=items.length-active.length;
  if(!active.length){$('#t-body').innerHTML=`<p class="note" style="margin:0 0 18px">No trade passes every check right now · ${skipped} stocks checked.</p>${closestSec()}${crowdWatch(closestRows().map(r=>r[0]))}`;const cw=$('#cw-more');if(cw)cw.onclick=()=>{cwAll=!cwAll;renderToday()};return}
  if(!sel||!active.find(x=>x.t===sel))sel=active[0].t;
- $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span><span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${{go:'Buy',prep:'Prepare',wait:'Wait'}[x.status]}</span><span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))} · <b class="tm-${timing(x).k}" style="color:var(--tm)">${timing(x).label}</b>${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
+ $('#t-body').innerHTML=`<div class="lay"><div><div class="list">${list.map((x,i)=>`<button class="opp${x.t===sel?' sel':''}" data-t="${esc(x.t)}"><span class="rk">${i+1}</span><span class="nm">${esc(x.t)}<small class="${cls(x.dir)}">${x.dir>0?'CALL':x.dir<0?'PUT':''}</small></span>${statusPill(x,{go:'Buy',prep:'Prepare',wait:'Wait'})}<span class="sub">${x.ambig?'Mixed signals':x.setup?nice(x.setup):'No setup'} · ${esc((STAGE[x.phase]||x.phase))} · <b class="tm-${timing(x).k}" style="color:var(--tm)">${timing(x).label}</b>${x.earn&&x.earn.sessions<=10?` · earnings ${dTxt(x.earn.date,{month:'short',day:'numeric'})}`:''}</span>${x.setup?`<span class="meter"><i style="width:${x.score}%"></i></span>`:''}</button>`).join('')}</div>
  ${active.length>5?`<button id="t-more" style="margin-top:10px;width:100%">${showAll?'Show top 5 only':`Show ${active.length-5} more`}</button>`:''}<p class="note">${skipped} more looked at and skipped (too little chatter or no clear setup).</p>${crowdWatch(active)}</div><div class="panel" id="t-panel"></div></div>`;
  const mb=$('#t-more');if(mb)mb.onclick=()=>{showAll=!showAll;renderToday()};
  const cw=$('#cw-more');if(cw)cw.onclick=()=>{cwAll=!cwAll;renderToday()};
@@ -308,7 +317,7 @@ function renderPanel(){const cfg=SIG.config,x=(SIG.items||[]).find(i=>i.t===sel)
  const checks=[[ck.setup,'Clear setup'],[ck.score,'Strong enough',x.setup?`score ${x.score}, needs ${cfg.min_score}`:''],
   runup?[ck.not_priced,'Report still ahead',`sell by ${dTxt(x.exit_by,{weekday:'short'})}`]:[ck.not_priced,'Not yet priced in',x.iv_rv!=null?(x.iv_rv<1?'options cheap':x.iv_rv<=cfg.max_iv_rv?'options fair':'options pricey'):''],
   [ck.confirm??null,'Opening move agrees',ck.confirm==null?`checked after the open`:x.gap!=null?`opened ${pct(x.gap,1)}`:''],[ck.contract,'Easy to trade',x.contract?.estimated?'price estimated':'busy contract, tight spread']];
- let h=`<div class="stp"><b>1</b><div><h2 style="margin-top:0">${esc(x.t)} ${x.dir>0?'<span class="up">Call</span>':x.dir<0?'<span class="dn">Put</span>':''} <span class="pill ${ok?'go':x.status==='prep'?'prep':''}" style="vertical-align:middle;font-family:Inter,sans-serif">${{go:'Buy',prep:'Prepare',wait:'Wait',skip:'Skip'}[x.status]}</span></h2>
+ let h=`<div class="stp"><b>1</b><div><h2 style="margin-top:0">${esc(x.t)} ${x.dir>0?'<span class="up">Call</span>':x.dir<0?'<span class="dn">Put</span>':''} <span style="vertical-align:middle;font-family:Inter,sans-serif">${statusPill(x,{go:'Buy',prep:'Prepare',wait:'Wait',skip:'Skip'})}</span></h2>
  <p class="lead">${esc(summary(x))}</p>${facts(x,cfg)}${clash(x)}
  <div class="stage tm-${timing(x).k}" aria-label="Crowd cycle stage"><div class="sbar">${PHASES.map((ph,i)=>`<i class="${i===pi?'on':i<pi?'past':''}"></i>`).join('')}</div>Stage ${pi+1} of 5 · <b>${esc(x.phase)}</b> <span class="mute">· ${STAGE[x.phase]||''}</span><div style="margin-top:8px">${tmPill(x)} <span class="mute">${timing(x).why}</span></div></div>
  ${x.earn?`<p class="note" style="margin:8px 0 0">${earnTxt(x.earn)}</p>`:''}</div></div>`;
@@ -360,7 +369,21 @@ function shadowSec(){const s=SH?.summary;if(!s||!(SH.trades||[]).length)return''
  return`<div style="margin:0 0 30px"><h2>Exit comparison</h2><p class="note" style="margin:8px 0 14px">Every paper trade, sold three ways. Only the first is real; the other two are tracked for comparison and never change a trade. Shadow prices are checked every 15 minutes, so treat them as estimates.</p>
  <div class="list">${rows.map(([a,b,g])=>`<div class="opp" style="cursor:default"><span class="rk">·</span><span class="nm">${esc(a)}<small class="mute">${g?.n?`won ${g.wins} of ${g.n}`:'no trades yet'}</small></span><span class="${cls(g?.total||0)}" style="font-weight:600">${g?.n?susd(g.total):'—'}</span><span class="sub">${esc(b)}${g?.n?` · avg ${pct(g.avg)} · worst ${susd(g.worst)}`:''}</span></div>`).join('')}</div>
  <p class="note" style="margin:10px 0 0">${verdict}</p></div>`}
-function renderPositions(){$('#p-acc').innerHTML=accuracySec();$('#p-shadow').innerHTML=shadowSec();if(!FW){$('#p-head').textContent='No results yet';$('#p-open').innerHTML='<div class="empty">The forward test opens paper trades automatically when a setup turns into Buy during market hours.</div>';$('#p-closed').innerHTML='';return}
+/* traded today: a stock INRTIA already traded this session can't be bought again today */
+function tradedToday(t){if(!FW||!SIG)return null;const d=SIG.market==='open'?SIG.session:null;if(!d)return null;
+ const o=(FW.open||[]).find(p=>p.t===t&&p.opened.slice(0,10)===d);if(o)return{label:'Holding',cls:'prep'};
+ const c=(FW.closed||[]).find(p=>p.t===t&&p.opened.slice(0,10)===d);return c?{label:`Traded today ${susd(c.pnl)}`,cls:''}:null}
+function statusPill(x,map){const tt=tradedToday(x.t);if(tt)return`<span class="pill ${tt.cls}">${esc(tt.label)}</span>`;return`<span class="pill ${x.status==='go'?'go':x.status==='prep'?'prep':''}">${map[x.status]}</span>`}
+/* crowd lifecycle: does the crowd's lean beat the market, by stage, chatter and more */
+function lifeCell(g){if(!g||!g.n)return'<span class="mute">—</span>';const h=Math.round(g.hit*100);return`<b class="${h>52?'up':h<48?'dn':''}">${h}%</b> <small class="mute">${pct(g.avg,1)} · ${g.n}</small>`}
+function lifeRows(rows){return rows.map(r=>`<div class="opp" style="cursor:default;grid-template-columns:1fr"><span class="nm" style="grid-column:1/-1">${esc(r.k)}</span><span class="sub" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${[['1','1 day'],['5','5 days'],['20','20 days']].map(([k,l])=>`<span><small class="mute">${l}</small><br>${lifeCell(r.h[k])}</span>`).join('')}</span></div>`).join('')}
+function lifeSec(){const s=LIFE?.summary;if(!s||!s.n)return'';const n5=s.all?.['5']?.n||0;
+ const more=[['How much chatter',s.chatter],['Mood strength',s.strength],['Bullish vs bearish',s.lean],['Single stocks vs funds',s.kind],['Setup vs mood only',s.signal]];
+ return`<div style="margin:0 0 30px"><h2>Crowd lifecycle</h2><p class="note" style="margin:8px 0 14px">Every stock with a clear crowd mood, logged after each close and checked against the market (SPY) 1, 5 and 20 trading days later. The % is how often it beat the market in the direction the crowd leaned; then the average edge and the count. Above 50% means the crowd led the price; below 50% means it reversed. Tracked only, never traded.</p>
+ <div class="list">${lifeRows([{k:'All clear moods',h:s.all}])}</div><h3 style="margin:18px 0 6px;font-size:15px">By crowd stage</h3><div class="list">${lifeRows(s.stage)}</div>
+ <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">More breakdowns</summary>${more.map(([t,r])=>`<h3 style="margin:16px 0 6px;font-size:15px">${esc(t)}</h3><div class="list">${lifeRows(r)}</div>`).join('')}</details>
+ <p class="note" style="margin:10px 0 0">${s.n} moods logged over ${s.days} day${s.days===1?'':'s'}. ${n5<30?'Too early to read: wait for at least 30 checks in a row before trusting a number.':'Compare groups only when each has 30+ checks; anything else is an idea to test in round 2.'}</p></div>`}
+function renderPositions(){$('#p-life').innerHTML=lifeSec();$('#p-acc').innerHTML=accuracySec();$('#p-shadow').innerHTML=shadowSec();if(!FW){$('#p-head').textContent='No results yet';$('#p-open').innerHTML='<div class="empty">The forward test opens paper trades automatically when a setup turns into Buy during market hours.</div>';$('#p-closed').innerHTML='';return}
  const cl=FW.closed||[],op=FW.open||[],n=cl.length,w=cl.filter(p=>p.pnl>0).length,tot=cl.reduce((a,p)=>a+p.pnl,0),avg=n?cl.reduce((a,p)=>a+p.ret,0)/n:NaN,ci=wilson(w,n);
  $('#p-head').innerHTML=n?`<span class="${cls(avg)}">${pct(avg)}</span> <span class="mute" style="font-size:.45em">average return per trade</span>`:'Results';$('#p-age').textContent=SIG?`Checked ${ago(SIG.generated)}`:'';
  $('#p-stat').innerHTML=n?`<div class="stat"><div><b>${n}</b>Closed trades</div><div><b>${Math.round(w/n*100)}%</b>Won (${Math.round(ci[0]*100)}–${Math.round(ci[1]*100)}%)</div><div><b class="${cls(med(cl))}">${pct(med(cl))}</b>Median trade</div><div><b><span class="${cls(Math.max(...cl.map(p=>p.ret)))}">${pct(Math.max(...cl.map(p=>p.ret)))}</span></b>Best</div><div><b><span class="dn">${pct(Math.min(...cl.map(p=>p.ret)))}</span></b>Worst</div><div><b><span class="${cls(tot)}">${susd(tot)}</span></b>Total won/lost</div><div><b>${op.length}</b>Open now</div></div><p class="note" style="margin:-12px 0 24px">${[...cl,...op].every(p=>p.n===1)?"Dollars are for 1 contract per trade":"Dollars are for the number of contracts each trade bought"}, after the 65¢ commission each way. Open trades count the sell commission too.</p>${n<30?'<p class="note" style="margin:-12px 0 24px">Fewer than 30 trades: too early to judge. The range in brackets shows how uncertain the win rate still is.</p>':''}${runChart(cl)}${byDay(cl)}`:'';
@@ -400,11 +423,12 @@ function route(){let h=location.hash.slice(1);if(h==='admin'){store.set('admin',
  cur=VIEWS.includes(h)?h:'today';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+cur));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));render()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 document.addEventListener('click',e=>{const o=e.target.closest('.opp[data-t]');if(o){sel=o.dataset.t;renderToday();if(innerWidth<900)$('#t-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
-async function refresh(){[SIG,FW,RES,BSKY,YT,SH]=await Promise.all([load('signals.json'),load('forward.json'),load('research.json'),load('bluesky/latest.json'),load('youtube/latest.json'),load('shadow.json')]);render()}
+async function refresh(){[SIG,FW,RES,BSKY,YT,SH,LIFE]=await Promise.all([load('signals.json'),load('forward.json'),load('research.json'),load('bluesky/latest.json'),load('youtube/latest.json'),load('shadow.json'),load('lifecycle.json')]);render()}
 $('#t-find').onsubmit=e=>{e.preventDefault();const t=$('#t-q').value.trim().replace(/^\$/,'').toUpperCase();if(!/^[A-Z]{1,5}(\.[A-Z]{1,2})?$/.test(t))return;look=t;$('#t-q').blur();renderLook();$('#t-look').scrollIntoView({behavior:'smooth',block:'start'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b){look=b.dataset.look;$('#t-q').value=look;renderLook();$('#t-look').scrollIntoView({behavior:'smooth',block:'start'})}});
 setInterval(()=>{if(SIG&&cur==='today')$('#t-age').innerHTML=fresh()},60*1000);
 route();refresh();setInterval(refresh,5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
 }
 </script>
 </body>
