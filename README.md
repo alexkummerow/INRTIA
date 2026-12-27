@@ -98,6 +98,13 @@ Each paper trade buys 1 contract at the live ask, after a 65¢ commission each w
 
 Why a stock stop instead of a −10% option stop: a trade starts down by the bid-ask spread, so −10% on the option sat inside normal noise and stopped out about 3 in 4 trades within 20 minutes in simulation, even when the signal was right. A grid of 1,280 exit settings across 18 market scenarios put the sweet spot at a 0.75× stock stop, a 35% backstop and an 8% trail. Results are judged on % return, with dollars alongside.
 
+### Rule changes before round 1 (Dec 26)
+
+- **Priced in follows the crowd's direction.** A big 5-day move the crowd's way (1.5+ normal weekly moves) means we're late; a move of 1+ normal week *against* the crowd means the price disagrees, so FOMO and Fear Cascade don't ride it. Before, only the size of the move counted, so a stock rising 6% while the crowd panicked could still get a put.
+- **Index funds aren't traded** (QQQ, SPY, IWM, sector and leveraged ETFs): the crowd is too small a part of what moves them. They're still logged in the crowd lifecycle, so the data can prove this wrong.
+
+Round 1 starts Monday, Dec 28, 2026 under these rules.
+
 ### Crowd lifecycle (measured, never traded)
 
 After each close, every stock with a clear crowd mood (mood at least ±0.15, 3+ Reddit comments) is logged with its stage, mood, chatter and setup, traded or not. Later runs score it against the market (SPY) 1, 2, 5, 10 and 20 trading days on: did it beat SPY in the direction the crowd leaned? Market-adjusted, so a day when everything rallies doesn't make the bulls look right. The Results page shows hit rates by crowd stage, chatter level, mood strength, bullish vs bearish, single stock vs fund, and setup vs mood only. Above 50% means the crowd led the price; below means it reversed. Saved in `data/lifecycle.json`. Set `INRTIA_LIFECYCLE=0` to switch it off. Read a group only once it has 30+ checks.
@@ -168,4 +175,5 @@ python3 tests/accuracy_mock.py   # signal accuracy scoring
 python3 tests/shadow_mock.py     # shadow crowd exits
 python3 tests/early_close_mock.py  # early-close days (Christmas Eve): deadlines move up
 python3 tests/lifecycle_mock.py    # crowd lifecycle, scored against SPY
+python3 tests/rules_mock.py        # directional priced-in, no index funds
 ```

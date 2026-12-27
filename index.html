@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INRTIA</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=4">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f8f5ee">
@@ -191,7 +191,9 @@ function timing(x){const T=(k,label,why)=>({k,label,why}),mv=x.mom5,move=mv==nul
  if(x.setup&&!x.ambig&&TURN.includes(x.setup))return T('none','Reversal','Bets on the crowd turning, so late is the point');
  if(x.phase==='Exhaustion')return T('late','Too late','Talk is already fading');
  if(x.phase==='Euphoria')return T('late','Too late','Excitement is at its peak');
- if(x.priced!=null&&x.priced>=PRICED_IN)return T('late','Priced in',`Price already ${move}, a big move for this stock`);
+ const lean=(x.s??0)>0.005?1:(x.s??0)<-0.005?-1:0,dn=x.move_n!=null&&lean?lean*x.move_n:null;
+ if(dn!=null?dn>=PRICED_IN:(x.priced!=null&&x.priced>=PRICED_IN))return T('late','Priced in',`Price already ${move}, a big move for this stock`);
+ if(dn!=null&&dn<=-1)return T('none','Price disagrees',`Price ${move} against the crowd's ${lean>0?'excitement':'fear'}`);
  if(x.iv_rv!=null&&x.setup!=='EARNINGS RUN-UP'&&x.iv_rv>(SIG.config?.max_iv_rv??1.4))return T('late','Priced in','Options are already expensive');
  if(x.phase==='Dormancy')return T('none','Quiet','Not enough talk yet');
  if(x.priced==null)return T('none','No price data','Talk is rising, but the price move isn\'t known');
@@ -205,12 +207,13 @@ function crowdRows(skip){const items=SIG.items||[],need=SIG.config?.min_comments
  const all=[...items,...[...wh.values()].filter(w=>!have.has(w.t)).map(w=>({...w,comments_prev:w.prev}))].map(x=>({...(SIG.timing?.[x.t]||{}),...x,iv_rv:x.iv_rv??SIG.timing?.[x.t]?.iv_rv,mom5:x.mom5??SIG.timing?.[x.t]?.mom5,priced:x.priced??SIG.timing?.[x.t]?.priced})).filter(x=>!skip.has(x.t)&&x.phase!=='Dormancy');
  const byT=(a,b)=>TMO[timing(a).k]-TMO[timing(b).k]||b.comments-a.comments;
  return{need,wh,whisper:all.filter(x=>x.comments>=3&&x.comments<need&&x.comments>(x.comments_prev??0)).sort(byT),loud:all.filter(x=>x.comments>=need).sort(byT)}}
-function missing(x){const m=[],s=Math.abs(x.s??0)<0.005?0:(x.s??0);if(x.ambig)m.push('signals point both ways');
+function missing(x){const m=[],s=Math.abs(x.s??0)<0.005?0:(x.s??0);if(x.fund)m.push('index funds aren\'t traded: the crowd is too small a part of what moves them');if(x.ambig)m.push('signals point both ways');
  if(x.ratio!=null&&x.ratio<1.2)m.push(`buzz ${f2(x.ratio,1)}× normal, needs 1.2×`);
  if(Math.abs(s)<0.15)m.push(`mood too mixed to pick calls or puts (${s>0?'+':''}${f2(s,2)})`);
  else if(x.vel!=null&&(s>0?x.vel<0:x.vel>0))m.push(`the crowd is ${s>0?'cooling off':'calming down'}, not building`);
  if(x.phase==='Exhaustion')m.push('talk is fading');
- if(x.priced!=null&&x.priced>=1.5)m.push('the move is already priced in');
+ const dn=x.move_n!=null&&s?(s>0?1:-1)*x.move_n:null;if(dn!=null?dn>=1.5:(x.priced!=null&&x.priced>=1.5))m.push('the move is already priced in');
+ if(dn!=null&&dn<=-1)m.push(`the price is moving against the crowd (${pct(x.mom5,1)} this week)`);
  return m}
 function crowdRow(x,wh,need){const m=timing(x),pi=PHASES.indexOf(x.phase),c=chatter(x.t),r=crowdRead(x.t),w=wh.get(x.t);
  const kind=x.comments<need?`<b>Whisper</b> ${x.comments} of ${need}`:`<b>Conversation</b> ${x.comments} comments`;
