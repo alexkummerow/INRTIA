@@ -684,3 +684,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-27T20:22:31Z,NVDA,2,-0.2,0,0,0.3,0.1,none,stock down from record high
 2026-12-27T21:37:15Z,AMD,2,0.4,0,0,0,0.3,none,Bernstein server CPU forecast
 2026-12-27T22:37:24Z,MSFT,3,0.2,0,0,0.1,0.2,none,congressional stock trades
+2026-12-27T22:52:29Z,GOOGL,2,0.2,0,0,0.1,0.2,none,"Gemini safeguards, encryption"
+2026-12-27T22:52:29Z,NVDA,3,0.4,0.33,0,0.1,0.7,calls,Barron Trump options trade
