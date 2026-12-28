@@ -726,3 +726,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T14:07:16Z,AMZN,2,0.3,0.5,0,0.1,0.3,calls,"AI shopping assistants, cloud momentum"
 2026-12-28T14:07:16Z,MU,2,0.3,0,0,0.3,0.2,none,"buyback estimate, long liquidations"
 2026-12-28T14:22:16Z,MU,3,0.1,0.33,0,0.3,0.3,calls,CXMT removed from list
+2026-12-28T14:37:18Z,QQQ,4,-0.4,0,0,0.4,0.1,none,"tech selloff, chip export bill"
+2026-12-28T14:37:18Z,NVDA,3,-0.6,0,0,0.4,0,none,"NVDA lagging Nasdaq, chip export"
+2026-12-28T14:37:18Z,MU,3,-0.4,0,0,0.3,0,none,CXMT China memory competition
+2026-12-28T14:37:18Z,SOXS,2,0.1,0,0,0,0.2,none,Citadel 13F position
