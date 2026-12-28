@@ -769,3 +769,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T17:07:17Z,SPY,3,-0.2,0,0,0.2,0.1,none,"slow holiday tape, dark pool"
 2026-12-28T17:22:18Z,MU,3,0.4,0.33,0,0.3,0.5,calls,"HBM4E competition, 2027 buzz"
 2026-12-28T17:22:18Z,IWM,2,0.7,0,0.5,0,0.8,puts,IWM put gains
+2026-12-28T17:37:16Z,AVGO,2,-0.3,0,0,0.3,0.1,none,semis selloff export bill
