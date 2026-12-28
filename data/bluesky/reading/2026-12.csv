@@ -725,3 +725,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T13:52:19Z,MU,3,0.5,0.67,0,0.2,0.3,calls,"AI memory demand, buybacks"
 2026-12-28T14:07:16Z,AMZN,2,0.3,0.5,0,0.1,0.3,calls,"AI shopping assistants, cloud momentum"
 2026-12-28T14:07:16Z,MU,2,0.3,0,0,0.3,0.2,none,"buyback estimate, long liquidations"
+2026-12-28T14:22:16Z,MU,3,0.1,0.33,0,0.3,0.3,calls,CXMT removed from list
