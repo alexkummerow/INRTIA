@@ -689,3 +689,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-27T23:22:22Z,NVDA,4,-0.3,0,0,0.5,0.15,none,stock down 42 from peak
 2026-12-28T00:07:15Z,SPY,4,0.6,0.5,0.25,0.1,0.6,calls,S&P reclaims 200-day average
 2026-12-28T00:07:15Z,GOOGL,3,0.1,0,0,0.2,0.3,none,Gemini AI model news
+2026-12-28T00:37:17Z,NVDA,4,0.2,0,0,0.2,0.15,none,China chip ban
+2026-12-28T00:37:17Z,TSLA,2,-0.4,0,0,0.4,0.05,none,Double-digit drop history
