@@ -760,3 +760,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T16:37:18Z,NVDA,2,0.5,1,0,0,0.4,calls,NVDA 142C holding up
 2026-12-28T16:52:20Z,SBUX,3,0.4,0.5,0,0.05,0.3,calls,"gift card liquidity, buyer zone"
 2026-12-28T16:52:20Z,SPY,3,0.2,0.33,0,0.45,0.5,none,"options loss, market sentiment"
+2026-12-28T17:07:17Z,TSLA,4,-0.6,0,0.25,0.4,0.2,puts,SpaceX merger pause selloff
+2026-12-28T17:07:17Z,GOOGL,2,-0.2,0,0,0.2,0.2,none,"Gemini math refusal, risk-off"
+2026-12-28T17:07:17Z,AAPL,2,-0.4,0,0.5,0.2,0.1,puts,CXMT Pentagon list removal
+2026-12-28T17:07:17Z,DJT,3,-0.7,0,0,0.1,0,none,Dropping below $2
+2026-12-28T17:07:17Z,ASML,2,0.3,0,0,0.1,0.2,none,chip export law impact
+2026-12-28T17:07:17Z,MCD,2,0.5,1,0,0,0.4,calls,"defensive rotation, call plays"
+2026-12-28T17:07:17Z,SPY,3,-0.2,0,0,0.2,0.1,none,"slow holiday tape, dark pool"
