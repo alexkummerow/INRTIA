@@ -795,3 +795,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T20:37:19Z,NVDA,3,0.3,0.33,0.33,0.1,0.5,none,"options flow alerts, Singapore chip case"
 2026-12-28T20:37:19Z,TSM,3,0.2,0.33,0,0.05,0.2,calls,Cathie Wood stake buy
 2026-12-28T20:52:18Z,SPY,5,0.2,0.4,0,0.2,0.6,calls,"options gains, bond auction"
+2026-12-28T21:07:35Z,MU,4,0.3,0.25,0.25,0.3,0.35,none,"premarket chip selloff, AI memory"
+2026-12-28T21:07:35Z,TQQQ,3,-0.2,0,0.33,0.2,0.2,none,"long-term downtrend, short squeeze"
+2026-12-28T21:07:35Z,NVDA,3,-0.3,0,0.33,0.3,0.15,puts,"bearish options flow, China chip policy"
