@@ -827,3 +827,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T22:22:15Z,QQQ,5,0.0,0.2,0.1,0.2,0.3,none,Nasdaq dips on China curbs
 2026-12-28T22:22:15Z,GAME,4,0.0,0,0,0,0,none,executive special transaction filings
 2026-12-28T22:22:15Z,NVDA,3,0.0,0,0,0,0,none,Huang share gift filings
+2026-12-28T22:37:40Z,SPY,3,-0.2,0,0,0.2,0.1,none,"market selloff on Cuba, China"
+2026-12-28T22:37:40Z,QQQ,3,0.2,0,0,0,0.5,none,"dark pool, promo signals"
