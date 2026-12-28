@@ -756,3 +756,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T16:07:17Z,IWM,1,0.6,0,0,0,0.7,none,puts up 100
 2026-12-28T16:22:17Z,META,3,0.1,0,0,0.2,0.2,none,"AI costs, market selloff"
 2026-12-28T16:22:17Z,SPY,3,-0.4,0,0,0.4,0.1,none,"risk-off Monday, Fed hike odds"
+2026-12-28T16:37:18Z,QQQ,1,-0.2,0,0.5,0.3,0.2,puts,holiday risk-off tape
+2026-12-28T16:37:18Z,NVDA,2,0.5,1,0,0,0.4,calls,NVDA 142C holding up
