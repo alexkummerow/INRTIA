@@ -770,3 +770,11 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T17:22:18Z,MU,3,0.4,0.33,0,0.3,0.5,calls,"HBM4E competition, 2027 buzz"
 2026-12-28T17:22:18Z,IWM,2,0.7,0,0.5,0,0.8,puts,IWM put gains
 2026-12-28T17:37:16Z,AVGO,2,-0.3,0,0,0.3,0.1,none,semis selloff export bill
+2026-12-28T17:52:30Z,NVDA,4,-0.2,0.25,0.25,0.3,0.4,none,China chip export law
+2026-12-28T17:52:30Z,MSTR,2,-0.6,0,0.5,0.6,0.1,puts,bitcoin buyer pauses buying
+2026-12-28T17:52:30Z,INTC,2,-0.4,0,0.5,0.4,0.1,none,chip export restrictions
+2026-12-28T17:52:30Z,UBER,2,-0.4,0,1,0.2,0.1,puts,bearish options flow
+2026-12-28T17:52:30Z,LRCX,2,-0.3,0,0,0.4,0.1,none,chip export rule risk
+2026-12-28T17:52:30Z,MSFT,2,0.4,0.5,0,0,0.3,calls,AI backlog and capex
+2026-12-28T17:52:30Z,CRWV,2,-0.3,0,0,0.4,0.2,none,OpenAI cash burn concerns
+2026-12-28T17:52:30Z,COIN,2,-0.7,0,0.5,0.7,0,puts,Christmas Day exploit theft
