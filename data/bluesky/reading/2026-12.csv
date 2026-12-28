@@ -792,3 +792,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T19:52:17Z,SPY,3,0.4,0.67,0,0.25,0.6,calls,"rates, 0DTE call gains"
 2026-12-28T19:52:17Z,MU,3,0.3,0.67,0.33,0.3,0.3,calls,AI memory demand
 2026-12-28T20:07:17Z,TSLA,2,0.2,0,0,0.1,0.4,none,"insider selling, sentiment hype"
+2026-12-28T20:37:19Z,NVDA,3,0.3,0.33,0.33,0.1,0.5,none,"options flow alerts, Singapore chip case"
+2026-12-28T20:37:19Z,TSM,3,0.2,0.33,0,0.05,0.2,calls,Cathie Wood stake buy
