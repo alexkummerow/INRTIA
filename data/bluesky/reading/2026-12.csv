@@ -713,3 +713,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T12:37:32Z,SPY,2,-0.4,0,0,0.5,0.1,none,tech AI selloff
 2026-12-28T12:37:32Z,META,2,0.2,0,0,0,0.2,none,TSMC price hikes
 2026-12-28T12:37:32Z,IBIT,3,0.3,0,0,0,0.4,none,13F dip buying
+2026-12-28T13:07:19Z,NVDA,4,-0.4,0,0.25,0.45,0.1,puts,"strike, chip export bill"
+2026-12-28T13:07:19Z,SMX,3,0.0,0,0,0.1,0.05,none,"trading halt, reverse split"
