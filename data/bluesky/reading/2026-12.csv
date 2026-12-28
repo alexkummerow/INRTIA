@@ -823,3 +823,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T22:07:17Z,META,1,0.0,0,0,0,0,none,executive share sale notice
 2026-12-28T22:07:17Z,SPY,2,0.4,0,0,0,0.3,none,dark pool block trade
 2026-12-28T22:07:17Z,ASML,2,0.5,0,0,0,0.2,none,"chip stock gains, lobbying"
+2026-12-28T22:22:15Z,TEAM,8,0.2,0.4,0.25,0.1,0.2,calls,CEO insider purchase filings
+2026-12-28T22:22:15Z,QQQ,5,0.0,0.2,0.1,0.2,0.3,none,Nasdaq dips on China curbs
+2026-12-28T22:22:15Z,GAME,4,0.0,0,0,0,0,none,executive special transaction filings
+2026-12-28T22:22:15Z,NVDA,3,0.0,0,0,0,0,none,Huang share gift filings
