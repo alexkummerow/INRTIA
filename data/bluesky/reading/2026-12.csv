@@ -736,3 +736,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T15:07:18Z,USAR,6,-0.4,0,0.1,0.4,0.05,none,down 57 in year
 2026-12-28T15:07:18Z,ORCL,3,-0.2,0,0,0.3,0.05,none,AI debt and funding concerns
 2026-12-28T15:07:18Z,AMZN,2,0.0,0,0,0.1,0,none,"AWS outage, Anthropic risk"
+2026-12-28T15:22:18Z,SNDK,2,0.2,0,0.5,0.2,0.4,puts,short liquidations squeeze
+2026-12-28T15:22:18Z,RCL,2,-0.4,0,0,0.5,0.1,none,Cuba strikes cruise selloff
+2026-12-28T15:22:18Z,AAL,2,-0.4,0,0,0.5,0.1,none,Cuba flight cancellations
+2026-12-28T15:22:18Z,MSFT,3,0.1,0,0,0.2,0.1,none,Citi target cut
+2026-12-28T15:22:18Z,MU,2,-0.2,0,0,0.3,0.1,none,"BofA target raise, chip selloff"
