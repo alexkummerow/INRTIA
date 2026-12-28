@@ -786,3 +786,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T18:22:16Z,MU,3,-0.1,0.67,0,0.3,0.1,calls,chip export controls
 2026-12-28T18:37:19Z,CAT,4,0.2,0.25,0,0,0.1,none,insider transactions disclosed
 2026-12-28T18:37:19Z,NVDA,2,0.3,0.5,0,0.2,0.2,calls,"China chips, AI sentiment"
+2026-12-28T18:52:37Z,QQQ,3,-0.5,0,0,0.5,0.3,none,"tech selloff, rates, geopolitics"
+2026-12-28T18:52:37Z,SPY,3,-0.4,0,0,0.5,0.1,none,"equity selloff, rates, levels"
