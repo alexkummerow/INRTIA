@@ -820,3 +820,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T21:52:17Z,HOOD,3,0.1,0,0,0.1,0.2,none,crypto volume and BTC slide
 2026-12-28T21:52:17Z,QQQ,3,0.0,0,0,0.1,0.1,none,Nasdaq-100 close heatmap
 2026-12-28T21:52:17Z,MRNA,3,-0.5,0,0,0.3,0,none,6.4 drop on Dec 28
+2026-12-28T22:07:17Z,META,1,0.0,0,0,0,0,none,executive share sale notice
+2026-12-28T22:07:17Z,SPY,2,0.4,0,0,0,0.3,none,dark pool block trade
+2026-12-28T22:07:17Z,ASML,2,0.5,0,0,0,0.2,none,"chip stock gains, lobbying"
