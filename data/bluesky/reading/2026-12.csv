@@ -747,3 +747,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T15:37:17Z,GEV,3,0.1,0,0,0.1,0.2,none,13F price-floor promotion
 2026-12-28T15:37:17Z,FCX,3,0.1,0,0,0.1,0.2,none,13F price-floor promotion
 2026-12-28T15:37:17Z,TSM,3,0.1,0,0,0.1,0.2,none,13F price-floor promotion
+2026-12-28T15:52:33Z,SPY,3,0.3,0.33,0,0.3,0.4,calls,chip export bill selloff
+2026-12-28T15:52:33Z,COIN,3,-0.1,0,0,0.4,0.2,none,Coinbase hack claim
+2026-12-28T15:52:33Z,SNDK,3,0.3,0.33,0.33,0.4,0.5,calls,"export ban, big call sweep"
+2026-12-28T15:52:33Z,MU,3,-0.1,0,0,0.2,0.1,none,chip export bill selloff
+2026-12-28T15:52:33Z,NVDA,3,0.2,0.33,0,0.2,0.3,calls,Blackwell China export ban
