@@ -972,3 +972,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T20:22:29Z,SPY,2,0.0,0,0.5,0.1,0.2,puts,Dark pool order flow
 2026-12-29T20:37:16Z,NVDA,2,0.0,0,0,0.2,0.1,none,AI chip rental prices
 2026-12-29T20:37:16Z,AMZN,2,0.0,0,0,0.1,0.1,none,Amazon Nvidia B200 pricing
+2026-12-29T20:52:15Z,AMAT,4,0.1,0.25,0,0.1,0.35,none,13F discount watchlist
+2026-12-29T20:52:15Z,COIN,3,-0.2,0,0,0.35,0.1,none,Judge pauses stock perpetuals
+2026-12-29T20:52:15Z,CAT,3,0.1,0.33,0,0.1,0.35,none,13F discount watchlist
+2026-12-29T20:52:15Z,ETN,2,0.1,0.25,0,0.05,0.25,none,13F discount watchlist
+2026-12-29T20:52:15Z,VRT,3,0.1,0.33,0,0.1,0.3,none,13F discount watchlist
+2026-12-29T20:52:15Z,NVDA,3,-0.1,0.33,0,0.2,0.2,none,Google TPU competition threat
