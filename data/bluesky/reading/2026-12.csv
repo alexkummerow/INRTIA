@@ -965,3 +965,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T19:22:20Z,MRNA,3,0.6,0.67,0,0,0.5,calls,patent appeal win
 2026-12-29T19:37:19Z,RDDT,2,-0.6,0,1,0.2,0.3,puts,AI bearish trade alerts
 2026-12-29T19:37:19Z,SPY,2,-0.4,0,0.5,0.4,0.1,puts,Treasury yields pressuring stocks
+2026-12-29T20:07:18Z,ORCL,4,-0.2,0,0,0.35,0.1,none,"AI bet worries, insider buy"
+2026-12-29T20:07:18Z,NVDA,3,0.1,0,0,0.15,0.2,none,Amazon GPU price hike
