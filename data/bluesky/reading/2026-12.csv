@@ -852,3 +852,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T04:37:19Z,GOOGL,3,0.3,0,0,0.05,0.2,none,"Waymo approval, Utah data center tax dea"
 2026-12-29T04:52:19Z,APLD,4,0.3,0,0,0.1,0.3,none,analyst target dislocation
 2026-12-29T05:07:20Z,MU,3,0.1,0.33,0,0.1,0.2,none,AI memory demand debate
+2026-12-29T05:22:19Z,NVDA,2,0.3,0,0,0,0.2,none,AI chip market share outlook
+2026-12-29T05:22:19Z,MU,3,0.4,0.33,0,0.2,0.2,calls,AI memory demand thesis
