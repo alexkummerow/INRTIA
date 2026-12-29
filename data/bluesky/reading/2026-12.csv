@@ -843,3 +843,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T01:22:20Z,USAR,3,0.6,0.3,0,0.1,0.6,calls,dark pool volume spike
 2026-12-29T01:22:20Z,LULU,3,-0.6,0,0,0.4,0.1,none,"Alo competition, steep decline"
 2026-12-29T01:22:20Z,SPY,2,0.4,0,0,0,0.4,none,"Santa Claus rally, defensive tilt"
+2026-12-29T01:37:17Z,DKNG,5,0.4,0.2,0,0.05,0.25,none,"institutional flows, quant trading pitch"
+2026-12-29T01:37:17Z,TSLA,3,0.05,0,0,0.1,0.2,none,"Tilson cybercab skepticism, Waymo"
