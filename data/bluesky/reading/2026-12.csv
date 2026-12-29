@@ -913,3 +913,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T15:07:19Z,QQQ,4,0.3,0.25,0.25,0.1,0.3,none,"large put flow, profit-taking"
 2026-12-29T15:07:19Z,IONQ,3,0.6,0,0,0,0.7,none,S&P MidCap 400 inclusion
 2026-12-29T15:07:19Z,GOOGL,3,-0.4,0,0,0.5,0.1,none,Gemini cyber intrusion disclosure
+2026-12-29T15:22:20Z,QBTS,2,0.3,0,0.5,0.2,0.3,puts,quantum stocks rebound
+2026-12-29T15:22:20Z,NVDA,2,0.6,0.5,0,0,0.6,calls,"options rally, China chip ban"
+2026-12-29T15:22:20Z,SPY,1,0.0,0,0,0,0,none,sector rotation into energy
