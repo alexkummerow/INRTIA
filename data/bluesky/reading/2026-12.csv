@@ -834,3 +834,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T23:22:32Z,SNOW,3,-0.3,0,1,0.2,0,puts,insider share sales
 2026-12-28T23:37:16Z,NVDA,4,0.1,0,0,0.05,0.15,none,free cash flow vs peers
 2026-12-28T23:52:19Z,IWM,3,-0.1,0,0,0.1,0.1,none,"closing recap, gamma levels"
+2026-12-29T00:07:18Z,UTI,3,0.6,0,0,0,0.3,none,insider director share purchase
+2026-12-29T00:07:18Z,UUUU,3,0.6,0,0,0,0.4,none,rare earth stock rally
+2026-12-29T00:07:18Z,DJT,3,-0.6,0,0,0.2,0,none,"stock down, mocking sentiment"
+2026-12-29T00:07:18Z,SPY,3,0.0,0,0,0.1,0.1,none,dark pool large order
