@@ -979,3 +979,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T20:52:15Z,VRT,3,0.1,0.33,0,0.1,0.3,none,13F discount watchlist
 2026-12-29T20:52:15Z,NVDA,3,-0.1,0.33,0,0.2,0.2,none,Google TPU competition threat
 2026-12-29T21:07:18Z,QQQ,3,-0.2,0,0.33,0.3,0.25,puts,"chip selloff, AI debt worries"
+2026-12-29T21:22:31Z,SPY,4,-0.3,0.25,0.25,0.4,0.2,none,death cross signal
+2026-12-29T21:22:31Z,SPCE,4,0.0,0,0,0,0,none,insider special transactions filings
+2026-12-29T21:22:31Z,MSFT,3,0.0,0,0,0.1,0.1,none,AI capex margin pressure
+2026-12-29T21:22:31Z,MU,3,-0.6,0,0.33,0.5,0.1,puts,"long liquidations, stockholder sale"
+2026-12-29T21:22:31Z,NVDA,3,-0.2,0,0.33,0.3,0.1,puts,large put options flow
+2026-12-29T21:22:31Z,GOOGL,2,-0.2,0,0,0.1,0.3,none,"mentions surge, tech selloff"
