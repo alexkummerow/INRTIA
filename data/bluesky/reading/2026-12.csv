@@ -878,3 +878,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T12:52:22Z,XOM,5,0.5,0.2,0,0.2,0.3,calls,"offshore block, Middle East shipping att"
 2026-12-29T12:52:22Z,IONQ,2,0.3,0,0,0.3,0.3,none,S&P MidCap 400 inclusion
 2026-12-29T12:52:22Z,SPY,1,-0.3,0,0,0.3,0,none,"rates rising, growth selloff"
+2026-12-29T13:07:18Z,NVDA,4,-0.4,0,0.25,0.5,0.1,none,China chip export curbs
+2026-12-29T13:07:18Z,TEAM,3,0.3,1,0,0,0.2,calls,CEO insider share purchases
