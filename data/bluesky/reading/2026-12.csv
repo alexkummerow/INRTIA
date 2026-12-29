@@ -956,3 +956,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T18:52:18Z,NVDA,3,0.5,0.33,0,0.05,0.45,calls,Nvidia 2027 outlook debate
 2026-12-29T18:52:18Z,CRWD,1,0.0,0,0,0.1,0.05,none,Dark pool volume cooling
 2026-12-29T18:52:18Z,IWM,3,0.7,0,1,0.1,0.8,puts,Lotto 266P gains
+2026-12-29T19:07:17Z,GOOG,3,0.2,0.33,0,0.35,0.2,none,Gemini model code breach
+2026-12-29T19:07:17Z,IONQ,3,0.7,0.33,0,0,0.7,calls,S&P MidCap 400 inclusion
+2026-12-29T19:07:17Z,GOOGL,3,0.3,0.33,0.33,0.2,0.3,none,"AI chip race, options flow"
+2026-12-29T19:07:17Z,SPY,3,-0.2,0,0.33,0.3,0.1,puts,"Fed hike odds, index levels"
+2026-12-29T19:07:17Z,SOXL,3,0.3,0,0,0.1,0.3,none,BNP Paribas 13F stake
