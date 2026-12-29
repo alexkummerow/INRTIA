@@ -928,3 +928,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T16:22:22Z,SPY,2,0.0,0,0,0.2,0.1,none,"oil supply, Hormuz closure"
 2026-12-29T16:37:17Z,AMZN,2,0.4,0.5,0,0.1,0.4,calls,large call options flow
 2026-12-29T16:37:17Z,IONQ,3,0.6,0.67,0,0.05,0.7,calls,S&P MidCap 400 inclusion
+2026-12-29T16:52:31Z,TSLA,2,0.2,0,0,0.1,0.3,none,China EV subsidies expansion
+2026-12-29T16:52:31Z,MRNA,3,0.7,0.67,0,0,0.6,calls,"patent win, shares rally"
+2026-12-29T16:52:31Z,GOOGL,2,-0.5,0,0,0.5,0.1,none,Gemini code theft disclosure
+2026-12-29T16:52:31Z,SPY,2,-0.4,0,0.5,0.5,0.2,puts,rising mortgage rates
