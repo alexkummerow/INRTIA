@@ -897,3 +897,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T14:07:19Z,UTI,2,0.5,0,0,0,0.2,none,insider buying surge
 2026-12-29T14:22:20Z,TSLA,1,-0.4,0,0,0.5,0,none,NHTSA door handle probe
 2026-12-29T14:22:20Z,GOOGL,2,-0.5,0,0,0.6,0,none,Gemini model code hacked
+2026-12-29T14:37:18Z,AAPL,2,0.1,0,0,0.1,0.2,none,"App Store removal, OpenAI iOS tools"
+2026-12-29T14:37:18Z,IONQ,2,0.3,0,0,0.1,0.3,none,"Premarket move, index inclusion"
+2026-12-29T14:37:18Z,GOOG,2,-0.4,0,0,0.3,0.1,none,Employee credential security breach
+2026-12-29T14:37:18Z,GOOGL,1,-0.2,0,0,0.2,0,none,Hacking news
