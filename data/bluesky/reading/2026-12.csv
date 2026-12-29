@@ -939,3 +939,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T17:22:16Z,MU,2,-0.6,0,0.5,0.4,0,puts,memory cycle downgrade
 2026-12-29T17:22:16Z,NVDA,1,0.2,0,0,0,0,none,AI trade read-through
 2026-12-29T17:35:52Z,QQQ,3,0.3,0.33,0.33,0.1,0.3,none,"tech fund inflows, options flow"
+2026-12-29T17:52:20Z,SPY,3,-0.3,0,0.5,0.3,0.3,puts,"SPY puts, gap-up bets"
+2026-12-29T17:52:20Z,PLTR,3,0.4,0,0.33,0.1,0.5,none,"Burry short, $500B cap"
