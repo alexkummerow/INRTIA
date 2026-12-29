@@ -891,3 +891,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T13:52:17Z,LRCX,3,0.4,0,0,0.05,0.3,none,"semiconductor rebound, China exports"
 2026-12-29T13:52:17Z,AMAT,2,0.3,0,0,0.05,0.2,none,chip equipment strength
 2026-12-29T13:52:17Z,SPY,3,0.2,0,0,0.3,0.1,none,fear and greed index
+2026-12-29T14:07:19Z,COIN,3,0.1,0,0,0.4,0.1,none,price target cut
+2026-12-29T14:07:19Z,QQQ,2,-0.3,0,0,0.2,0,none,rates hit growth stocks
+2026-12-29T14:07:19Z,AVGO,2,0.4,0,0,0.2,0.2,none,"insider buy, AI divergence"
+2026-12-29T14:07:19Z,UTI,2,0.5,0,0,0,0.2,none,insider buying surge
