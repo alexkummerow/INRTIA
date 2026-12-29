@@ -985,3 +985,11 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T21:22:31Z,MU,3,-0.6,0,0.33,0.5,0.1,puts,"long liquidations, stockholder sale"
 2026-12-29T21:22:31Z,NVDA,3,-0.2,0,0.33,0.3,0.1,puts,large put options flow
 2026-12-29T21:22:31Z,GOOGL,2,-0.2,0,0,0.1,0.3,none,"mentions surge, tech selloff"
+2026-12-29T21:37:25Z,WULF,2,-0.2,0,0,0.4,0.3,none,Anthropic data center debt
+2026-12-29T21:37:25Z,CSCO,3,0.7,0,0,0,0.5,none,DJIA best performer YTD
+2026-12-29T21:37:25Z,MRNA,3,0.6,0,0,0,0.4,none,Vaccine patent appeal win
+2026-12-29T21:37:25Z,SPY,2,-0.3,0,0.5,0.2,0.1,puts,Large put flow
+2026-12-29T21:37:25Z,PANW,2,0.0,0,0,0.1,0.1,none,Insider share sales
+2026-12-29T21:37:25Z,IONQ,2,0.1,0,0,0.2,0.5,none,S&P MidCap 400 inclusion
+2026-12-29T21:37:25Z,TQQQ,2,-0.1,0,0,0.4,0.2,none,AI bubble worries
+2026-12-29T21:37:25Z,VFC,3,0.0,0,0,0,0,none,Insider transaction filings
