@@ -886,3 +886,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T13:37:20Z,GOOGL,4,0.5,0.25,0,0.05,0.35,calls,"Waymo driverless approval, Gemini produc"
 2026-12-29T13:37:20Z,NVDA,3,-0.4,0,0.25,0.35,0.1,puts,"200 SMA rejection, AI capex worries"
 2026-12-29T13:37:20Z,IONQ,4,0.55,0.25,0,0.05,0.6,calls,"S&P MidCap add, Notch deal"
+2026-12-29T13:52:17Z,NVDA,4,0.4,0.25,0,0.05,0.6,none,"physical AI revenue, China export"
+2026-12-29T13:52:17Z,AMZN,3,0.5,0,0,0.1,0.4,none,"AI revenue outlook, drone delivery"
+2026-12-29T13:52:17Z,LRCX,3,0.4,0,0,0.05,0.3,none,"semiconductor rebound, China exports"
+2026-12-29T13:52:17Z,AMAT,2,0.3,0,0,0.05,0.2,none,chip equipment strength
+2026-12-29T13:52:17Z,SPY,3,0.2,0,0,0.3,0.1,none,fear and greed index
