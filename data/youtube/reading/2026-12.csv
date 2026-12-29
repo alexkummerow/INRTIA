@@ -100,3 +100,15 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-28T19:12:07Z,MU,4,0.2,0,0,0.1,0.2,none,"Memory stocks, buyback news"
 2026-12-28T19:12:07Z,NVTS,3,-0.3,0,0,0.4,0,none,Lawsuit risk concerns
 2026-12-28T19:12:07Z,AVGO,2,0.2,0,0,0,0.1,none,Outperforming S&P market
+2026-12-29T03:02:07Z,NVDA,13,0.4,0.3,0.1,0.2,0.4,calls,"AI chip demand, valuation debate"
+2026-12-29T03:02:07Z,GOOGL,9,0.4,0.3,0.1,0.1,0.2,calls,S-tier valuation picks
+2026-12-29T03:02:07Z,AAPL,7,0.0,0.2,0.1,0.1,0.1,none,Apple versus Netflix debate
+2026-12-29T03:02:07Z,SOFI,6,0.2,0.2,0.1,0.2,0.2,none,"Insider buying, hedge fund interest"
+2026-12-29T03:02:07Z,MU,5,0.2,0.2,0.1,0.2,0.2,none,Memory stocks versus Nvidia
+2026-12-29T03:02:07Z,NFLX,6,0.0,0.2,0.2,0.2,0.1,none,Subscriber growth versus YouTube
+2026-12-29T03:02:07Z,UBER,5,0.3,0.3,0.1,0.1,0.1,calls,Autonomous driving competition
+2026-12-29T03:02:07Z,AMZN,4,0.5,0.4,0,0,0.2,calls,"Favorite stock, S-tier picks"
+2026-12-29T03:02:07Z,AVGO,3,0.2,0.2,0,0,0.1,none,AI infrastructure picks
+2026-12-29T03:02:07Z,TSLA,3,0.0,0.2,0.1,0.1,0.2,none,Autonomy and valuation debate
+2026-12-29T03:02:07Z,ASML,3,0.2,0.1,0,0.1,0.1,none,Waiting for a dip
+2026-12-29T03:02:07Z,PLTR,3,0.5,0.4,0.1,0.1,0.4,calls,Michael Burry short debate
