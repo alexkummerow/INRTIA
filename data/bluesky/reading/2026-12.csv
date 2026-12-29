@@ -908,3 +908,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T14:52:20Z,AMD,3,-0.2,0.3,0,0.2,0.1,calls,China chip export bill
 2026-12-29T14:52:20Z,NVDA,3,0.2,0.3,0,0.1,0.3,calls,China AI chip competition
 2026-12-29T14:52:20Z,IBM,3,0.6,0.6,0,0,0.6,calls,short-dated call picks
+2026-12-29T15:07:19Z,MU,11,0.3,0.1,0.1,0.2,0.4,none,"price drop, valuation hype"
+2026-12-29T15:07:19Z,SPY,4,0.7,0.75,0,0,0.6,calls,0DTE call gains
+2026-12-29T15:07:19Z,QQQ,4,0.3,0.25,0.25,0.1,0.3,none,"large put flow, profit-taking"
+2026-12-29T15:07:19Z,IONQ,3,0.6,0,0,0,0.7,none,S&P MidCap 400 inclusion
+2026-12-29T15:07:19Z,GOOGL,3,-0.4,0,0,0.5,0.1,none,Gemini cyber intrusion disclosure
