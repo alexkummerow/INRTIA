@@ -953,3 +953,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T18:37:19Z,SPY,3,-0.4,0,0.7,0.5,0.1,puts,"breadth weakness, rates auction"
 2026-12-29T18:37:19Z,MU,2,-0.5,0,0.5,0.4,0.2,puts,China CXMT Pentagon list
 2026-12-29T18:37:19Z,SNDK,2,0.8,1,0,0,0.8,calls,heavy February call buying
+2026-12-29T18:52:18Z,NVDA,3,0.5,0.33,0,0.05,0.45,calls,Nvidia 2027 outlook debate
+2026-12-29T18:52:18Z,CRWD,1,0.0,0,0,0.1,0.05,none,Dark pool volume cooling
+2026-12-29T18:52:18Z,IWM,3,0.7,0,1,0.1,0.8,puts,Lotto 266P gains
