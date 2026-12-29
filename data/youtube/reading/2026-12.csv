@@ -121,3 +121,14 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T12:44:24Z,MSFT,2,0.0,0,0,0.2,0,none,AI risks ahead of earnings
 2026-12-29T12:44:24Z,AMZN,2,0.5,0,0,0,0.3,none,Amazon top AI pick
 2026-12-29T12:44:24Z,AAPL,1,0.0,0,0,0,0,none,Apple overvaluation debate
+2026-12-29T21:17:56Z,NVDA,9,0.4,0.2,0,0.2,0.3,none,"NVDA CNBCBloomberg coverage, Jensen Huan"
+2026-12-29T21:17:56Z,GOOGL,3,0.2,0,0,0.2,0.1,none,"Alphabet valuation, cash flow concerns"
+2026-12-29T21:17:56Z,AAPL,1,0.7,1,0,0,0.3,calls,Long-term holder gains
+2026-12-29T21:17:56Z,TSLA,2,0.1,0,0.5,0.3,0.1,puts,Iron condor losses
+2026-12-29T21:17:56Z,MU,4,0.3,0,0,0.1,0.2,none,"Memory stocks, BloombergCNBC coverage"
+2026-12-29T21:17:56Z,SPY,2,0.2,0.5,0,0.1,0.3,calls,"0DTE calls, gap fills"
+2026-12-29T21:17:56Z,AMD,1,-0.4,0,0,0.2,0,none,Omitted from semiconductor coverage
+2026-12-29T21:17:56Z,MSFT,1,0.3,0,0,0.2,0.1,none,Claude disrupting Office debate
+2026-12-29T21:17:56Z,QQQ,1,-0.2,0,1,0.1,0.2,puts,QQQ puts banked gain
+2026-12-29T21:17:56Z,AMZN,2,-0.2,0,0,0.3,0,none,Agentic shopping threat to ads
+2026-12-29T21:17:56Z,NFLX,2,-0.6,0,0.5,0.4,0,puts,"Falling stock, weak momentum"
