@@ -870,3 +870,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T11:37:18Z,QQQ,3,-0.4,0,0,0.4,0.1,none,"tech selloff, long liquidations"
 2026-12-29T11:37:18Z,SPY,3,-0.4,0,0,0.5,0,none,bear market fears
 2026-12-29T11:37:18Z,MSTR,3,-0.5,0,0,0.5,0,none,bitcoin buying pause
+2026-12-29T11:52:16Z,INTC,2,0.1,0,0,0.1,0.2,none,13F discount watchlist
+2026-12-29T11:52:16Z,DELL,2,0.1,0,0,0.1,0.2,none,13F discount watchlist
