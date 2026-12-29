@@ -875,3 +875,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T12:22:18Z,TSLA,2,-0.3,0,0,0.5,0.1,none,NHTSA door handle probe expansion
 2026-12-29T12:22:18Z,XLE,3,0.8,0,0,0,0.6,none,energy sector leadership rally
 2026-12-29T12:37:28Z,NFLX,7,0.1,0,0,0.05,0.05,none,analyst and quality scores
+2026-12-29T12:52:22Z,XOM,5,0.5,0.2,0,0.2,0.3,calls,"offshore block, Middle East shipping att"
+2026-12-29T12:52:22Z,IONQ,2,0.3,0,0,0.3,0.3,none,S&P MidCap 400 inclusion
+2026-12-29T12:52:22Z,SPY,1,-0.3,0,0,0.3,0,none,"rates rising, growth selloff"
