@@ -901,3 +901,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T14:37:18Z,IONQ,2,0.3,0,0,0.1,0.3,none,"Premarket move, index inclusion"
 2026-12-29T14:37:18Z,GOOG,2,-0.4,0,0,0.3,0.1,none,Employee credential security breach
 2026-12-29T14:37:18Z,GOOGL,1,-0.2,0,0,0.2,0,none,Hacking news
+2026-12-29T14:52:20Z,IREN,5,0.3,0.4,0.1,0.1,0.4,calls,"AI cloud, options gains"
+2026-12-29T14:52:20Z,INTC,5,-0.2,0.2,0.1,0.3,0.1,none,"13F drawdown, rate pressure"
+2026-12-29T14:52:20Z,DELL,3,-0.2,0.2,0,0.3,0.1,none,post-selloff thesis debate
+2026-12-29T14:52:20Z,RGTI,3,0.4,0,0,0,0.4,none,"quantum rebound, IonQ index inclusion"
+2026-12-29T14:52:20Z,AMD,3,-0.2,0.3,0,0.2,0.1,calls,China chip export bill
+2026-12-29T14:52:20Z,NVDA,3,0.2,0.3,0,0.1,0.3,calls,China AI chip competition
+2026-12-29T14:52:20Z,IBM,3,0.6,0.6,0,0,0.6,calls,short-dated call picks
