@@ -923,3 +923,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T16:07:21Z,MSFT,3,-0.3,0,0,0.4,0,none,AI risk chatter before earnings
 2026-12-29T16:07:21Z,QQQ,2,0.0,0,0.5,0.1,0.2,none,Large dark pool block
 2026-12-29T16:07:21Z,NVDA,2,0.5,0.5,0,0,0.5,calls,"Bullish mood, Dow dips"
+2026-12-29T16:22:22Z,CRWV,2,-0.6,0,0.5,0.4,0.1,puts,"CFO selling, bearish AI signal"
+2026-12-29T16:22:22Z,ORCL,2,-0.3,0,0,0.4,0,none,Morgan Stanley AI cycle warning
+2026-12-29T16:22:22Z,SPY,2,0.0,0,0,0.2,0.1,none,"oil supply, Hormuz closure"
