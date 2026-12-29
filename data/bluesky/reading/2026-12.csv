@@ -970,3 +970,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T20:22:29Z,GOOGL,4,-0.4,0,0,0.5,0.2,none,Gemini code breach
 2026-12-29T20:22:29Z,META,2,-0.3,0,0,0.4,0,none,"Legal costs, chip competition"
 2026-12-29T20:22:29Z,SPY,2,0.0,0,0.5,0.1,0.2,puts,Dark pool order flow
+2026-12-29T20:37:16Z,NVDA,2,0.0,0,0,0.2,0.1,none,AI chip rental prices
+2026-12-29T20:37:16Z,AMZN,2,0.0,0,0,0.1,0.1,none,Amazon Nvidia B200 pricing
