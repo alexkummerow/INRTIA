@@ -895,3 +895,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T14:07:19Z,QQQ,2,-0.3,0,0,0.2,0,none,rates hit growth stocks
 2026-12-29T14:07:19Z,AVGO,2,0.4,0,0,0.2,0.2,none,"insider buy, AI divergence"
 2026-12-29T14:07:19Z,UTI,2,0.5,0,0,0,0.2,none,insider buying surge
+2026-12-29T14:22:20Z,TSLA,1,-0.4,0,0,0.5,0,none,NHTSA door handle probe
+2026-12-29T14:22:20Z,GOOGL,2,-0.5,0,0,0.6,0,none,Gemini model code hacked
