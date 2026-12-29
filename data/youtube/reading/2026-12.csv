@@ -112,3 +112,12 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T03:02:07Z,TSLA,3,0.0,0.2,0.1,0.1,0.2,none,Autonomy and valuation debate
 2026-12-29T03:02:07Z,ASML,3,0.2,0.1,0,0.1,0.1,none,Waiting for a dip
 2026-12-29T03:02:07Z,PLTR,3,0.5,0.4,0.1,0.1,0.4,calls,Michael Burry short debate
+2026-12-29T12:44:24Z,GOOGL,8,0.4,0.25,0,0.1,0.3,none,Google vs MSFT and Meta valuation
+2026-12-29T12:44:24Z,MU,3,0.4,0,0,0.1,0.3,none,Micron AI memory demand
+2026-12-29T12:44:24Z,NVDA,4,0.1,0.25,0,0.2,0.2,calls,Nvidia drawdown and pricing power
+2026-12-29T12:44:24Z,META,5,-0.4,0,0.2,0.2,0.1,none,Meta trust and risk concerns
+2026-12-29T12:44:24Z,ASML,5,0.4,0.2,0,0.1,0.1,none,ASML cheap forward valuation
+2026-12-29T12:44:24Z,SOFI,3,0.3,0.33,0,0,0.2,calls,SoFi fundamentals and hype
+2026-12-29T12:44:24Z,MSFT,2,0.0,0,0,0.2,0,none,AI risks ahead of earnings
+2026-12-29T12:44:24Z,AMZN,2,0.5,0,0,0,0.3,none,Amazon top AI pick
+2026-12-29T12:44:24Z,AAPL,1,0.0,0,0,0,0,none,Apple overvaluation debate
