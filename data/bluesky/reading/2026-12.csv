@@ -941,3 +941,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-29T17:35:52Z,QQQ,3,0.3,0.33,0.33,0.1,0.3,none,"tech fund inflows, options flow"
 2026-12-29T17:52:20Z,SPY,3,-0.3,0,0.5,0.3,0.3,puts,"SPY puts, gap-up bets"
 2026-12-29T17:52:20Z,PLTR,3,0.4,0,0.33,0.1,0.5,none,"Burry short, $500B cap"
+2026-12-29T18:07:16Z,DELL,5,0.2,0.2,0,0.1,0.2,none,"institutional holdings, valuation gap"
+2026-12-29T18:07:16Z,NVDA,4,0.3,0.25,0,0.1,0.2,none,"AI deals, valuation metrics"
+2026-12-29T18:07:16Z,INTC,3,0.5,0.5,0,0.1,0.4,calls,"bullish call flow, 13F accumulation"
+2026-12-29T18:07:16Z,SNDK,3,-0.4,0.2,0.2,0.4,0.2,none,"long liquidations, options flow"
+2026-12-29T18:07:16Z,QQQ,3,0.0,0,0,0,0.1,none,dark pool block trades
+2026-12-29T18:07:16Z,MRVL,2,0.3,0.2,0,0,0.1,none,13F institutional accumulation
