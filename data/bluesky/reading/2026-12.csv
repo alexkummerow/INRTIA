@@ -1177,3 +1177,12 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T21:22:16Z,ORCL,3,0.2,0,0,0,0.3,none,Broadcom loan OpenAI chips
 2026-12-30T21:22:16Z,TLT,3,-0.4,0,0.3,0.4,0.1,puts,Fed rate hike fears
 2026-12-30T21:22:16Z,SPY,2,0.0,0,0,0,0.2,none,dark pool large order
+2026-12-30T21:37:18Z,BB,6,0.4,0.3,0.1,0.1,0.5,calls,"cybersecurity rally, QNX growth"
+2026-12-30T21:37:18Z,QQQ,5,-0.3,0,0.4,0.4,0.2,puts,"large put buying, FOMC ahead"
+2026-12-30T21:37:18Z,TSLA,4,0.1,0.1,0,0.1,0.2,none,"China discounts, Musk SpaceX deal"
+2026-12-30T21:37:18Z,IREN,4,-0.5,0,0.2,0.4,0.1,puts,data center stock selloff
+2026-12-30T21:37:18Z,SPY,4,0.0,0.4,0.2,0.1,0.2,calls,"large options flow, 0DTE"
+2026-12-30T21:37:18Z,AMZN,3,0.3,0.2,0,0,0.3,calls,"AI business outlook, earnings"
+2026-12-30T21:37:18Z,MU,3,-0.3,0,0.2,0.2,0.1,none,eight-day losing streak
+2026-12-30T21:37:18Z,NVDA,3,-0.2,0,0,0.2,0.1,none,"market selloff, revenue growth"
+2026-12-30T21:37:18Z,USAR,3,0.1,0.2,0.1,0.1,0.2,none,pullback after winning streak
