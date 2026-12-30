@@ -1089,3 +1089,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T14:22:16Z,IONQ,2,0.0,0,0,0,0.2,none,anomalous gap reversal
 2026-12-30T14:37:15Z,XLE,1,0.5,0,0,0,0.3,none,9-day energy rally
 2026-12-30T14:37:15Z,SNAP,2,0.0,0,0,0,0.1,none,legal settlement agreement
+2026-12-30T14:52:18Z,NVDA,2,-0.3,0,0.5,0.4,0.1,puts,channel orders canceled
+2026-12-30T14:52:18Z,AMZN,2,0.4,0.5,0,0,0.3,calls,outperforming Nasdaq 2026
+2026-12-30T14:52:18Z,MU,2,0.5,0.5,0,0,0.5,calls,"top retail trending, call flow"
+2026-12-30T14:52:18Z,QQQ,2,-0.4,0,0.5,0.2,0.2,puts,0DTE bearish put setup
+2026-12-30T14:52:18Z,TOPS,2,-0.4,0,0,0.5,0,none,"trading halt, news pending"
