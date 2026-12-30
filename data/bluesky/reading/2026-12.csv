@@ -1094,3 +1094,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T14:52:18Z,MU,2,0.5,0.5,0,0,0.5,calls,"top retail trending, call flow"
 2026-12-30T14:52:18Z,QQQ,2,-0.4,0,0.5,0.2,0.2,puts,0DTE bearish put setup
 2026-12-30T14:52:18Z,TOPS,2,-0.4,0,0,0.5,0,none,"trading halt, news pending"
+2026-12-30T15:07:18Z,GOOGL,9,0.0,0,0,0.3,0.2,none,valuation worries and earnings
+2026-12-30T15:07:18Z,CRWD,3,0.6,0,0,0.1,0.5,none,5 jump on hacking probe
