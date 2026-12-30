@@ -1128,3 +1128,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T17:07:19Z,SPY,5,0.1,0.2,0.2,0.3,0.3,none,"macro data, Fed minutes"
 2026-12-30T17:22:38Z,DJT,4,-0.7,0,0.25,0.4,0.2,puts,"stock falling, court ruling"
 2026-12-30T17:22:38Z,NVDA,3,-0.2,0,0,0.35,0.2,none,"long liquidations, AI chip demand"
+2026-12-30T17:37:18Z,SPY,3,0.1,0,0,0.3,0.2,none,yields and passive flows
+2026-12-30T17:37:18Z,QQQ,2,-0.4,0,0.5,0.3,0.1,puts,bearish QQQ put flow
+2026-12-30T17:37:18Z,NFLX,3,0.0,0,0,0,0.1,none,dark pool and price targets
