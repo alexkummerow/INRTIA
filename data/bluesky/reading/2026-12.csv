@@ -1051,3 +1051,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T09:52:19Z,PANW,3,0.5,0.33,0.67,0.2,0.5,calls,"cybersecurity rally, short squeeze"
 2026-12-30T10:22:18Z,ZTS,3,-0.4,0,0,0.3,0.05,none,pet pharma losing ground
 2026-12-30T10:36:41Z,GOOGL,5,0.2,0.2,0,0.3,0.3,none,Gemini code theft breach
+2026-12-30T11:07:39Z,NVDA,3,-0.4,0,0.33,0.5,0.1,puts,China chip routing scandal
+2026-12-30T11:07:39Z,GS,2,0.4,0.5,0,0.1,0.3,calls,13F institutional inflows
+2026-12-30T11:07:39Z,JPM,2,0.1,0,0,0.1,0.2,none,13F institutional inflows
+2026-12-30T11:07:39Z,VRT,2,0.5,0.5,0,0.1,0.4,calls,13F deep accumulation
