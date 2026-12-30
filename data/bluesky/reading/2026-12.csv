@@ -1126,3 +1126,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T16:37:19Z,PANW,2,0.6,0.5,0,0,0.5,calls,"stock jump, bullish call sweep"
 2026-12-30T16:52:19Z,SNAP,4,-0.1,0,0,0.2,0.05,none,Snap settles state teen-safety claims
 2026-12-30T17:07:19Z,SPY,5,0.1,0.2,0.2,0.3,0.3,none,"macro data, Fed minutes"
+2026-12-30T17:22:38Z,DJT,4,-0.7,0,0.25,0.4,0.2,puts,"stock falling, court ruling"
+2026-12-30T17:22:38Z,NVDA,3,-0.2,0,0,0.35,0.2,none,"long liquidations, AI chip demand"
