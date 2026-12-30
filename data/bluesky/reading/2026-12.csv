@@ -1208,3 +1208,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T23:22:18Z,FTNT,2,0.2,0,0,0.1,0.4,none,Insider sale notice peer rally
 2026-12-30T23:22:18Z,MU,2,-0.3,0,0,0.3,0.1,none,Hawkish Fed minutes ASML orders
 2026-12-30T23:22:18Z,SATS,3,0.0,0,0,0.1,0,none,Insider special transactions filing
+2026-12-30T23:52:16Z,META,4,0.3,0.25,0,0.1,0.2,none,"AI training lawsuit, Snap settlement"
+2026-12-30T23:52:16Z,TSLA,1,-0.2,0,0,0.2,0.1,none,dark pool large order
+2026-12-30T23:52:16Z,AMZN,2,0.1,0,0,0.1,0.1,none,"AI competition, dark pool order"
