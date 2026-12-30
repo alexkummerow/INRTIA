@@ -1141,3 +1141,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T18:07:18Z,AVGO,1,0.3,0,0,0,0.4,calls,bullish options flow
 2026-12-30T18:07:18Z,GOOG,3,-0.1,0,0,0.1,0.1,none,valuation and insider selling
 2026-12-30T18:07:18Z,SOXS,2,-0.4,0,0.5,0.2,0.2,puts,Jane Street 13F stake
+2026-12-30T18:22:35Z,GOOGL,2,0.2,0,0,0.3,0.3,none,"quantum errors, data center rulings"
+2026-12-30T18:22:35Z,TLT,3,-0.6,0,0,0.5,0.1,none,30Y yield record rise streak
+2026-12-30T18:22:35Z,SPY,2,0.1,0,0,0.2,0.3,none,trend breaks near highs
