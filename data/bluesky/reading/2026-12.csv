@@ -1024,3 +1024,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T01:07:16Z,ASTS,4,0.1,0,0,0.1,0.2,none,quant model 13F analysis
 2026-12-30T01:07:16Z,USAR,3,0.5,0,0,0,0.6,none,dark pool volume spike
 2026-12-30T01:22:20Z,IONQ,4,0.6,0,0,0,0.4,none,S&P MidCap 400 addition
+2026-12-30T01:37:17Z,GOOGL,5,-0.3,0,0,0.4,0.1,none,Gemini code breach
