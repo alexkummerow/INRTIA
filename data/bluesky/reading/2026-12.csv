@@ -1186,3 +1186,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T21:37:18Z,MU,3,-0.3,0,0.2,0.2,0.1,none,eight-day losing streak
 2026-12-30T21:37:18Z,NVDA,3,-0.2,0,0,0.2,0.1,none,"market selloff, revenue growth"
 2026-12-30T21:37:18Z,USAR,3,0.1,0.2,0.1,0.1,0.2,none,pullback after winning streak
+2026-12-30T21:52:38Z,IWM,2,0.4,0.5,0,0,0.7,calls,0DTE options hype
+2026-12-30T21:52:38Z,META,2,-0.4,0,0,0.3,0,none,legal liability drop
+2026-12-30T21:52:38Z,GOOGL,1,0.0,0,0,0,0,none,earnings revenue breakdown
+2026-12-30T21:52:38Z,NET,2,-0.2,0,0.5,0.1,0.1,puts,director insider stock sale
