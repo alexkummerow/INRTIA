@@ -1028,3 +1028,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T01:52:18Z,META,2,-0.3,0,0,0.3,0.1,none,Alex Wang AI remarks
 2026-12-30T01:52:18Z,QQQ,1,0.5,1,0,0.1,0.6,calls,"Expiring calls, FOMC minutes"
 2026-12-30T02:07:18Z,PNC,2,0.1,0,0,0.2,0.1,none,13F institutional accumulation
+2026-12-30T02:22:19Z,GOOG,7,0.1,0,0,0,0.2,none,insider Form 4 filings
+2026-12-30T02:22:19Z,NVDA,3,-0.2,0,0,0.3,0.1,none,AI chip supply worries
