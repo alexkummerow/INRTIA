@@ -1114,3 +1114,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T15:52:37Z,TSLA,4,-0.3,0,0,0.3,0.3,none,Anthropic cuts off SpaceX
 2026-12-30T15:52:37Z,MU,3,-0.6,0,0.33,0.5,0.1,puts,"NAND prices falling, longs liquidated"
 2026-12-30T15:52:37Z,GOOGL,2,0.1,0.5,0,0.4,0.3,calls,Gemini code hack
+2026-12-30T16:07:18Z,SPY,4,0.3,0,0.25,0.2,0.4,puts,"crash hedge, options flow"
+2026-12-30T16:07:18Z,QQQ,2,-0.3,0,0,0.2,0.1,none,Anthropic AI distillation dispute
+2026-12-30T16:07:18Z,CRWD,2,0.6,0.5,0,0,0.5,calls,cybersecurity sector rally
+2026-12-30T16:07:18Z,SNDK,2,-0.4,0,0,0.3,0.1,none,NAND prices falling
