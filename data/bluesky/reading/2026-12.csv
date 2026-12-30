@@ -1108,3 +1108,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T15:22:38Z,PANW,2,0.5,0.2,0,0,0.3,none,"Security stocks rally, breach"
 2026-12-30T15:22:38Z,NVDA,2,0.2,0.1,0.1,0.2,0.2,none,"Channel order cancellations, GPU deals"
 2026-12-30T15:22:38Z,GOOGL,3,-0.2,0,0.1,0.3,0.1,none,"Gemini breach, outage reports"
+2026-12-30T15:37:18Z,TSLA,3,0.2,0.2,0.1,0.2,0.2,none,Anthropic cuts off SpaceXTesla
+2026-12-30T15:37:18Z,IBM,3,0.4,0.67,0.33,0.1,0.6,calls,"IBM options flow, call gains"
