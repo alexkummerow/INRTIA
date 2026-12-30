@@ -1110,3 +1110,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T15:22:38Z,GOOGL,3,-0.2,0,0.1,0.3,0.1,none,"Gemini breach, outage reports"
 2026-12-30T15:37:18Z,TSLA,3,0.2,0.2,0.1,0.2,0.2,none,Anthropic cuts off SpaceXTesla
 2026-12-30T15:37:18Z,IBM,3,0.4,0.67,0.33,0.1,0.6,calls,"IBM options flow, call gains"
+2026-12-30T15:52:37Z,NVDA,3,-0.4,0,0.33,0.2,0.1,puts,chip stocks fading
+2026-12-30T15:52:37Z,TSLA,4,-0.3,0,0,0.3,0.3,none,Anthropic cuts off SpaceX
+2026-12-30T15:52:37Z,MU,3,-0.6,0,0.33,0.5,0.1,puts,"NAND prices falling, longs liquidated"
+2026-12-30T15:52:37Z,GOOGL,2,0.1,0.5,0,0.4,0.3,calls,Gemini code hack
