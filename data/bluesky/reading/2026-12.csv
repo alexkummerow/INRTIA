@@ -1203,3 +1203,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T22:37:20Z,AMD,3,0.0,0,0.33,0.2,0.2,puts,semis short-selling debate
 2026-12-30T22:37:20Z,IWM,3,-0.2,0,0,0.3,0.1,none,"small caps fall, Fed minutes"
 2026-12-30T22:37:20Z,CRWD,3,0.4,0,0,0,0.3,none,cybersecurity stocks rally
+2026-12-30T23:07:16Z,GOOGL,2,0.4,0.5,0,0.1,0.3,calls,"Gemini code theft, TPU outlook"
+2026-12-30T23:07:16Z,SOXS,2,0.0,0,0,0.1,0.1,none,Citadel 13F position
