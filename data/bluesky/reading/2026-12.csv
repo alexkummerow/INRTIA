@@ -1019,3 +1019,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T00:07:18Z,PATH,4,0.3,0.5,0,0.1,0.35,calls,"quant buy signal, valuation discount"
 2026-12-30T00:07:18Z,WMT,2,-0.4,0,0.5,0.2,0.1,puts,insider and congressional selling
 2026-12-30T00:07:18Z,UTI,3,0.2,0,0,0,0.2,none,Coliseum activist 13D stake
+2026-12-30T00:52:17Z,SPY,1,-0.3,0,0,0.3,0.1,none,S&P death cross
