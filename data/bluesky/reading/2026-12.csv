@@ -1137,3 +1137,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T17:52:16Z,PANW,2,0.3,0,0,0.1,0.2,none,AI supply-chain rally
 2026-12-30T17:52:16Z,MU,2,-0.4,0,0,0.25,0.05,none,"price drop, congressional trade"
 2026-12-30T17:52:16Z,SPY,2,0.0,0,0,0.2,0.05,none,dark pool block trades
+2026-12-30T17:59:58Z,AMZN,3,0.1,0,0,0.35,0.25,none,AI capex spending and debt
