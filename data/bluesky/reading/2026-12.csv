@@ -1096,3 +1096,15 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T14:52:18Z,TOPS,2,-0.4,0,0,0.5,0,none,"trading halt, news pending"
 2026-12-30T15:07:18Z,GOOGL,9,0.0,0,0,0.3,0.2,none,valuation worries and earnings
 2026-12-30T15:07:18Z,CRWD,3,0.6,0,0,0.1,0.5,none,5 jump on hacking probe
+2026-12-30T15:22:38Z,SPY,3,0.1,0.3,0.1,0.2,0.2,none,"Gamma walls, 200 dma test"
+2026-12-30T15:22:38Z,META,3,-0.4,0,0.3,0.3,0.1,puts,"AI capex, antitrust risk"
+2026-12-30T15:22:38Z,PLTR,2,0.5,0.5,0,0,0.4,calls,"Record high, AI trade"
+2026-12-30T15:22:38Z,NET,1,0.4,0,0,0,0.2,none,Second straight gain
+2026-12-30T15:22:38Z,IWM,2,-0.2,0,0,0.1,0.1,none,"Russell lagging, GEX outlook"
+2026-12-30T15:22:38Z,ASML,2,0.5,0.5,0,0,0.3,calls,SK Hynix DUV order
+2026-12-30T15:22:38Z,ORCL,2,0.3,0.2,0,0.1,0.2,none,"AI capex, upside targets"
+2026-12-30T15:22:38Z,TSLA,3,-0.2,0.3,0.1,0.3,0.1,none,"Door recall probe, delivery recovery"
+2026-12-30T15:22:38Z,AMD,2,-0.2,0,0.2,0.3,0.1,none,GPU order cancellations concern
+2026-12-30T15:22:38Z,PANW,2,0.5,0.2,0,0,0.3,none,"Security stocks rally, breach"
+2026-12-30T15:22:38Z,NVDA,2,0.2,0.1,0.1,0.2,0.2,none,"Channel order cancellations, GPU deals"
+2026-12-30T15:22:38Z,GOOGL,3,-0.2,0,0.1,0.3,0.1,none,"Gemini breach, outage reports"
