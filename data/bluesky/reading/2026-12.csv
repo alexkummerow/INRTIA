@@ -1158,3 +1158,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T19:22:17Z,DJT,3,-0.6,0,0,0.3,0.2,puts,market cap falling daily
 2026-12-30T19:22:17Z,TSLA,2,0.3,0,0,0.1,0.3,none,NHTSA door-handle probe
 2026-12-30T19:22:17Z,NVDA,1,-0.7,0,0,0.5,0.1,none,Fed rate hike fears
+2026-12-30T19:37:17Z,NVDA,4,0.3,0.25,0,0.1,0.45,calls,"options gain, analyst targets"
+2026-12-30T19:37:17Z,SPY,3,0.5,0.67,0,0,0.5,calls,"sector outlook, bullish runners"
