@@ -1151,3 +1151,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T18:52:31Z,GS,3,0.3,0,0,0.4,0.3,none,bank stocks bear market
 2026-12-30T18:52:31Z,FRMI,3,-0.3,0,0,0.4,0.2,none,hyperscaler deal risks
 2026-12-30T18:52:31Z,GOOGL,2,-0.2,0,0,0.3,0.1,none,Gemini model theft
+2026-12-30T19:07:16Z,QQQ,5,0.2,0.2,0.2,0,0.2,none,"dark pool, options flow"
+2026-12-30T19:07:16Z,NVDA,2,-0.6,0,0.33,0.5,0.1,puts,"order cancellations, long liquidation"
+2026-12-30T19:07:16Z,SPY,2,-0.1,0,0,0.2,0.1,none,Fed hike odds
