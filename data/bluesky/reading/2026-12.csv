@@ -1194,3 +1194,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T22:07:31Z,TEAM,4,0.5,0.5,0,0,0.3,calls,CEO insider buying
 2026-12-30T22:07:31Z,CLF,4,0.0,0,0,0,0,none,executive special transactions filing
 2026-12-30T22:07:31Z,COST,1,-0.1,0,0,0.2,0,none,insider transaction filing
+2026-12-30T22:22:16Z,SPY,5,-0.4,0,0,0.5,0.1,none,"Fed hike signals, yields rising"
+2026-12-30T22:22:16Z,QQQ,2,-0.2,0,0,0.2,0.1,none,"Options recaps, dark pool flow"
+2026-12-30T22:22:16Z,META,3,0.0,0,0,0.1,0.2,none,"Dark pool orders, LLM spending"
+2026-12-30T22:22:16Z,AAPL,1,0.3,0,0,0,0.2,none,Earnings revenue breakdown
+2026-12-30T22:22:16Z,MRNA,3,0.6,0,0,0,0.5,none,"Appeals court win, stock jump"
