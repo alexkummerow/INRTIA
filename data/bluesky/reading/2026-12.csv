@@ -1056,3 +1056,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T11:07:39Z,JPM,2,0.1,0,0,0.1,0.2,none,13F institutional inflows
 2026-12-30T11:07:39Z,VRT,2,0.5,0.5,0,0.1,0.4,calls,13F deep accumulation
 2026-12-30T11:22:19Z,SNDK,2,-0.2,0,0,0.4,0.2,none,Year-to-date gains vs June-peak losses
+2026-12-30T11:37:16Z,MU,2,0.3,0,0,0.2,0.2,none,memory stocks pullback from highs
+2026-12-30T11:37:16Z,ARM,1,-0.4,0,0,0.3,0,none,"chip weakness, relative underperformance"
+2026-12-30T11:37:16Z,MRNA,1,0.5,0,0,0,0.2,none,patent win over Arbutus
+2026-12-30T11:37:16Z,TSLA,2,0.0,0,0,0.1,0.1,none,"Baird neutral, SpaceX merger talk"
