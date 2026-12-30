@@ -1154,3 +1154,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T19:07:16Z,QQQ,5,0.2,0.2,0.2,0,0.2,none,"dark pool, options flow"
 2026-12-30T19:07:16Z,NVDA,2,-0.6,0,0.33,0.5,0.1,puts,"order cancellations, long liquidation"
 2026-12-30T19:07:16Z,SPY,2,-0.1,0,0,0.2,0.1,none,Fed hike odds
+2026-12-30T19:22:17Z,AVGO,3,0.3,0,0,0.2,0.4,none,"AI chip sales, Oracle loan"
+2026-12-30T19:22:17Z,DJT,3,-0.6,0,0,0.3,0.2,puts,market cap falling daily
+2026-12-30T19:22:17Z,TSLA,2,0.3,0,0,0.1,0.3,none,NHTSA door-handle probe
+2026-12-30T19:22:17Z,NVDA,1,-0.7,0,0,0.5,0.1,none,Fed rate hike fears
