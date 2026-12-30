@@ -1020,3 +1020,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T00:07:18Z,WMT,2,-0.4,0,0.5,0.2,0.1,puts,insider and congressional selling
 2026-12-30T00:07:18Z,UTI,3,0.2,0,0,0,0.2,none,Coliseum activist 13D stake
 2026-12-30T00:52:17Z,SPY,1,-0.3,0,0,0.3,0.1,none,S&P death cross
+2026-12-30T01:07:16Z,NVDA,4,-0.2,0,0,0.4,0.3,none,Huang China chip scandal
+2026-12-30T01:07:16Z,ASTS,4,0.1,0,0,0.1,0.2,none,quant model 13F analysis
+2026-12-30T01:07:16Z,USAR,3,0.5,0,0,0,0.6,none,dark pool volume spike
