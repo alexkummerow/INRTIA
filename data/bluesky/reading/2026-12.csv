@@ -1199,3 +1199,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T22:22:16Z,META,3,0.0,0,0,0.1,0.2,none,"Dark pool orders, LLM spending"
 2026-12-30T22:22:16Z,AAPL,1,0.3,0,0,0,0.2,none,Earnings revenue breakdown
 2026-12-30T22:22:16Z,MRNA,3,0.6,0,0,0,0.5,none,"Appeals court win, stock jump"
+2026-12-30T22:37:20Z,NVDA,5,0.1,0,0,0.1,0.2,none,Nvidia lags 2026 megacaps
+2026-12-30T22:37:20Z,AMD,3,0.0,0,0.33,0.2,0.2,puts,semis short-selling debate
+2026-12-30T22:37:20Z,IWM,3,-0.2,0,0,0.3,0.1,none,"small caps fall, Fed minutes"
+2026-12-30T22:37:20Z,CRWD,3,0.4,0,0,0,0.3,none,cybersecurity stocks rally
