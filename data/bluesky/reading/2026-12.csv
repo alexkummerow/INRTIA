@@ -1060,3 +1060,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T11:37:16Z,ARM,1,-0.4,0,0,0.3,0,none,"chip weakness, relative underperformance"
 2026-12-30T11:37:16Z,MRNA,1,0.5,0,0,0,0.2,none,patent win over Arbutus
 2026-12-30T11:37:16Z,TSLA,2,0.0,0,0,0.1,0.1,none,"Baird neutral, SpaceX merger talk"
+2026-12-30T12:07:17Z,TER,3,0.4,0.33,0,0.2,0.35,calls,"AI test boom, robotics"
+2026-12-30T12:07:17Z,ASML,3,0.5,0,0,0,0.45,none,SK Hynix DUV order
+2026-12-30T12:07:17Z,XLE,3,0.3,0,0,0.1,0.2,none,"energy rotation, streak"
