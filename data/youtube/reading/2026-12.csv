@@ -141,3 +141,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T11:58:19Z,NVDA,3,0.2,0.33,0,0.2,0.2,none,AI stocks slump
 2026-12-30T11:58:19Z,NFLX,2,0.2,0,0,0.3,0.1,none,AI movies threat
 2026-12-30T11:58:19Z,GOOGL,1,0.0,0,0,0,0,none,Gemini code hack
+2026-12-30T19:40:56Z,MU,7,-0.5,0.14,0.14,0.45,0.2,none,"record earnings, stock falling"
+2026-12-30T19:40:56Z,NVDA,3,-0.2,0,0.33,0.2,0.1,none,"Nvidia falling, AI rotation"
+2026-12-30T19:40:56Z,SPY,2,0.2,0.5,0,0.2,0.3,calls,"Fed minutes, year-end liquidity"
+2026-12-30T19:40:56Z,QQQ,2,0.1,0.5,0,0.2,0.2,none,"Fed minutes, year-end liquidity"
+2026-12-30T19:40:56Z,GOOGL,1,-0.4,0,0,0.5,0.2,none,Google breach hits cyber stocks
