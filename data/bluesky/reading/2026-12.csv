@@ -1025,3 +1025,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T01:07:16Z,USAR,3,0.5,0,0,0,0.6,none,dark pool volume spike
 2026-12-30T01:22:20Z,IONQ,4,0.6,0,0,0,0.4,none,S&P MidCap 400 addition
 2026-12-30T01:37:17Z,GOOGL,5,-0.3,0,0,0.4,0.1,none,Gemini code breach
+2026-12-30T01:52:18Z,META,2,-0.3,0,0,0.3,0.1,none,Alex Wang AI remarks
+2026-12-30T01:52:18Z,QQQ,1,0.5,1,0,0.1,0.6,calls,"Expiring calls, FOMC minutes"
