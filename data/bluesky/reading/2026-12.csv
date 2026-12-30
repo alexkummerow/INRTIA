@@ -1030,3 +1030,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T02:07:18Z,PNC,2,0.1,0,0,0.2,0.1,none,13F institutional accumulation
 2026-12-30T02:22:19Z,GOOG,7,0.1,0,0,0,0.2,none,insider Form 4 filings
 2026-12-30T02:22:19Z,NVDA,3,-0.2,0,0,0.3,0.1,none,AI chip supply worries
+2026-12-30T02:37:21Z,SPY,2,0.3,0,0,0.1,0.4,none,"follow-through day, market breadth"
