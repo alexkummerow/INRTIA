@@ -1144,3 +1144,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T18:22:35Z,GOOGL,2,0.2,0,0,0.3,0.3,none,"quantum errors, data center rulings"
 2026-12-30T18:22:35Z,TLT,3,-0.6,0,0,0.5,0.1,none,30Y yield record rise streak
 2026-12-30T18:22:35Z,SPY,2,0.1,0,0,0.2,0.3,none,trend breaks near highs
+2026-12-30T18:37:16Z,ORCL,3,-0.2,0.3,0.3,0.3,0.2,none,court pauses data center deals
+2026-12-30T18:37:16Z,TSLA,1,0.0,0,0,0.1,0.1,none,Musk Anthropic data dispute
+2026-12-30T18:37:16Z,QQQ,3,0.2,0.3,0.1,0.2,0.3,calls,"chip weakness, Fed minutes"
+2026-12-30T18:37:16Z,MU,2,-0.4,0,0,0.4,0.1,none,"long liquidations, memory costs"
