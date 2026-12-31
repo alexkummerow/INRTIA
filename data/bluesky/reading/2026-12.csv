@@ -1283,3 +1283,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T14:52:12Z,QQQ,2,-0.3,0,0.3,0.4,0.1,none,"year-end risk-off, support levels"
 2026-12-31T15:07:13Z,PANW,8,0.2,0,0,0.1,0.4,none,"valuation debate, earnings beat"
 2026-12-31T15:07:13Z,TSLA,3,-0.1,0,0,0.2,0.2,none,Tesla vehicle sales rebound
+2026-12-31T15:22:35Z,PLTR,3,0.6,0.33,0,0.1,0.6,calls,"record high, Maven revenue"
+2026-12-31T15:22:35Z,SPY,3,-0.4,0,0,0.5,0.1,none,"oil shock, yields rising"
+2026-12-31T15:22:35Z,NVDA,3,-0.3,0,0,0.3,0.2,none,Fed data center inflation
+2026-12-31T15:22:35Z,SMCI,2,-0.2,0,0,0.2,0,none,"lower highs, lawsuit news"
