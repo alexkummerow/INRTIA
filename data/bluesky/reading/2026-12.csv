@@ -1341,3 +1341,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T19:05:22Z,GOOG,2,0.1,0,0,0.1,0.3,none,AI model race rankings
 2026-12-31T19:05:22Z,MSFT,2,-0.3,0,0,0.3,0.1,none,AI capex cash flow worries
 2026-12-31T19:05:22Z,XOM,3,0.0,0,0,0.3,0.1,none,Iran strike oil spike
+2026-12-31T19:22:17Z,MU,4,0.35,0.25,0.25,0.3,0.45,none,Eight-day losing streak
+2026-12-31T19:22:17Z,SPY,4,0.2,0.5,0.25,0.3,0.35,calls,"Rates, oil and year-end recap"
