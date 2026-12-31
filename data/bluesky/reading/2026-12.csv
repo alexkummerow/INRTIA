@@ -1389,3 +1389,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T22:22:18Z,SPY,2,-0.4,0,0,0.3,0.1,none,Iran strike yields selloff
 2026-12-31T22:22:18Z,TSLA,2,0.5,0,0,0,0.6,none,"Bullish valuation, trend spike hype"
 2026-12-31T22:37:12Z,TEAM,4,0.4,0.5,0.25,0,0.3,calls,CEO insider share purchase
+2026-12-31T22:52:17Z,QQQ,6,-0.2,0.1,0.1,0.3,0.2,none,"Iran strikes, yields selloff"
+2026-12-31T22:52:17Z,GOOG,3,-0.3,0,0,0.4,0,none,Cybersecurity incident 8-K
