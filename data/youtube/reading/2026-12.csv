@@ -158,3 +158,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T09:33:33Z,AMD,3,0.1,0,0,0.3,0.2,none,AMD valuation debate
 2026-12-31T09:33:33Z,NVDA,2,0.3,0,0,0.1,0.4,none,NVDA options volatility
 2026-12-31T09:33:33Z,GOOGL,1,0.5,0,0,0,0.2,none,Long-term Google buy case
+2026-12-31T17:57:08Z,NVDA,7,-0.2,0.3,0.1,0.35,0.1,none,Buy-the-dip debate after drop
+2026-12-31T17:57:08Z,MU,5,-0.5,0,0.2,0.5,0.1,puts,Stock falls despite earnings
