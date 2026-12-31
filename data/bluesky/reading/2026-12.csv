@@ -1398,3 +1398,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T23:22:37Z,FCX,2,0.6,0.5,0,0,0.5,calls,copper tariff rally bounce
 2026-12-31T23:37:29Z,UMC,7,0.0,0,0,0,0,none,VP special transactions filing
 2026-12-31T23:37:29Z,CV,3,0.0,0,0,0,0,none,insider special transactions filing
+2026-12-31T23:52:39Z,UMC,6,0.0,0,0,0,0,none,VP insider transactions filed
+2026-12-31T23:52:39Z,MSFT,3,-0.3,0,0,0.3,0,none,Off-exchange volume dip bailout fears
