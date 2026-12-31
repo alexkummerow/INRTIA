@@ -1374,3 +1374,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T21:22:20Z,CRWV,2,-0.2,0,0.5,0.05,0.1,none,"insider selling, bearish trade signal"
 2026-12-31T21:22:20Z,BB,3,-0.3,0,0.3,0.1,0,puts,executive share sales
 2026-12-31T21:22:20Z,MSFT,3,-0.3,0,0,0.25,0.05,none,"tech selloff, congressional buying"
+2026-12-31T21:37:12Z,CRWV,5,-0.5,0,1,0.5,0.1,puts,officer share sales filed
+2026-12-31T21:37:12Z,QQQ,4,-0.6,0.25,0.75,0.5,0.2,puts,"year-end selloff, bearish options flow"
+2026-12-31T21:37:12Z,MU,2,-0.5,0,1,0.4,0,puts,executive share sale
+2026-12-31T21:37:12Z,CRCL,2,-0.2,0,0,0.2,0,none,"CFO departure, interim replacement"
+2026-12-31T21:37:12Z,SPY,3,-0.4,0,0,0.3,0,none,"dark pool orders, market decline"
+2026-12-31T21:37:12Z,MSTR,2,0.6,0.5,0,0,0.5,calls,crypto threat easing rally
+2026-12-31T21:37:12Z,SOFI,2,0.1,0,0,0.1,0.2,none,split AI model takes
