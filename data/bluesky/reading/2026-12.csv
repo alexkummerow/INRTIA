@@ -1276,3 +1276,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T14:37:17Z,SPY,3,-0.3,0,0.3,0.4,0.1,none,weak jobs data futures
 2026-12-31T14:37:17Z,FCX,3,0.8,0.3,0,0,0.8,calls,copper tariff rally
 2026-12-31T14:37:17Z,SOXL,2,-0.2,0,0.5,0.2,0.1,puts,crypto liquidations shorts
+2026-12-31T14:52:12Z,NVDA,3,-0.2,0,0.3,0.4,0.3,puts,"quality allegations, lower-high rejectio"
+2026-12-31T14:52:12Z,TSLA,2,-0.3,0,0.5,0.3,0.1,puts,"options flow cautious, valuation worries"
+2026-12-31T14:52:12Z,MU,2,-0.5,0,0.5,0.5,0.1,puts,"premarket selloff, downtrend"
+2026-12-31T14:52:12Z,PANW,2,0.3,0,0,0.1,0.5,none,"record high, AI security rally"
+2026-12-31T14:52:12Z,QQQ,2,-0.3,0,0.3,0.4,0.1,none,"year-end risk-off, support levels"
