@@ -1242,3 +1242,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T09:07:15Z,CRM,2,0.2,0,0,0.05,0.25,none,13F price floor setups
 2026-12-31T10:07:20Z,LEN,3,-0.6,0,0,0.5,0.1,none,Lennar hits lowest since 2020
 2026-12-31T10:52:30Z,PANW,2,0.3,0,0.5,0.1,0.4,none,crypto perp short liquidations
+2026-12-31T11:07:17Z,MU,3,0.2,0,0,0.1,0.2,none,13F price-floor watchlist
+2026-12-31T11:07:17Z,NVDA,3,0.4,0,0,0,0.4,none,"earnings, CES AI showcase"
+2026-12-31T11:07:17Z,CRM,2,0.1,0,0,0.1,0.2,none,13F price-floor watchlist
