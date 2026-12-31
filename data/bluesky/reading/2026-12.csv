@@ -1366,3 +1366,11 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T20:52:29Z,TSM,1,0.4,0,0,0,0.2,none,13F institutional range data
 2026-12-31T20:52:29Z,GEV,1,0.4,0,0,0,0.2,none,13F institutional range data
 2026-12-31T21:07:20Z,SPY,3,0.2,0,0,0.1,0.3,none,"dark pool alert, XLE outperformance"
+2026-12-31T21:22:20Z,POET,9,0.0,0,0,0.1,0.1,none,repeated filing analysis error
+2026-12-31T21:22:20Z,NVDA,4,-0.6,0,0,0.6,0.05,none,"tech selloff, inflation fears"
+2026-12-31T21:22:20Z,TLT,3,-0.4,0,0,0.4,0,none,"Fed inflation stall, long bonds falling"
+2026-12-31T21:22:20Z,GOOG,2,0.0,0,0.05,0.05,0.05,none,"insider sale notice, stock history"
+2026-12-31T21:22:20Z,AAPL,2,-0.3,0,0,0.2,0,none,year-end market drop
+2026-12-31T21:22:20Z,CRWV,2,-0.2,0,0.5,0.05,0.1,none,"insider selling, bearish trade signal"
+2026-12-31T21:22:20Z,BB,3,-0.3,0,0.3,0.1,0,puts,executive share sales
+2026-12-31T21:22:20Z,MSFT,3,-0.3,0,0,0.25,0.05,none,"tech selloff, congressional buying"
