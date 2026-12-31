@@ -1331,3 +1331,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T18:22:16Z,DDOG,3,-0.7,0,0,0.7,0,none,partner data breach
 2026-12-31T18:22:16Z,SOXL,3,-0.6,0,0,0.5,0.1,none,long liquidations on Binance
 2026-12-31T18:22:16Z,SPY,2,-0.3,0,0,0.3,0.1,none,gamma levels and Goldman trigger
+2026-12-31T18:37:16Z,UAL,2,-0.6,0,0.5,0.5,0.2,puts,airline fuel costs selloff
+2026-12-31T18:37:16Z,DJT,3,-0.8,0,0.67,0.5,0.1,puts,"investor losses, Trump cashing out"
+2026-12-31T18:37:16Z,TSLA,3,-0.3,0.33,0,0.2,0.2,none,Optimus demo skepticism
