@@ -1352,3 +1352,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T20:07:15Z,SMCI,3,0.2,0,0,0.2,0.3,none,Nvidia chip smuggling lawsuit
 2026-12-31T20:07:15Z,AAPL,2,0.5,0.5,0,0,0.3,calls,bullish call sweeps
 2026-12-31T20:07:15Z,NVDA,3,0.2,0,0,0.1,0.5,none,"options flow, mention spike"
+2026-12-31T20:22:17Z,AMD,2,0.1,0,0,0.1,0.2,none,institutional vs retail divide
+2026-12-31T20:22:17Z,SOXL,1,-0.3,0,0,0.2,0.3,none,short squeeze liquidations
+2026-12-31T20:22:17Z,TSLA,2,0.2,0,0,0.2,0.2,none,"annual decline, Optimus robot"
+2026-12-31T20:22:17Z,MU,2,-0.5,0,0,0.4,0.1,none,"down nine days, tariffs"
+2026-12-31T20:22:17Z,MSFT,2,-0.3,0,0,0.4,0.1,none,"worst final day, inflation worries"
