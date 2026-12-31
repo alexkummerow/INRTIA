@@ -146,3 +146,12 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T19:40:56Z,SPY,2,0.2,0.5,0,0.2,0.3,calls,"Fed minutes, year-end liquidity"
 2026-12-30T19:40:56Z,QQQ,2,0.1,0.5,0,0.2,0.2,none,"Fed minutes, year-end liquidity"
 2026-12-30T19:40:56Z,GOOGL,1,-0.4,0,0,0.5,0.2,none,Google breach hits cyber stocks
+2026-12-31T01:06:45Z,NVDA,13,-0.4,0.2,0.3,0.5,0.2,puts,"dip, selloff, buy-or-trap debate"
+2026-12-31T01:06:45Z,QQQ,7,0.1,0.1,0.1,0.1,0.3,none,options trade results
+2026-12-31T01:06:45Z,MU,7,0.2,0.2,0.1,0.1,0.3,none,"buy-now debate, puts winning"
+2026-12-31T01:06:45Z,SPY,6,0.0,0,0,0.1,0.2,none,"options education, test trades"
+2026-12-31T01:06:45Z,GOOGL,4,0.2,0.2,0,0.1,0.1,none,Anthropic stake comparison
+2026-12-31T01:06:45Z,TSLA,2,0.3,0.5,0,0.2,0.4,calls,"buy-now debate, correction warning"
+2026-12-31T01:06:45Z,SNDK,2,0.0,0,0,0,0.1,none,stock analysis videos
+2026-12-31T01:06:45Z,AMZN,2,0.1,0,0,0,0.1,none,Anthropic stake comparison
+2026-12-31T01:06:45Z,AVGO,2,-0.1,0,0,0,0.1,none,chip vs software debate
