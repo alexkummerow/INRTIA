@@ -1247,3 +1247,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T11:07:17Z,CRM,2,0.1,0,0,0.1,0.2,none,13F price-floor watchlist
 2026-12-31T11:37:14Z,SPY,2,-0.3,0,0,0.4,0.2,none,"market down, small caps lag"
 2026-12-31T11:37:14Z,RBRK,3,0.6,0,0,0,0.6,none,"big 10 jump, anomaly alerts"
+2026-12-31T12:07:12Z,CRWD,3,0.4,0,0,0,0.3,none,AI security spending growth
+2026-12-31T12:07:12Z,TEAM,3,0.2,0,0,0,0.2,none,CEO insider buy disclosure
+2026-12-31T12:07:12Z,SOXL,3,-0.6,0,0,0.5,0.1,none,leveraged long and short liquidations
+2026-12-31T12:07:12Z,QQQ,2,-0.3,0,0,0.2,0,none,broad market decline
+2026-12-31T12:07:12Z,NET,2,0.4,0,0,0,0.3,none,anomalous upside move
