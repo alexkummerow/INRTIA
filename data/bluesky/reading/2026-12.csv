@@ -1287,3 +1287,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T15:22:35Z,SPY,3,-0.4,0,0,0.5,0.1,none,"oil shock, yields rising"
 2026-12-31T15:22:35Z,NVDA,3,-0.3,0,0,0.3,0.2,none,Fed data center inflation
 2026-12-31T15:22:35Z,SMCI,2,-0.2,0,0,0.2,0,none,"lower highs, lawsuit news"
+2026-12-31T15:37:14Z,MSTR,3,-0.2,0,0,0.3,0.4,none,"Bitcoin correlation, short squeeze"
+2026-12-31T15:37:14Z,TSM,3,0.6,0.33,0,0.1,0.5,calls,"Price target upside, HBM demand"
+2026-12-31T15:37:14Z,GOOGL,3,0.6,0.67,0,0.1,0.4,calls,"Options roll, AI acquisition"
+2026-12-31T15:37:14Z,QQQ,3,-0.4,0,0.67,0.5,0.2,puts,"Oil spike, Fed hawkishness"
