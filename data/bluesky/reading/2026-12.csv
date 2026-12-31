@@ -1218,3 +1218,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T00:22:18Z,SPY,2,-0.2,0,0.5,0.3,0.1,puts,"crash warning, options flow"
 2026-12-31T00:37:29Z,MSFT,1,0.2,0,0,0.1,0.2,none,AI model ownership debate
 2026-12-31T00:37:29Z,NVDA,3,-0.4,0,0.33,0.4,0.1,puts,"Fed minutes, export law pressure"
+2026-12-31T01:22:16Z,PANW,4,0.1,0,0,0,0.1,none,congressional trading flows
+2026-12-31T01:22:16Z,DJT,3,-0.8,0,0.7,0.6,0.1,puts,"all-time low, delisting fears"
+2026-12-31T01:22:16Z,NVDA,3,-0.4,0,0.3,0.3,0.1,none,AI chip cost pressure
+2026-12-31T01:22:16Z,MSFT,2,0.4,0.5,0,0,0.2,calls,chip trade pullback setups
