@@ -1291,3 +1291,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T15:37:14Z,TSM,3,0.6,0.33,0,0.1,0.5,calls,"Price target upside, HBM demand"
 2026-12-31T15:37:14Z,GOOGL,3,0.6,0.67,0,0.1,0.4,calls,"Options roll, AI acquisition"
 2026-12-31T15:37:14Z,QQQ,3,-0.4,0,0.67,0.5,0.2,puts,"Oil spike, Fed hawkishness"
+2026-12-31T15:52:17Z,SPY,6,-0.5,0,0.33,0.5,0.4,puts,"broad selloff, copper tariff"
+2026-12-31T15:52:17Z,MSFT,3,0.2,0.33,0,0.1,0.1,calls,"Azure AI outlook, Amazon outperformance"
+2026-12-31T15:52:17Z,QQQ,3,-0.6,0,0.33,0.6,0.3,puts,tech index selloff
+2026-12-31T15:52:17Z,AMZN,3,-0.1,0,0,0.2,0.1,none,AI capex valuation debate
+2026-12-31T15:52:17Z,AMD,2,-0.2,0,0,0.2,0.2,none,chip sector daily move
+2026-12-31T15:52:17Z,FCX,3,0.8,0.33,0,0,0.7,calls,copper tariff rally
