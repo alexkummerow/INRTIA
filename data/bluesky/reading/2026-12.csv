@@ -1346,3 +1346,9 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T19:52:12Z,TSLA,3,0.1,0,0.33,0.35,0.3,none,"market dip, VIX rise"
 2026-12-31T19:52:12Z,HOOD,3,-0.2,0,0,0.2,0.15,none,"December volume, Goldman estimate cut"
 2026-12-31T19:52:12Z,NVDA,3,-0.6,0,0,0.5,0.05,none,"2026 decline, AI boom doubts"
+2026-12-31T20:07:15Z,BB,4,0.4,0.5,0,0.3,0.3,calls,momentum fading vs buying
+2026-12-31T20:07:15Z,SPY,4,-0.5,0,0.5,0.6,0.1,puts,"VIX spike, losing streak"
+2026-12-31T20:07:15Z,META,3,-0.3,0,0,0.3,0.1,none,California teen social law
+2026-12-31T20:07:15Z,SMCI,3,0.2,0,0,0.2,0.3,none,Nvidia chip smuggling lawsuit
+2026-12-31T20:07:15Z,AAPL,2,0.5,0.5,0,0,0.3,calls,bullish call sweeps
+2026-12-31T20:07:15Z,NVDA,3,0.2,0,0,0.1,0.5,none,"options flow, mention spike"
