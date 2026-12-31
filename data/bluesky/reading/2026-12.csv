@@ -1216,3 +1216,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T00:22:18Z,CRWD,3,0.3,0,0,0,0.3,none,"insider sale, quant signal"
 2026-12-31T00:22:18Z,GOOGL,2,-0.3,0,0,0.5,0,none,outage and hack reports
 2026-12-31T00:22:18Z,SPY,2,-0.2,0,0.5,0.3,0.1,puts,"crash warning, options flow"
+2026-12-31T00:37:29Z,MSFT,1,0.2,0,0,0.1,0.2,none,AI model ownership debate
+2026-12-31T00:37:29Z,NVDA,3,-0.4,0,0.33,0.4,0.1,puts,"Fed minutes, export law pressure"
