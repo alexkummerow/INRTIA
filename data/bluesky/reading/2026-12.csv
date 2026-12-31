@@ -1334,3 +1334,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T18:37:16Z,UAL,2,-0.6,0,0.5,0.5,0.2,puts,airline fuel costs selloff
 2026-12-31T18:37:16Z,DJT,3,-0.8,0,0.67,0.5,0.1,puts,"investor losses, Trump cashing out"
 2026-12-31T18:37:16Z,TSLA,3,-0.3,0.33,0,0.2,0.2,none,Optimus demo skepticism
+2026-12-31T18:52:13Z,AMZN,2,0.4,0,0,0.05,0.3,none,Leo satellite launches
+2026-12-31T18:52:13Z,META,2,0.4,0.5,0,0.1,0.45,calls,Large call buying
+2026-12-31T18:52:13Z,NVDA,2,-0.4,0,0,0.5,0.1,none,AI spending pullback fears
+2026-12-31T18:52:13Z,QQQ,2,-0.3,0,0,0.45,0.1,none,Weak 2026 year-end
