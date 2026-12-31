@@ -1326,3 +1326,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T17:52:20Z,GLD,2,0.4,0,0,0.1,0.3,none,"gold rally, haven demand"
 2026-12-31T17:52:20Z,NVDA,3,0.5,0,0,0.1,0.4,none,"strong revenue, Starcloud FCC approval"
 2026-12-31T17:52:20Z,SPY,3,-0.5,0,0,0.5,0.1,none,"gamma levels, worst day"
+2026-12-31T18:07:18Z,QQQ,4,-0.2,0,0.25,0.3,0.3,none,"year-end selloff, large options flow"
+2026-12-31T18:07:18Z,TSLA,3,0.4,0,0,0.05,0.5,none,"Anthropic deal, Optimus unveiling"
