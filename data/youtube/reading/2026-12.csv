@@ -160,3 +160,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T09:33:33Z,GOOGL,1,0.5,0,0,0,0.2,none,Long-term Google buy case
 2026-12-31T17:57:08Z,NVDA,7,-0.2,0.3,0.1,0.35,0.1,none,Buy-the-dip debate after drop
 2026-12-31T17:57:08Z,MU,5,-0.5,0,0.2,0.5,0.1,puts,Stock falls despite earnings
+2026-12-31T23:42:00Z,NVDA,12,-0.2,0.1,0.1,0.4,0.3,none,Nvidia market cap drop
+2026-12-31T23:42:00Z,SPY,6,-0.2,0.2,0.1,0.2,0.3,none,Dec 31 market dip
+2026-12-31T23:42:00Z,FCX,5,0.7,0.4,0,0,0.7,calls,Copper tariff rally
+2026-12-31T23:42:00Z,TSLA,4,0.0,0,0,0.1,0.1,none,Tesla 2027 outlook
+2026-12-31T23:42:00Z,AAPL,3,0.0,0,0,0,0.1,none,
+2026-12-31T23:42:00Z,QQQ,3,-0.4,0,0.5,0.3,0.2,puts,Large QQQ put flow
+2026-12-31T23:42:00Z,SOFI,3,0.1,0.1,0.1,0.1,0.3,none,Pre-earnings SoFi anticipation
