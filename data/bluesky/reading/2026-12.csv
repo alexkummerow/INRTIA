@@ -1266,3 +1266,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T13:52:12Z,SPY,3,0.1,0,0,0.05,0.3,none,0DTE GEX outlook posts
 2026-12-31T13:52:12Z,GOOGL,3,0.0,0,0,0.2,0.1,none,"Chip curbs, child social media law"
 2026-12-31T13:52:12Z,FCX,3,0.5,0,0,0.1,0.5,none,Copper tariff premarket surge
+2026-12-31T14:07:19Z,QQQ,2,0.1,0,0,0,0.1,none,automated 0DTE outlook posts
+2026-12-31T14:07:19Z,NVDA,2,0.3,0,0,0,0.3,none,"Blackwell GPU deployments, Samsung inves"
