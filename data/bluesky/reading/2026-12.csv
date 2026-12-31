@@ -1310,3 +1310,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T16:52:35Z,TSLA,4,0.1,0.25,0,0.2,0.3,none,Shanghai record vs fire
 2026-12-31T16:52:35Z,SPY,4,-0.4,0,0.5,0.4,0.3,puts,year-end selloff
 2026-12-31T16:52:35Z,HD,2,-0.5,0,0,0.3,0,none,higher rates hit housing
+2026-12-31T17:07:15Z,NVDA,4,-0.3,0.25,0.25,0.3,0.1,none,2025 losing year recap
+2026-12-31T17:07:15Z,CRM,3,-0.2,0,0.33,0.2,0.1,puts,13F institutional profit-taking
+2026-12-31T17:07:15Z,MU,3,0.1,0.33,0,0.2,0.2,calls,13F institutional buying dip
