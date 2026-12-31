@@ -1338,3 +1338,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T18:52:13Z,META,2,0.4,0.5,0,0.1,0.45,calls,Large call buying
 2026-12-31T18:52:13Z,NVDA,2,-0.4,0,0,0.5,0.1,none,AI spending pullback fears
 2026-12-31T18:52:13Z,QQQ,2,-0.3,0,0,0.45,0.1,none,Weak 2026 year-end
+2026-12-31T19:05:22Z,GOOG,2,0.1,0,0,0.1,0.3,none,AI model race rankings
+2026-12-31T19:05:22Z,MSFT,2,-0.3,0,0,0.3,0.1,none,AI capex cash flow worries
+2026-12-31T19:05:22Z,XOM,3,0.0,0,0,0.3,0.1,none,Iran strike oil spike
