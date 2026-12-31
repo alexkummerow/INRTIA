@@ -1322,3 +1322,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T17:37:15Z,MSTR,3,0.4,0,0,0.1,0.3,none,"bitcoin rebound, short squeeze"
 2026-12-31T17:37:15Z,SPY,3,-0.5,0,0,0.6,0.1,none,"year-end selloff, rising yields"
 2026-12-31T17:37:15Z,NVDA,2,-0.3,0,0.5,0.2,0,puts,semis thesis breaking down
+2026-12-31T17:52:20Z,PLTR,2,0.2,0.5,0,0.1,0.4,calls,"insider buying, AI trading"
+2026-12-31T17:52:20Z,GLD,2,0.4,0,0,0.1,0.3,none,"gold rally, haven demand"
+2026-12-31T17:52:20Z,NVDA,3,0.5,0,0,0.1,0.4,none,"strong revenue, Starcloud FCC approval"
+2026-12-31T17:52:20Z,SPY,3,-0.5,0,0,0.5,0.1,none,"gamma levels, worst day"
