@@ -1357,3 +1357,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T20:22:17Z,TSLA,2,0.2,0,0,0.2,0.2,none,"annual decline, Optimus robot"
 2026-12-31T20:22:17Z,MU,2,-0.5,0,0,0.4,0.1,none,"down nine days, tariffs"
 2026-12-31T20:22:17Z,MSFT,2,-0.3,0,0,0.4,0.1,none,"worst final day, inflation worries"
+2026-12-31T20:37:13Z,ASTS,3,0.3,0.67,0,0.2,0.4,calls,"satellite program orders, stock slide"
+2026-12-31T20:37:13Z,CSCO,3,-0.2,0,0.33,0.1,0.2,puts,"options flow, FCC satellite approval"
+2026-12-31T20:37:13Z,MSTR,3,0.3,0.33,0.33,0.1,0.3,none,"bitcoin rebound, options flow"
