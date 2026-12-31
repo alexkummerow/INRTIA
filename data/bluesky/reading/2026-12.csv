@@ -1269,3 +1269,10 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T14:07:19Z,QQQ,2,0.1,0,0,0,0.1,none,automated 0DTE outlook posts
 2026-12-31T14:07:19Z,NVDA,2,0.3,0,0,0,0.3,none,"Blackwell GPU deployments, Samsung inves"
 2026-12-31T14:22:16Z,ORCL,3,0.2,0.33,0,0.25,0.3,calls,AI chip financing deal
+2026-12-31T14:37:17Z,FIX,5,0.6,0,0,0.05,0.2,none,fundamental scores valuation summary
+2026-12-31T14:37:17Z,XOM,2,-0.1,0,0,0.3,0.1,none,Iran strike oil spike
+2026-12-31T14:37:17Z,MSTR,2,-0.2,0,0.5,0.3,0.3,none,dilution pressure bitcoin squeeze
+2026-12-31T14:37:17Z,BB,2,0.2,0,0,0.1,0.4,none,trending outlook raise
+2026-12-31T14:37:17Z,SPY,3,-0.3,0,0.3,0.4,0.1,none,weak jobs data futures
+2026-12-31T14:37:17Z,FCX,3,0.8,0.3,0,0,0.8,calls,copper tariff rally
+2026-12-31T14:37:17Z,SOXL,2,-0.2,0,0.5,0.2,0.1,puts,crypto liquidations shorts
