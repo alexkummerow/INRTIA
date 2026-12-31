@@ -1365,3 +1365,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T20:52:29Z,UNH,1,0.2,0,0,0.1,0.1,none,13F institutional range data
 2026-12-31T20:52:29Z,TSM,1,0.4,0,0,0,0.2,none,13F institutional range data
 2026-12-31T20:52:29Z,GEV,1,0.4,0,0,0,0.2,none,13F institutional range data
+2026-12-31T21:07:20Z,SPY,3,0.2,0,0,0.1,0.3,none,"dark pool alert, XLE outperformance"
