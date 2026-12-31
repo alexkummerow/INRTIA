@@ -1245,3 +1245,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T11:07:17Z,MU,3,0.2,0,0,0.1,0.2,none,13F price-floor watchlist
 2026-12-31T11:07:17Z,NVDA,3,0.4,0,0,0,0.4,none,"earnings, CES AI showcase"
 2026-12-31T11:07:17Z,CRM,2,0.1,0,0,0.1,0.2,none,13F price-floor watchlist
+2026-12-31T11:37:14Z,SPY,2,-0.3,0,0,0.4,0.2,none,"market down, small caps lag"
+2026-12-31T11:37:14Z,RBRK,3,0.6,0,0,0,0.6,none,"big 10 jump, anomaly alerts"
