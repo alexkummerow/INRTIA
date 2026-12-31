@@ -1211,3 +1211,8 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-30T23:52:16Z,META,4,0.3,0.25,0,0.1,0.2,none,"AI training lawsuit, Snap settlement"
 2026-12-30T23:52:16Z,TSLA,1,-0.2,0,0,0.2,0.1,none,dark pool large order
 2026-12-30T23:52:16Z,AMZN,2,0.1,0,0,0.1,0.1,none,"AI competition, dark pool order"
+2026-12-31T00:22:18Z,PATH,5,0.4,0.2,0,0,0.4,none,quant model long signal
+2026-12-31T00:22:18Z,QQQ,2,-0.3,0,0.5,0.4,0.1,puts,"crash warning, options flow"
+2026-12-31T00:22:18Z,CRWD,3,0.3,0,0,0,0.3,none,"insider sale, quant signal"
+2026-12-31T00:22:18Z,GOOGL,2,-0.3,0,0,0.5,0,none,outage and hack reports
+2026-12-31T00:22:18Z,SPY,2,-0.2,0,0.5,0.3,0.1,puts,"crash warning, options flow"
