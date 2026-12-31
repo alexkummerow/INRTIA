@@ -1314,3 +1314,11 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T17:07:15Z,CRM,3,-0.2,0,0.33,0.2,0.1,puts,13F institutional profit-taking
 2026-12-31T17:07:15Z,MU,3,0.1,0.33,0,0.2,0.2,calls,13F institutional buying dip
 2026-12-31T17:22:13Z,AVGO,2,0.3,0,0,0.1,0.4,none,Oracle AI chip financing
+2026-12-31T17:37:15Z,SOXL,3,-0.4,0,0,0.4,0.2,none,"levered semis chop, liquidations"
+2026-12-31T17:37:15Z,MU,3,-0.5,0,0,0.5,0.1,puts,Micron nine-day decline
+2026-12-31T17:37:15Z,COIN,3,0.2,0,0,0.1,0.2,none,crypto rebound lifts Coinbase
+2026-12-31T17:37:15Z,ASML,3,0.7,0,0,0,0.5,none,SK Hynix equipment order
+2026-12-31T17:37:15Z,GOOGL,2,0.2,0,0,0.1,0.1,none,"Gemini pricing, Waymo China"
+2026-12-31T17:37:15Z,MSTR,3,0.4,0,0,0.1,0.3,none,"bitcoin rebound, short squeeze"
+2026-12-31T17:37:15Z,SPY,3,-0.5,0,0,0.6,0.1,none,"year-end selloff, rising yields"
+2026-12-31T17:37:15Z,NVDA,2,-0.3,0,0.5,0.2,0,puts,semis thesis breaking down
