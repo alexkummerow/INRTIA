@@ -1297,3 +1297,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T15:52:17Z,AMZN,3,-0.1,0,0,0.2,0.1,none,AI capex valuation debate
 2026-12-31T15:52:17Z,AMD,2,-0.2,0,0,0.2,0.2,none,chip sector daily move
 2026-12-31T15:52:17Z,FCX,3,0.8,0.33,0,0,0.7,calls,copper tariff rally
+2026-12-31T16:07:17Z,PATH,5,0.1,0,0,0.1,0.2,none,quant model swing setup
+2026-12-31T16:07:17Z,ORCL,2,-0.3,0,0,0.3,0.1,none,AI infrastructure setbacks
+2026-12-31T16:07:17Z,SPY,2,0.6,0,0,0,0.7,none,paid signal hype
