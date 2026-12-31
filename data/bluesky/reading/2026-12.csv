@@ -1262,3 +1262,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T13:07:12Z,NFLX,2,0.3,0,0,0.1,0.2,none,13F filings discount watchlist
 2026-12-31T13:07:12Z,AMAT,3,0.4,0,0,0.1,0.3,none,13F filings discount watchlist
 2026-12-31T13:22:15Z,NVDA,3,0.2,0,0,0.35,0.35,none,"liquidation alert, AI supply chain"
+2026-12-31T13:37:18Z,SNDK,3,-0.1,0,0.33,0.3,0.4,none,liquidation flush on OKX
