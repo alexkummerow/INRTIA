@@ -1306,3 +1306,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2026-12-31T16:37:12Z,MU,3,-0.4,0,0.33,0.4,0.2,puts,eight-day losing streak
 2026-12-31T16:37:12Z,FCX,2,0.6,0.5,0,0,0.6,calls,copper tariff rally
 2026-12-31T16:37:12Z,ONDS,2,0.4,0,0,0,0.4,none,drone defense order news
+2026-12-31T16:52:35Z,VZ,6,0.0,0,0,0,0,none,insider special transactions
+2026-12-31T16:52:35Z,TSLA,4,0.1,0.25,0,0.2,0.3,none,Shanghai record vs fire
+2026-12-31T16:52:35Z,SPY,4,-0.4,0,0.5,0.4,0.3,puts,year-end selloff
+2026-12-31T16:52:35Z,HD,2,-0.5,0,0,0.3,0,none,higher rates hit housing
