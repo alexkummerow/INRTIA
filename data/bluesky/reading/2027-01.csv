@@ -48,3 +48,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T14:22:15Z,QQQ,2,-0.4,0,0,0.3,0.1,none,"market selloff, futures down"
 2027-01-01T14:22:15Z,AAPL,1,-0.5,0,1,0.1,0.2,puts,dead-cat bounce short
 2027-01-01T14:37:15Z,MSTR,2,0.4,0,0,0.1,0.3,none,BTC treasury accumulation target
+2027-01-01T14:52:11Z,NVDA,2,0.1,0,0,0.3,0.2,none,China chip export rules
+2027-01-01T14:52:11Z,TSLA,2,0.4,0,0,0,0.4,none,"Optimus V3 reveal, Norway registrations"
