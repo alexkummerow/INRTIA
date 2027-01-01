@@ -79,3 +79,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T21:07:13Z,SOXL,3,-0.1,0,0,0.2,0.05,none,"steep decline, thin news"
 2027-01-01T21:22:13Z,MU,7,0.4,0,0,0.05,0.6,none,"AI memory boom, price dip"
 2027-01-01T21:22:13Z,CRM,4,-0.2,0,0,0.2,0.1,none,"post-earnings drop, 13F"
+2027-01-01T21:37:22Z,NVDA,3,-0.2,0,0,0.3,0.3,none,AI panel bearish takes
+2027-01-01T21:37:22Z,FCX,2,0.6,0,0,0,0.6,none,copper tariff surprise rally
+2027-01-01T21:37:22Z,AAL,2,-0.6,0,0,0.4,0.1,none,oil prices weigh airlines
+2027-01-01T21:37:22Z,MSTR,2,-0.4,0,0,0.2,0.1,none,bitcoin rebound fades
