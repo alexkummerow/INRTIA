@@ -62,3 +62,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T16:22:29Z,AMD,3,-0.4,0,0.33,0.4,0.1,puts,China chip curbs
 2027-01-01T16:22:29Z,NVDA,3,-0.3,0,0.33,0.35,0.1,none,China chip export ban
 2027-01-01T16:37:34Z,NFE,3,-0.4,0,0,0.5,0.1,none,"SVP stake reduction, price drop"
+2027-01-01T16:52:19Z,MU,3,0.6,0.33,0,0.15,0.5,calls,AI memory demand outlook
