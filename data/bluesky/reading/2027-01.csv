@@ -57,3 +57,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T15:22:14Z,TSLA,2,0.2,0,0,0,0.2,none,Optimus and price targets
 2027-01-01T15:37:11Z,MU,6,0.3,0.17,0,0.2,0.3,none,"Memory prices, 13F dip buying"
 2027-01-01T15:37:11Z,CRM,1,0.2,0,0,0.1,0.1,none,13F price-floor watchlist
+2027-01-01T15:52:14Z,AMZN,3,0.2,0.33,0,0.15,0.3,none,analyst price target gap
