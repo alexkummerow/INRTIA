@@ -3,3 +3,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T07:09:35Z,TSLA,2,0.2,0,0,0,0.3,none,robotaxi FSD valuation
 2027-01-01T16:47:19Z,NVDA,4,0.5,0.5,0,0.1,0.3,calls,AI stock buy debate
 2027-01-01T16:47:19Z,MSFT,2,0.3,0.5,0,0.05,0.1,calls,buying stocks on sale
+2027-01-01T23:49:36Z,NVDA,6,0.1,0.33,0,0.3,0.2,calls,Nvidia down 27 2026 comeback
+2027-01-01T23:49:36Z,MU,2,0.2,0,0,0.2,0.2,none,Micron AI earnings outlook
+2027-01-01T23:49:36Z,NFLX,2,-0.4,0,0.5,0.2,0,puts,Netflix content quality criticism

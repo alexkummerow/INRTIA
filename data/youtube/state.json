@@ -1,407 +1,6 @@
 {
- "last_run": "2027-01-01T16:47:19Z",
+ "last_run": "2027-01-01T23:49:36Z",
  "videos": {
-  "EBe4Z0nQXQY": {
-   "published": "2026-12-30T19:22:43Z",
-   "tickers": [
-    "CRWD",
-    "NVDA"
-   ]
-  },
-  "Bkm46AZAb9A": {
-   "published": "2026-12-30T19:14:04Z",
-   "tickers": []
-  },
-  "ZsFPYX1oqZM": {
-   "published": "2026-12-30T18:52:02Z",
-   "tickers": []
-  },
-  "y74gAR_YxNM": {
-   "published": "2026-12-30T18:52:14Z",
-   "tickers": []
-  },
-  "qZfYAPd-NIs": {
-   "published": "2026-12-30T18:27:40Z",
-   "tickers": []
-  },
-  "kpMj-9jvsuM": {
-   "published": "2026-12-30T18:17:13Z",
-   "tickers": []
-  },
-  "wLqqsBqWdEI": {
-   "published": "2026-12-30T18:15:46Z",
-   "tickers": [
-    "MU"
-   ]
-  },
-  "nhu2yKoVVoY": {
-   "published": "2026-12-30T18:10:12Z",
-   "tickers": []
-  },
-  "fNKlpu5Q6wM": {
-   "published": "2026-12-30T18:07:49Z",
-   "tickers": []
-  },
-  "oMOKEEMe8Mo": {
-   "published": "2026-12-30T18:05:13Z",
-   "tickers": []
-  },
-  "tCXfgqwAE60": {
-   "published": "2026-12-30T18:02:48Z",
-   "tickers": []
-  },
-  "A-Aqz-1cnNw": {
-   "published": "2026-12-30T17:53:31Z",
-   "tickers": []
-  },
-  "a8AZkz4B6a4": {
-   "published": "2026-12-30T17:48:09Z",
-   "tickers": []
-  },
-  "Va-iBboh4xw": {
-   "published": "2026-12-30T17:36:13Z",
-   "tickers": [
-    "MU"
-   ]
-  },
-  "i4i2JzAMOaQ": {
-   "published": "2026-12-30T17:32:04Z",
-   "tickers": []
-  },
-  "Qds6mfSa3NM": {
-   "published": "2026-12-30T17:27:21Z",
-   "tickers": [
-    "CP"
-   ]
-  },
-  "UzBI7ZWVYTk": {
-   "published": "2026-12-30T17:24:55Z",
-   "tickers": [
-    "AMZN",
-    "TSLA"
-   ]
-  },
-  "r9WhtN5TshU": {
-   "published": "2026-12-30T17:13:47Z",
-   "tickers": []
-  },
-  "PpTiFC9gIdw": {
-   "published": "2026-12-30T17:15:11Z",
-   "tickers": []
-  },
-  "iu0jmrrKW8U": {
-   "published": "2026-12-30T17:08:35Z",
-   "tickers": []
-  },
-  "ySCeQx2rLnI": {
-   "published": "2026-12-30T17:09:01Z",
-   "tickers": []
-  },
-  "dOuKdhnxG7E": {
-   "published": "2026-12-30T17:05:31Z",
-   "tickers": [
-    "IWM",
-    "QQQ",
-    "SPY"
-   ]
-  },
-  "D6-X_2oXaUE": {
-   "published": "2026-12-30T17:00:24Z",
-   "tickers": []
-  },
-  "mtpBJGQblDw": {
-   "published": "2026-12-30T17:00:19Z",
-   "tickers": []
-  },
-  "IhcZAYdNxMg": {
-   "published": "2026-12-30T17:00:18Z",
-   "tickers": []
-  },
-  "shk7Gmzj9m0": {
-   "published": "2026-12-30T16:57:38Z",
-   "tickers": []
-  },
-  "QHolUs3F6Fw": {
-   "published": "2026-12-30T16:52:56Z",
-   "tickers": []
-  },
-  "z6DMgOhvhSE": {
-   "published": "2026-12-30T16:48:32Z",
-   "tickers": []
-  },
-  "nGFiQ4ykwTk": {
-   "published": "2026-12-30T19:30:33Z",
-   "tickers": []
-  },
-  "JJInz6l1okE": {
-   "published": "2026-12-30T19:30:21Z",
-   "tickers": [
-    "PYPL"
-   ]
-  },
-  "OIo92GDq93g": {
-   "published": "2026-12-30T19:28:58Z",
-   "tickers": []
-  },
-  "7EaDpn3_7CI": {
-   "published": "2026-12-30T19:00:25Z",
-   "tickers": []
-  },
-  "IpEAjfTbIII": {
-   "published": "2026-12-30T19:00:32Z",
-   "tickers": []
-  },
-  "ay5c5DgdPsE": {
-   "published": "2026-12-30T19:00:37Z",
-   "tickers": []
-  },
-  "Tmddmj7ingc": {
-   "published": "2026-12-30T18:59:06Z",
-   "tickers": []
-  },
-  "u4VE-VDi-8c": {
-   "published": "2026-12-30T18:21:45Z",
-   "tickers": []
-  },
-  "mmpvEavFHcY": {
-   "published": "2026-12-30T18:00:00Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "n-EB6HP9nXo": {
-   "published": "2026-12-30T17:41:42Z",
-   "tickers": []
-  },
-  "171VkGGEi5M": {
-   "published": "2026-12-30T17:42:24Z",
-   "tickers": []
-  },
-  "MkNs7nkxoaE": {
-   "published": "2026-12-30T17:40:00Z",
-   "tickers": [
-    "MU",
-    "NVDA"
-   ]
-  },
-  "k2XhXNw3Occ": {
-   "published": "2026-12-30T17:30:11Z",
-   "tickers": []
-  },
-  "_CR2oeOabtk": {
-   "published": "2026-12-30T17:24:28Z",
-   "tickers": []
-  },
-  "Zit2o18U5ms": {
-   "published": "2026-12-30T17:14:14Z",
-   "tickers": []
-  },
-  "f8HdIX6efyw": {
-   "published": "2026-12-30T17:10:27Z",
-   "tickers": [
-    "FG"
-   ]
-  },
-  "pM4O5ZENMnE": {
-   "published": "2026-12-30T17:08:30Z",
-   "tickers": []
-  },
-  "E_0igEDKTuo": {
-   "published": "2026-12-30T17:07:01Z",
-   "tickers": []
-  },
-  "NpUP_2645eM": {
-   "published": "2026-12-30T17:03:20Z",
-   "tickers": []
-  },
-  "43wSPUm2fRY": {
-   "published": "2026-12-30T16:52:54Z",
-   "tickers": []
-  },
-  "8kYy52B2vbA": {
-   "published": "2026-12-30T16:47:34Z",
-   "tickers": []
-  },
-  "xn1h_CoEZQg": {
-   "published": "2026-12-30T19:35:32Z",
-   "tickers": []
-  },
-  "aEHCXX4e_mg": {
-   "published": "2026-12-30T19:30:02Z",
-   "tickers": []
-  },
-  "3RadA-gkbkQ": {
-   "published": "2026-12-30T19:24:02Z",
-   "tickers": []
-  },
-  "kdCrlcniaiw": {
-   "published": "2026-12-30T19:00:16Z",
-   "tickers": []
-  },
-  "KRT9geuPSo8": {
-   "published": "2026-12-30T18:59:36Z",
-   "tickers": []
-  },
-  "NdD-Kh_DdUc": {
-   "published": "2026-12-30T18:55:07Z",
-   "tickers": []
-  },
-  "liphOw_o6Co": {
-   "published": "2026-12-30T18:29:35Z",
-   "tickers": [
-    "SOFI"
-   ]
-  },
-  "oQDDurDdYtc": {
-   "published": "2026-12-30T18:18:47Z",
-   "tickers": []
-  },
-  "XCuxzdc2Ggk": {
-   "published": "2026-12-30T18:10:38Z",
-   "tickers": [
-    "SPY"
-   ]
-  },
-  "oxX2UWccszs": {
-   "published": "2026-12-30T17:56:30Z",
-   "tickers": []
-  },
-  "2sAr_z0CBT0": {
-   "published": "2026-12-30T17:55:59Z",
-   "tickers": []
-  },
-  "m2MbUJTQwbo": {
-   "published": "2026-12-30T17:52:43Z",
-   "tickers": []
-  },
-  "xGN67sizuNs": {
-   "published": "2026-12-30T17:53:29Z",
-   "tickers": []
-  },
-  "hLTp44vg8pQ": {
-   "published": "2026-12-30T17:50:25Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "y7b-2XH1jCI": {
-   "published": "2026-12-30T17:50:58Z",
-   "tickers": []
-  },
-  "nwPfWapCzCg": {
-   "published": "2026-12-30T17:50:18Z",
-   "tickers": []
-  },
-  "2AFmFcOTRY0": {
-   "published": "2026-12-30T17:47:16Z",
-   "tickers": []
-  },
-  "3Mp5a9n7X28": {
-   "published": "2026-12-30T17:31:17Z",
-   "tickers": []
-  },
-  "0ERF8pgPNqw": {
-   "published": "2026-12-30T17:31:17Z",
-   "tickers": []
-  },
-  "QzlaXZJuECk": {
-   "published": "2026-12-30T17:22:14Z",
-   "tickers": []
-  },
-  "PetIeHQP4Fk": {
-   "published": "2026-12-30T17:22:23Z",
-   "tickers": []
-  },
-  "4dlF9G_5mX0": {
-   "published": "2026-12-30T17:05:03Z",
-   "tickers": []
-  },
-  "X2ozcPDUv_4": {
-   "published": "2026-12-30T17:01:42Z",
-   "tickers": []
-  },
-  "Tk3dGtq7ut0": {
-   "published": "2026-12-30T17:00:16Z",
-   "tickers": []
-  },
-  "a6Pjc3qbBnY": {
-   "published": "2026-12-30T17:00:08Z",
-   "tickers": []
-  },
-  "qVN_ydcUijs": {
-   "published": "2026-12-30T17:00:05Z",
-   "tickers": []
-  },
-  "i-vGGSBKjq4": {
-   "published": "2026-12-30T16:54:43Z",
-   "tickers": []
-  },
-  "l77PaPiBi3U": {
-   "published": "2026-12-30T16:54:09Z",
-   "tickers": [
-    "NTSK"
-   ]
-  },
-  "bKheyWdxc1k": {
-   "published": "2026-12-30T16:49:08Z",
-   "tickers": []
-  },
-  "N-G1eT6pkt4": {
-   "published": "2026-12-30T16:48:36Z",
-   "tickers": []
-  },
-  "Xqhz-Rctfr0": {
-   "published": "2026-12-30T19:15:03Z",
-   "tickers": [
-    "KEY"
-   ]
-  },
-  "W_-yboqjH3g": {
-   "published": "2026-12-30T18:29:24Z",
-   "tickers": []
-  },
-  "I_2hQvpIu6A": {
-   "published": "2026-12-30T18:30:08Z",
-   "tickers": [
-    "APLD"
-   ]
-  },
-  "SY0Qv145SVM": {
-   "published": "2026-12-30T18:12:17Z",
-   "tickers": []
-  },
-  "8S9qhe03TEg": {
-   "published": "2026-12-30T18:00:07Z",
-   "tickers": []
-  },
-  "pK928lL4a6w": {
-   "published": "2026-12-30T18:00:27Z",
-   "tickers": []
-  },
-  "M4NwuMM9JIM": {
-   "published": "2026-12-30T17:37:42Z",
-   "tickers": []
-  },
-  "u-H9ujnpm50": {
-   "published": "2026-12-30T17:27:30Z",
-   "tickers": []
-  },
-  "Pm7gs0fZ7rM": {
-   "published": "2026-12-30T17:10:14Z",
-   "tickers": []
-  },
-  "vlZ6CytG6Ss": {
-   "published": "2026-12-30T17:00:17Z",
-   "tickers": []
-  },
-  "lkvF3uCERRk": {
-   "published": "2026-12-30T17:00:04Z",
-   "tickers": []
-  },
-  "Z9xTiqDvM3U": {
-   "published": "2026-12-30T17:00:21Z",
-   "tickers": []
-  },
   "fyOhQuB2vAM": {
    "published": "2026-12-31T01:01:29Z",
    "tickers": []
@@ -478,151 +77,6 @@
    "published": "2026-12-30T23:50:24Z",
    "tickers": []
   },
-  "mNsI_MOCwjk": {
-   "published": "2026-12-30T23:47:46Z",
-   "tickers": []
-  },
-  "jDJo1VfbCKw": {
-   "published": "2026-12-30T23:43:04Z",
-   "tickers": []
-  },
-  "chYJZGl9ZVk": {
-   "published": "2026-12-30T23:35:09Z",
-   "tickers": [
-    "QQQ"
-   ]
-  },
-  "cBr7hLIsb_o": {
-   "published": "2026-12-30T23:32:45Z",
-   "tickers": []
-  },
-  "i2UGK0gag5o": {
-   "published": "2026-12-30T23:31:29Z",
-   "tickers": [
-    "CRWD",
-    "GOOGL",
-    "NVDA"
-   ]
-  },
-  "NgNgJ4HK2Cc": {
-   "published": "2026-12-30T23:30:10Z",
-   "tickers": []
-  },
-  "WdWxKP_WBek": {
-   "published": "2026-12-30T23:28:25Z",
-   "tickers": []
-  },
-  "quieS5KUiV8": {
-   "published": "2026-12-30T23:20:28Z",
-   "tickers": [
-    "BB",
-    "RBRK"
-   ]
-  },
-  "JGSVDSZvxjA": {
-   "published": "2026-12-30T23:17:43Z",
-   "tickers": []
-  },
-  "m74quqkNkCw": {
-   "published": "2026-12-30T23:13:01Z",
-   "tickers": [
-    "QQQ",
-    "SPY"
-   ]
-  },
-  "pLWKOy0TdFw": {
-   "published": "2026-12-30T23:09:10Z",
-   "tickers": [
-    "CLSK"
-   ]
-  },
-  "RT8cBTyxyxE": {
-   "published": "2026-12-30T23:05:35Z",
-   "tickers": []
-  },
-  "F1oOeBOY5dU": {
-   "published": "2026-12-30T23:01:41Z",
-   "tickers": []
-  },
-  "wFY6g2sgkgk": {
-   "published": "2026-12-30T23:02:09Z",
-   "tickers": [
-    "QQQ",
-    "SPY"
-   ]
-  },
-  "iE9-WR5PkUk": {
-   "published": "2026-12-30T23:00:27Z",
-   "tickers": []
-  },
-  "f8WcLzI8RL0": {
-   "published": "2026-12-30T23:00:15Z",
-   "tickers": []
-  },
-  "hPLTxHMc2J8": {
-   "published": "2026-12-30T22:53:01Z",
-   "tickers": []
-  },
-  "QqKy3DwKeCQ": {
-   "published": "2026-12-30T22:51:26Z",
-   "tickers": []
-  },
-  "jtCFKRTr3fc": {
-   "published": "2026-12-30T22:50:19Z",
-   "tickers": []
-  },
-  "eEJ2s9SKtIM": {
-   "published": "2026-12-30T22:43:49Z",
-   "tickers": []
-  },
-  "UcKvBnaC-k0": {
-   "published": "2026-12-30T22:41:36Z",
-   "tickers": []
-  },
-  "acCQ46iNwyc": {
-   "published": "2026-12-30T22:39:43Z",
-   "tickers": []
-  },
-  "hh1mJP3WgZo": {
-   "published": "2026-12-30T22:36:10Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "gDaxN9fcVy4": {
-   "published": "2026-12-30T22:22:25Z",
-   "tickers": []
-  },
-  "ow5IzChMcjU": {
-   "published": "2026-12-30T22:22:16Z",
-   "tickers": []
-  },
-  "P48aZbTsDjg": {
-   "published": "2026-12-30T22:16:48Z",
-   "tickers": []
-  },
-  "p7ow7-DJY7E": {
-   "published": "2026-12-30T22:16:44Z",
-   "tickers": []
-  },
-  "t0NpFqZPBaA": {
-   "published": "2026-12-30T22:16:03Z",
-   "tickers": []
-  },
-  "SLVGQ7YOYMc": {
-   "published": "2026-12-30T22:10:19Z",
-   "tickers": []
-  },
-  "yo0leCU6gDA": {
-   "published": "2026-12-30T22:09:17Z",
-   "tickers": []
-  },
-  "7TotnainEFg": {
-   "published": "2026-12-30T22:04:15Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
   "oXSURVqicjU": {
    "published": "2026-12-31T01:01:43Z",
    "tickers": []
@@ -657,188 +111,6 @@
   "5iJXG7rZ0Bo": {
    "published": "2026-12-30T23:50:36Z",
    "tickers": []
-  },
-  "aeH502wNefE": {
-   "published": "2026-12-30T23:48:10Z",
-   "tickers": []
-  },
-  "yqx6oMFrqPs": {
-   "published": "2026-12-30T23:40:22Z",
-   "tickers": []
-  },
-  "4Jbuk5S6PtE": {
-   "published": "2026-12-30T23:28:56Z",
-   "tickers": []
-  },
-  "W4nSVUZRqR4": {
-   "published": "2026-12-30T23:05:01Z",
-   "tickers": [
-    "SNDK"
-   ]
-  },
-  "LtU9xwTl_20": {
-   "published": "2026-12-30T23:04:06Z",
-   "tickers": []
-  },
-  "1mBCOGOcw5E": {
-   "published": "2026-12-30T23:00:25Z",
-   "tickers": []
-  },
-  "LmJyQbu0A0Q": {
-   "published": "2026-12-30T23:00:07Z",
-   "tickers": []
-  },
-  "QZDuaghVK9Y": {
-   "published": "2026-12-30T23:00:23Z",
-   "tickers": []
-  },
-  "qetv7bt53LI": {
-   "published": "2026-12-30T22:55:42Z",
-   "tickers": []
-  },
-  "FKni4UFJliY": {
-   "published": "2026-12-30T22:51:02Z",
-   "tickers": []
-  },
-  "-N5O9iwQhu8": {
-   "published": "2026-12-30T22:40:13Z",
-   "tickers": [
-    "GOOGL"
-   ]
-  },
-  "adSHZuWRfdM": {
-   "published": "2026-12-30T22:39:19Z",
-   "tickers": [
-    "OSCR"
-   ]
-  },
-  "q7Vy08bexFE": {
-   "published": "2026-12-30T22:36:25Z",
-   "tickers": [
-    "SOFI"
-   ]
-  },
-  "IioUxC_uTs8": {
-   "published": "2026-12-30T22:37:12Z",
-   "tickers": []
-  },
-  "ZlIJGjOgJU8": {
-   "published": "2026-12-30T22:29:58Z",
-   "tickers": []
-  },
-  "wa5HceXbqIM": {
-   "published": "2026-12-30T22:27:04Z",
-   "tickers": []
-  },
-  "WEbpw_04hxo": {
-   "published": "2026-12-30T22:10:36Z",
-   "tickers": []
-  },
-  "aqkMMLtDGtM": {
-   "published": "2026-12-30T22:10:07Z",
-   "tickers": []
-  },
-  "aPpShmSoW28": {
-   "published": "2026-12-30T22:00:27Z",
-   "tickers": []
-  },
-  "vFfuv2FBi0c": {
-   "published": "2026-12-30T21:55:11Z",
-   "tickers": []
-  },
-  "kyOStv19Ct0": {
-   "published": "2026-12-30T21:50:09Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "_E_ibsn2WyM": {
-   "published": "2026-12-30T21:43:35Z",
-   "tickers": [
-    "SNDK"
-   ]
-  },
-  "uh-Lji1w_4I": {
-   "published": "2026-12-30T21:35:37Z",
-   "tickers": []
-  },
-  "tEmbr5ha8lE": {
-   "published": "2026-12-30T21:32:39Z",
-   "tickers": []
-  },
-  "UAW1PRG9AeI": {
-   "published": "2026-12-30T21:30:01Z",
-   "tickers": []
-  },
-  "Ku9BIqKJP-Y": {
-   "published": "2026-12-30T21:28:16Z",
-   "tickers": [
-    "AMZN",
-    "MSFT",
-    "MU"
-   ]
-  },
-  "JtX3DHI3M3s": {
-   "published": "2026-12-30T21:09:09Z",
-   "tickers": []
-  },
-  "1grCcwRJinA": {
-   "published": "2026-12-30T21:06:04Z",
-   "tickers": []
-  },
-  "i_H5XuX9a6w": {
-   "published": "2026-12-30T21:00:28Z",
-   "tickers": [
-    "ASX"
-   ]
-  },
-  "C2TT1rgAcsA": {
-   "published": "2026-12-30T21:00:12Z",
-   "tickers": []
-  },
-  "lJLQ7VTnPTg": {
-   "published": "2026-12-30T20:48:25Z",
-   "tickers": [
-    "MU",
-    "NVDA"
-   ]
-  },
-  "g6JRiQWxGi8": {
-   "published": "2026-12-30T20:46:00Z",
-   "tickers": []
-  },
-  "CXQDSYS_MfY": {
-   "published": "2026-12-30T20:45:47Z",
-   "tickers": [
-    "DUOL"
-   ]
-  },
-  "Xi9f8sHYFbQ": {
-   "published": "2026-12-30T20:46:02Z",
-   "tickers": []
-  },
-  "SR37lqF2-bE": {
-   "published": "2026-12-30T20:15:23Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "jGskak89guI": {
-   "published": "2026-12-30T20:07:42Z",
-   "tickers": []
-  },
-  "xdAZEwhR4dk": {
-   "published": "2026-12-30T20:00:30Z",
-   "tickers": []
-  },
-  "_-xgN6X9QUI": {
-   "published": "2026-12-30T20:01:33Z",
-   "tickers": [
-    "MU",
-    "NVDA",
-    "ORCL",
-    "TSLA"
-   ]
   },
   "mo2G5A7t7_0": {
    "published": "2026-12-31T01:01:13Z",
@@ -884,271 +156,12 @@
    "published": "2026-12-30T23:53:56Z",
    "tickers": []
   },
-  "EF-ZNHyzzX0": {
-   "published": "2026-12-30T23:30:33Z",
-   "tickers": [
-    "QQQ"
-   ]
-  },
-  "7Zew4JfXyEs": {
-   "published": "2026-12-30T23:30:19Z",
-   "tickers": [
-    "AAPL"
-   ]
-  },
-  "7CR3y90Q9bw": {
-   "published": "2026-12-30T23:29:52Z",
-   "tickers": []
-  },
-  "VaKhDTgTqGA": {
-   "published": "2026-12-30T23:27:09Z",
-   "tickers": []
-  },
-  "CXygHgmhteI": {
-   "published": "2026-12-30T23:01:45Z",
-   "tickers": []
-  },
-  "gip48PtYY64": {
-   "published": "2026-12-30T23:03:26Z",
-   "tickers": [
-    "SPY"
-   ]
-  },
-  "kbZznhCdT5c": {
-   "published": "2026-12-30T23:00:39Z",
-   "tickers": []
-  },
-  "zoMg7QmGlM0": {
-   "published": "2026-12-30T23:00:23Z",
-   "tickers": []
-  },
-  "LavGD49VzuA": {
-   "published": "2026-12-30T22:24:33Z",
-   "tickers": []
-  },
-  "agia_aCpo7c": {
-   "published": "2026-12-30T22:13:03Z",
-   "tickers": []
-  },
-  "zEP4Vb24w0A": {
-   "published": "2026-12-30T22:04:41Z",
-   "tickers": []
-  },
-  "i8Q-s3PWhUE": {
-   "published": "2026-12-30T22:00:33Z",
-   "tickers": []
-  },
-  "O5YCvQTCGXM": {
-   "published": "2026-12-30T22:00:07Z",
-   "tickers": [
-    "QQQ",
-    "SPY"
-   ]
-  },
-  "UqNePeVERZE": {
-   "published": "2026-12-30T21:51:56Z",
-   "tickers": [
-    "AVGO",
-    "INTC",
-    "IWM",
-    "NVDA",
-    "SPY"
-   ]
-  },
-  "U-sJDylXamY": {
-   "published": "2026-12-30T19:48:45Z",
-   "tickers": []
-  },
-  "AosS3zpkL70": {
-   "published": "2026-12-30T22:00:27Z",
-   "tickers": []
-  },
-  "aevs8Nh30Os": {
-   "published": "2026-12-30T21:43:04Z",
-   "tickers": [
-    "QQQ"
-   ]
-  },
-  "T3qW8vi9ZHY": {
-   "published": "2026-12-30T21:43:49Z",
-   "tickers": [
-    "AMZN",
-    "QQQ"
-   ]
-  },
-  "Y_pHQsGIZuY": {
-   "published": "2026-12-30T21:38:30Z",
-   "tickers": []
-  },
-  "KplArdQr8x4": {
-   "published": "2026-12-30T21:27:43Z",
-   "tickers": []
-  },
-  "mEV37cHGTrs": {
-   "published": "2026-12-30T21:12:54Z",
-   "tickers": []
-  },
-  "aSUY-dVB9FY": {
-   "published": "2026-12-30T21:11:01Z",
-   "tickers": []
-  },
-  "Z3nEkCf9hHc": {
-   "published": "2026-12-30T21:12:23Z",
-   "tickers": []
-  },
-  "IS9Fk8mMCok": {
-   "published": "2026-12-30T21:01:11Z",
-   "tickers": []
-  },
-  "VSx2IsFbOOE": {
-   "published": "2026-12-30T20:53:52Z",
-   "tickers": []
-  },
-  "3L81LJJbR7Q": {
-   "published": "2026-12-30T20:51:22Z",
-   "tickers": []
-  },
-  "LDHniPFkQrU": {
-   "published": "2026-12-30T20:51:53Z",
-   "tickers": []
-  },
-  "lRukb8BKBrs": {
-   "published": "2026-12-30T20:49:44Z",
-   "tickers": []
-  },
-  "nUd_b6fTRfg": {
-   "published": "2026-12-30T20:34:38Z",
-   "tickers": []
-  },
-  "XDCTq_Okdq8": {
-   "published": "2026-12-30T20:32:46Z",
-   "tickers": []
-  },
-  "4OgOcl9DQYU": {
-   "published": "2026-12-30T20:25:07Z",
-   "tickers": []
-  },
-  "cKoYJ4o1WAw": {
-   "published": "2026-12-30T20:25:15Z",
-   "tickers": []
-  },
-  "J4LprlykiE8": {
-   "published": "2026-12-30T20:17:43Z",
-   "tickers": [
-    "GOOGL"
-   ]
-  },
-  "UlsczqUJLiA": {
-   "published": "2026-12-30T20:12:24Z",
-   "tickers": [
-    "AMD",
-    "MU"
-   ]
-  },
-  "sMyp1Dy4NDM": {
-   "published": "2026-12-30T20:08:49Z",
-   "tickers": []
-  },
-  "Hkx7b14aROc": {
-   "published": "2026-12-30T20:04:26Z",
-   "tickers": [
-    "AAPL"
-   ]
-  },
-  "wIsyMmsBJu0": {
-   "published": "2026-12-30T19:58:17Z",
-   "tickers": []
-  },
-  "0bDpSYYjWW8": {
-   "published": "2026-12-30T19:56:00Z",
-   "tickers": []
-  },
-  "uEd7OFC2xPk": {
-   "published": "2026-12-30T19:49:40Z",
-   "tickers": []
-  },
   "mYf-w9aParc": {
    "published": "2026-12-31T00:37:14Z",
    "tickers": []
   },
   "UlZZ4kaKk7w": {
    "published": "2026-12-31T00:30:32Z",
-   "tickers": []
-  },
-  "ZPUN5-t70Rw": {
-   "published": "2026-12-30T23:20:26Z",
-   "tickers": []
-  },
-  "Z0P-vqq1qY8": {
-   "published": "2026-12-30T23:00:07Z",
-   "tickers": []
-  },
-  "RLXLQzOXrRU": {
-   "published": "2026-12-30T23:00:29Z",
-   "tickers": []
-  },
-  "R5rpLn_LJg4": {
-   "published": "2026-12-30T23:00:05Z",
-   "tickers": []
-  },
-  "9fNDfxGbFBA": {
-   "published": "2026-12-30T22:46:19Z",
-   "tickers": []
-  },
-  "_Bzsl5Mf2TY": {
-   "published": "2026-12-30T22:33:34Z",
-   "tickers": [
-    "MU"
-   ]
-  },
-  "R8sJJ5mqQuo": {
-   "published": "2026-12-30T22:28:06Z",
-   "tickers": []
-  },
-  "tnK9s-_C0l4": {
-   "published": "2026-12-30T22:17:25Z",
-   "tickers": [
-    "SMCI"
-   ]
-  },
-  "Dlwf1R-DJVc": {
-   "published": "2026-12-30T22:01:49Z",
-   "tickers": [
-    "SMCI"
-   ]
-  },
-  "S9IAqiOMIl0": {
-   "published": "2026-12-30T21:30:10Z",
-   "tickers": [
-    "GME"
-   ]
-  },
-  "Y_iiqeTcYQU": {
-   "published": "2026-12-30T21:24:02Z",
-   "tickers": []
-  },
-  "8uoisW9P3nM": {
-   "published": "2026-12-30T21:11:59Z",
-   "tickers": []
-  },
-  "oG6tUj4_PJ0": {
-   "published": "2026-12-30T21:05:12Z",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  "0a4Yp56CPlk": {
-   "published": "2026-12-30T20:50:57Z",
-   "tickers": [
-    "MU"
-   ]
-  },
-  "B2RoZXX_ddw": {
-   "published": "2026-12-30T19:44:33Z",
-   "tickers": []
-  },
-  "Zgw9y-A_Mjs": {
-   "published": "2026-12-30T19:44:17Z",
    "tickers": []
   },
   "CF2gCreXoac": {
@@ -4943,6 +3956,705 @@
   },
   "8_KIvOpu1Rc": {
    "published": "2027-01-01T14:00:49Z",
+   "tickers": []
+  },
+  "R7YOzdVRMTo": {
+   "published": "2027-01-01T23:43:33Z",
+   "tickers": []
+  },
+  "rj9bpgALFNs": {
+   "published": "2027-01-01T23:34:00Z",
+   "tickers": []
+  },
+  "XU2FQclqyeU": {
+   "published": "2027-01-01T23:31:39Z",
+   "tickers": []
+  },
+  "iBJlyzgR_sU": {
+   "published": "2027-01-01T23:30:25Z",
+   "tickers": []
+  },
+  "bYMZsTEKtms": {
+   "published": "2027-01-01T23:29:37Z",
+   "tickers": []
+  },
+  "2YhZWBJnu6Y": {
+   "published": "2027-01-01T23:30:14Z",
+   "tickers": []
+  },
+  "Sn9XRlHcr1M": {
+   "published": "2027-01-01T23:25:24Z",
+   "tickers": [
+    "AMD",
+    "NVDA"
+   ]
+  },
+  "nrxXmasMG-w": {
+   "published": "2027-01-01T23:23:05Z",
+   "tickers": []
+  },
+  "Trca2ckrOxo": {
+   "published": "2027-01-01T23:04:12Z",
+   "tickers": []
+  },
+  "NkkyOfaf7rQ": {
+   "published": "2027-01-01T22:45:07Z",
+   "tickers": []
+  },
+  "FuinRV3Uv2I": {
+   "published": "2027-01-01T22:38:58Z",
+   "tickers": []
+  },
+  "WvQpTK-pxzg": {
+   "published": "2027-01-01T22:35:35Z",
+   "tickers": []
+  },
+  "6j1a9Q9rWDM": {
+   "published": "2027-01-01T22:11:24Z",
+   "tickers": [
+    "COIN"
+   ]
+  },
+  "WwhCEMNdq-s": {
+   "published": "2027-01-01T22:05:47Z",
+   "tickers": []
+  },
+  "nia6GQ20nqE": {
+   "published": "2027-01-01T22:00:37Z",
+   "tickers": []
+  },
+  "_cs3Ijl_uKA": {
+   "published": "2027-01-01T21:59:13Z",
+   "tickers": []
+  },
+  "GmilPoaFNGM": {
+   "published": "2027-01-01T21:48:40Z",
+   "tickers": []
+  },
+  "dSIY4qUhvgk": {
+   "published": "2027-01-01T21:46:26Z",
+   "tickers": []
+  },
+  "V00OC2LW_3g": {
+   "published": "2027-01-01T21:40:17Z",
+   "tickers": []
+  },
+  "rTk13sdU4n8": {
+   "published": "2027-01-01T21:37:17Z",
+   "tickers": [
+    "AAPL",
+    "META",
+    "MSFT",
+    "NVDA",
+    "TSLA"
+   ]
+  },
+  "Jiidp34o4Ts": {
+   "published": "2027-01-01T21:35:27Z",
+   "tickers": []
+  },
+  "s_LJ_kHbx6Q": {
+   "published": "2027-01-01T21:34:02Z",
+   "tickers": []
+  },
+  "5IsHyYcxggM": {
+   "published": "2027-01-01T21:29:18Z",
+   "tickers": [
+    "FANG"
+   ]
+  },
+  "DMre9XunChw": {
+   "published": "2027-01-01T21:18:45Z",
+   "tickers": []
+  },
+  "vcMlbC1WjB0": {
+   "published": "2027-01-01T21:16:14Z",
+   "tickers": []
+  },
+  "pZwMy_ppIE0": {
+   "published": "2027-01-01T21:09:41Z",
+   "tickers": []
+  },
+  "scRnYBcMfl8": {
+   "published": "2027-01-01T21:05:18Z",
+   "tickers": []
+  },
+  "NXavq1PLC-4": {
+   "published": "2027-01-01T21:05:25Z",
+   "tickers": []
+  },
+  "mRiIzVapYPQ": {
+   "published": "2027-01-01T21:00:56Z",
+   "tickers": []
+  },
+  "A5-nCE5daFs": {
+   "published": "2027-01-01T20:49:23Z",
+   "tickers": []
+  },
+  "jh3v-RVWLBk": {
+   "published": "2027-01-01T20:41:02Z",
+   "tickers": []
+  },
+  "qRvg-DUmDG4": {
+   "published": "2027-01-01T20:40:58Z",
+   "tickers": []
+  },
+  "s2iuw9i6BIg": {
+   "published": "2027-01-01T20:41:06Z",
+   "tickers": []
+  },
+  "Y4bGMzBH8RQ": {
+   "published": "2027-01-01T20:13:28Z",
+   "tickers": []
+  },
+  "DrfaDqx63Sg": {
+   "published": "2027-01-01T20:01:45Z",
+   "tickers": []
+  },
+  "HaEqhoCgJEU": {
+   "published": "2027-01-01T19:53:45Z",
+   "tickers": []
+  },
+  "Np5HX63sANA": {
+   "published": "2027-01-01T19:52:55Z",
+   "tickers": [
+    "NIO"
+   ]
+  },
+  "s6nSg7i8_0g": {
+   "published": "2027-01-01T19:39:37Z",
+   "tickers": []
+  },
+  "WlyabLSzfuc": {
+   "published": "2027-01-01T19:39:18Z",
+   "tickers": []
+  },
+  "nh2GXQRBQT0": {
+   "published": "2027-01-01T19:37:16Z",
+   "tickers": []
+  },
+  "9lRMaQS3djQ": {
+   "published": "2027-01-01T19:34:05Z",
+   "tickers": [
+    "KO"
+   ]
+  },
+  "CvLmzCQQxOo": {
+   "published": "2027-01-01T19:30:21Z",
+   "tickers": []
+  },
+  "6I4Uz4l96EY": {
+   "published": "2027-01-01T19:29:11Z",
+   "tickers": []
+  },
+  "yUBtYk0p3gM": {
+   "published": "2027-01-01T19:18:03Z",
+   "tickers": []
+  },
+  "l8uQScCOiPg": {
+   "published": "2027-01-01T19:16:49Z",
+   "tickers": []
+  },
+  "AYIRKQmzeP4": {
+   "published": "2027-01-01T19:09:32Z",
+   "tickers": []
+  },
+  "0xj4WbFCJWs": {
+   "published": "2027-01-01T19:05:03Z",
+   "tickers": [
+    "SMC"
+   ]
+  },
+  "WYtiK9UFIqA": {
+   "published": "2027-01-01T19:03:00Z",
+   "tickers": []
+  },
+  "Tuq9yk2IO3Q": {
+   "published": "2027-01-01T19:00:26Z",
+   "tickers": []
+  },
+  "dDGaMMZCmso": {
+   "published": "2027-01-01T23:30:37Z",
+   "tickers": []
+  },
+  "Yn4ByfjV0IU": {
+   "published": "2027-01-01T23:30:11Z",
+   "tickers": []
+  },
+  "ALjgBq_2dPM": {
+   "published": "2027-01-01T23:00:22Z",
+   "tickers": []
+  },
+  "4Mjka-HbJrg": {
+   "published": "2027-01-01T23:00:31Z",
+   "tickers": []
+  },
+  "SmeWJKybs6U": {
+   "published": "2027-01-01T22:39:42Z",
+   "tickers": []
+  },
+  "GiN0ydRSKuY": {
+   "published": "2027-01-01T22:38:08Z",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  "U42EIbFRNr8": {
+   "published": "2027-01-01T22:30:00Z",
+   "tickers": [
+    "SNDK"
+   ]
+  },
+  "amLJYTN7hGU": {
+   "published": "2027-01-01T22:22:36Z",
+   "tickers": []
+  },
+  "vGEyr6TLaWk": {
+   "published": "2027-01-01T22:02:39Z",
+   "tickers": []
+  },
+  "mrlO4pmzG9g": {
+   "published": "2027-01-01T22:00:00Z",
+   "tickers": []
+  },
+  "2lTLyKAanxM": {
+   "published": "2027-01-01T21:53:54Z",
+   "tickers": []
+  },
+  "Cqiuz5Ktdwg": {
+   "published": "2027-01-01T21:55:04Z",
+   "tickers": [
+    "SOFI"
+   ]
+  },
+  "p7whx3giwWw": {
+   "published": "2027-01-01T21:52:36Z",
+   "tickers": [
+    "PLTR"
+   ]
+  },
+  "Ku7RtCjy788": {
+   "published": "2027-01-01T21:41:00Z",
+   "tickers": [
+    "SNDK"
+   ]
+  },
+  "MVN2mdFwMko": {
+   "published": "2027-01-01T21:35:40Z",
+   "tickers": []
+  },
+  "2jAFR3E44DU": {
+   "published": "2027-01-01T21:32:57Z",
+   "tickers": [
+    "APP"
+   ]
+  },
+  "I7DMargQQ1A": {
+   "published": "2027-01-01T21:30:15Z",
+   "tickers": []
+  },
+  "zTLM9bNJF5U": {
+   "published": "2027-01-01T20:53:20Z",
+   "tickers": [
+    "FCX"
+   ]
+  },
+  "3O8lOxTLKww": {
+   "published": "2027-01-01T20:36:49Z",
+   "tickers": []
+  },
+  "X6OK_9PS6f8": {
+   "published": "2027-01-01T20:31:08Z",
+   "tickers": []
+  },
+  "a39exTvK95A": {
+   "published": "2027-01-01T20:00:14Z",
+   "tickers": []
+  },
+  "2g9W5Bxl3BI": {
+   "published": "2027-01-01T19:54:31Z",
+   "tickers": []
+  },
+  "cOhDghqkbPY": {
+   "published": "2027-01-01T19:34:31Z",
+   "tickers": []
+  },
+  "uadwZKU5VsI": {
+   "published": "2027-01-01T19:30:28Z",
+   "tickers": []
+  },
+  "146fuVjcvJQ": {
+   "published": "2027-01-01T17:42:22Z",
+   "tickers": []
+  },
+  "L3NQGW838PE": {
+   "published": "2027-01-01T19:30:00Z",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  "ig47xp7XqsM": {
+   "published": "2027-01-01T19:30:06Z",
+   "tickers": []
+  },
+  "o1zsf0lrmlI": {
+   "published": "2027-01-01T19:20:10Z",
+   "tickers": []
+  },
+  "_uqAziC78Y4": {
+   "published": "2027-01-01T19:00:40Z",
+   "tickers": []
+  },
+  "fhFlWXuyh1Q": {
+   "published": "2027-01-01T19:00:35Z",
+   "tickers": []
+  },
+  "Jrzf4-Egark": {
+   "published": "2027-01-01T19:00:05Z",
+   "tickers": []
+  },
+  "BEHM6rDB1T0": {
+   "published": "2027-01-01T19:00:02Z",
+   "tickers": [
+    "BRK.B"
+   ]
+  },
+  "AJBxLISgGh0": {
+   "published": "2027-01-01T18:45:33Z",
+   "tickers": []
+  },
+  "FJK3sDwe7VY": {
+   "published": "2027-01-01T18:42:46Z",
+   "tickers": []
+  },
+  "mTEXW933cNc": {
+   "published": "2027-01-01T18:34:57Z",
+   "tickers": [
+    "MU"
+   ]
+  },
+  "GhqU-XN35p4": {
+   "published": "2027-01-01T18:30:20Z",
+   "tickers": []
+  },
+  "boWyMtoWZew": {
+   "published": "2027-01-01T18:30:05Z",
+   "tickers": []
+  },
+  "_RN4Q0SD-Gk": {
+   "published": "2027-01-01T18:24:44Z",
+   "tickers": []
+  },
+  "MjMXgdsEGHk": {
+   "published": "2027-01-01T18:15:26Z",
+   "tickers": []
+  },
+  "8YVvzmwmaKw": {
+   "published": "2027-01-01T18:00:53Z",
+   "tickers": []
+  },
+  "JPkIcmcwYWM": {
+   "published": "2027-01-01T18:00:01Z",
+   "tickers": []
+  },
+  "iFrTj4k6jc8": {
+   "published": "2027-01-01T18:00:06Z",
+   "tickers": []
+  },
+  "BV6-nKysrCw": {
+   "published": "2027-01-01T17:53:27Z",
+   "tickers": [
+    "TSLA"
+   ]
+  },
+  "9DhEaFRRfec": {
+   "published": "2027-01-01T17:35:04Z",
+   "tickers": []
+  },
+  "cu8tLFPzYVI": {
+   "published": "2027-01-01T17:30:22Z",
+   "tickers": []
+  },
+  "-idrcgJPG0E": {
+   "published": "2027-01-01T17:14:57Z",
+   "tickers": []
+  },
+  "VEFpL6sKfkU": {
+   "published": "2027-01-01T17:06:22Z",
+   "tickers": []
+  },
+  "KdnYjs6gsfI": {
+   "published": "2027-01-01T17:00:28Z",
+   "tickers": [
+    "GOOGL",
+    "META",
+    "MU",
+    "NBIS",
+    "OSCR",
+    "SOFI"
+   ]
+  },
+  "sIEfB_8m6WE": {
+   "published": "2027-01-01T17:00:34Z",
+   "tickers": []
+  },
+  "X7jofolqYo4": {
+   "published": "2027-01-01T17:00:21Z",
+   "tickers": [
+    "AMZN"
+   ]
+  },
+  "9psGAhCWYt4": {
+   "published": "2027-01-01T23:40:53Z",
+   "tickers": []
+  },
+  "jP0Y1h4HgyI": {
+   "published": "2027-01-01T23:26:20Z",
+   "tickers": []
+  },
+  "mB2yCqklvBE": {
+   "published": "2027-01-01T23:23:13Z",
+   "tickers": []
+  },
+  "hwAhRLDKMwg": {
+   "published": "2027-01-01T23:22:44Z",
+   "tickers": []
+  },
+  "G4L5LpcGxUQ": {
+   "published": "2027-01-01T23:22:11Z",
+   "tickers": []
+  },
+  "yAr753SUf58": {
+   "published": "2027-01-01T23:17:09Z",
+   "tickers": []
+  },
+  "bGgPmvlZzyw": {
+   "published": "2027-01-01T23:07:21Z",
+   "tickers": []
+  },
+  "-ZxHIcbcZPc": {
+   "published": "2027-01-01T23:03:02Z",
+   "tickers": []
+  },
+  "90-wVvHEXz8": {
+   "published": "2027-01-01T23:02:30Z",
+   "tickers": []
+  },
+  "KXRZ7Nvml5I": {
+   "published": "2027-01-01T23:00:03Z",
+   "tickers": []
+  },
+  "XsJXHblxTqo": {
+   "published": "2027-01-01T22:49:34Z",
+   "tickers": []
+  },
+  "91HXyIoGdrE": {
+   "published": "2027-01-01T22:36:06Z",
+   "tickers": []
+  },
+  "7aF-eqYyqGA": {
+   "published": "2027-01-01T22:34:42Z",
+   "tickers": []
+  },
+  "kGAu7Jpm8sY": {
+   "published": "2027-01-01T22:35:24Z",
+   "tickers": []
+  },
+  "FiEF7qejr_A": {
+   "published": "2027-01-01T22:33:58Z",
+   "tickers": []
+  },
+  "tCbuNYHnV7o": {
+   "published": "2027-01-01T22:31:49Z",
+   "tickers": []
+  },
+  "8yNkgIFJ13U": {
+   "published": "2027-01-01T22:33:02Z",
+   "tickers": []
+  },
+  "s_zI1kFVd7c": {
+   "published": "2027-01-01T22:02:37Z",
+   "tickers": []
+  },
+  "bs9NuqBJ1qg": {
+   "published": "2027-01-01T22:00:20Z",
+   "tickers": []
+  },
+  "UDdPzkwcJBQ": {
+   "published": "2027-01-01T21:54:04Z",
+   "tickers": []
+  },
+  "OXu2ZboHpcc": {
+   "published": "2027-01-01T21:49:36Z",
+   "tickers": []
+  },
+  "twHla-axEoU": {
+   "published": "2027-01-01T21:42:44Z",
+   "tickers": []
+  },
+  "iaPqGMMppRI": {
+   "published": "2027-01-01T21:35:57Z",
+   "tickers": []
+  },
+  "h8ZcXf7XcBE": {
+   "published": "2027-01-01T18:25:37Z",
+   "tickers": []
+  },
+  "76jpeFIAs9Y": {
+   "published": "2027-01-01T21:27:53Z",
+   "tickers": []
+  },
+  "RyQ_EB8gcaA": {
+   "published": "2027-01-01T21:00:17Z",
+   "tickers": []
+  },
+  "pm0R4zE_vdc": {
+   "published": "2027-01-01T21:00:24Z",
+   "tickers": []
+  },
+  "WMmuMIm1kUY": {
+   "published": "2027-01-01T20:56:41Z",
+   "tickers": []
+  },
+  "xgEABGZ6Ggw": {
+   "published": "2027-01-01T20:55:06Z",
+   "tickers": []
+  },
+  "wCdqdMnsGtI": {
+   "published": "2027-01-01T20:51:17Z",
+   "tickers": []
+  },
+  "MGvSXGNhxVk": {
+   "published": "2027-01-01T20:53:20Z",
+   "tickers": []
+  },
+  "wV4rWwfKrbA": {
+   "published": "2027-01-01T20:50:12Z",
+   "tickers": []
+  },
+  "amgl9psJq7A": {
+   "published": "2027-01-01T20:33:04Z",
+   "tickers": []
+  },
+  "JIj59FAeBqE": {
+   "published": "2027-01-01T20:30:14Z",
+   "tickers": []
+  },
+  "GRQPaU_0nPc": {
+   "published": "2027-01-01T20:25:53Z",
+   "tickers": []
+  },
+  "LbKi2CUd1E0": {
+   "published": "2027-01-01T20:20:18Z",
+   "tickers": []
+  },
+  "0tvB1ip6jxE": {
+   "published": "2027-01-01T20:14:52Z",
+   "tickers": []
+  },
+  "lUXwbn0oskE": {
+   "published": "2027-01-01T20:10:40Z",
+   "tickers": []
+  },
+  "qsDaXpcITQs": {
+   "published": "2027-01-01T20:07:30Z",
+   "tickers": []
+  },
+  "s438K0Yw7K4": {
+   "published": "2027-01-01T20:02:29Z",
+   "tickers": []
+  },
+  "acaEFddE8Ok": {
+   "published": "2027-01-01T20:00:08Z",
+   "tickers": []
+  },
+  "7UYN8seu6lU": {
+   "published": "2027-01-01T20:00:30Z",
+   "tickers": []
+  },
+  "MlQmhBwZu1c": {
+   "published": "2027-01-01T19:57:54Z",
+   "tickers": []
+  },
+  "F3xekrUwljw": {
+   "published": "2027-01-01T19:49:12Z",
+   "tickers": []
+  },
+  "FtmyBjQ0QPc": {
+   "published": "2027-01-01T19:41:59Z",
+   "tickers": [
+    "MOVE"
+   ]
+  },
+  "boqKAZwM6Do": {
+   "published": "2027-01-01T19:41:11Z",
+   "tickers": []
+  },
+  "SiMKPJX7dOk": {
+   "published": "2027-01-01T19:30:10Z",
+   "tickers": []
+  },
+  "EH9RlFyo0JE": {
+   "published": "2027-01-01T19:30:01Z",
+   "tickers": []
+  },
+  "ZbVgnHYZQ68": {
+   "published": "2027-01-01T22:10:38Z",
+   "tickers": [
+    "SMCI"
+   ]
+  },
+  "eHEIXXc2VL0": {
+   "published": "2027-01-01T21:56:28Z",
+   "tickers": [
+    "AMD"
+   ]
+  },
+  "-Al9xGDvzJo": {
+   "published": "2027-01-01T21:30:03Z",
+   "tickers": [
+    "LAES"
+   ]
+  },
+  "f0NlmjGgieo": {
+   "published": "2027-01-01T21:30:29Z",
+   "tickers": [
+    "GME"
+   ]
+  },
+  "zX76T3nMmQg": {
+   "published": "2027-01-01T21:31:35Z",
+   "tickers": [
+    "SOFI"
+   ]
+  },
+  "iTpruU6cmI4": {
+   "published": "2027-01-01T20:30:24Z",
+   "tickers": []
+  },
+  "mBiLGAYPBYk": {
+   "published": "2027-01-01T18:00:38Z",
+   "tickers": []
+  },
+  "bUh3aLi68r4": {
+   "published": "2027-01-01T17:43:23Z",
+   "tickers": []
+  },
+  "s9ZMzX5XLl0": {
+   "published": "2027-01-01T17:11:45Z",
+   "tickers": [
+    "MU",
+    "NVDA"
+   ]
+  },
+  "bAF3619dekI": {
+   "published": "2027-01-01T17:00:06Z",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  "erLw7t86nC0": {
+   "published": "2027-01-01T16:51:39Z",
    "tickers": []
   }
  }
