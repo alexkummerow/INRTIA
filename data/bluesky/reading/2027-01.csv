@@ -45,3 +45,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T13:37:24Z,MU,3,0.3,0.67,0,0.3,0.2,calls,AI memory demand debate
 2027-01-01T13:52:14Z,ORCL,2,-0.4,0,0,0.5,0.1,none,"OpenAI backlog exposure, debt"
 2027-01-01T13:52:14Z,SPY,2,-0.3,0,0,0.3,0.1,none,Index futures slipping
+2027-01-01T14:22:15Z,QQQ,2,-0.4,0,0,0.3,0.1,none,"market selloff, futures down"
+2027-01-01T14:22:15Z,AAPL,1,-0.5,0,1,0.1,0.2,puts,dead-cat bounce short
