@@ -65,3 +65,7 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T16:52:19Z,MU,3,0.6,0.33,0,0.15,0.5,calls,AI memory demand outlook
 2027-01-01T17:07:12Z,PATH,6,0.1,0.5,0,0.1,0.3,calls,"quant buy signal, analyst upside"
 2027-01-01T17:07:12Z,META,3,0.3,0,0,0,0.2,none,"analyst upside, AI ad growth"
+2027-01-01T17:22:22Z,AAPL,2,0.1,0,0,0.1,0.3,none,"price target upside, Mag 7 underperforma"
+2027-01-01T17:22:22Z,SPY,1,0.0,0,0,0,0.1,none,market holiday prep
+2027-01-01T17:22:22Z,MRNA,2,0.7,0,0,0,0.7,none,2026 S&P top performer
+2027-01-01T17:22:22Z,MU,3,-0.2,0.5,0,0.4,0.2,calls,memory cycle pullback debate
