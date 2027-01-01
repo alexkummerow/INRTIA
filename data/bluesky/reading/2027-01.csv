@@ -43,3 +43,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T13:07:14Z,TEAM,4,0.3,0.25,0,0.05,0.35,calls,CEO insider share purchases
 2027-01-01T13:37:24Z,NVDA,3,-0.3,0,0,0.2,0.5,none,"sector rotation, AI vs value"
 2027-01-01T13:37:24Z,MU,3,0.3,0.67,0,0.3,0.2,calls,AI memory demand debate
+2027-01-01T13:52:14Z,ORCL,2,-0.4,0,0,0.5,0.1,none,"OpenAI backlog exposure, debt"
+2027-01-01T13:52:14Z,SPY,2,-0.3,0,0,0.3,0.1,none,Index futures slipping
