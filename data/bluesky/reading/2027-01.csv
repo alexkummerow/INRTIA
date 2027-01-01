@@ -12,3 +12,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T01:37:18Z,QQQ,3,0.3,0.33,0,0.1,0.4,none,"Shorting volume, dark pool data"
 2027-01-01T01:52:33Z,FCX,3,0.4,0,0,0.1,0.4,none,copper tariff rally
 2027-01-01T03:07:14Z,TSLA,3,-0.6,0,0,0.3,0.1,none,Tesla 2026 stock decline
+2027-01-01T04:07:12Z,MU,2,0.1,0,0,0,0.2,none,"dark pool volume, rotation into chips"
+2027-01-01T04:07:12Z,NVDA,2,-0.3,0,0,0.3,0,none,"down 28 year, rotation away"
