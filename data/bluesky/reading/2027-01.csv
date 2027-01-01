@@ -36,3 +36,6 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T11:52:32Z,TSLA,3,0.6,0,0,0.05,0.6,none,"Optimus robot, robotaxi expansion"
 2027-01-01T12:07:13Z,TPL,3,0.2,0,0,0,0.1,none,FY2025 earnings and valuation
 2027-01-01T12:22:13Z,AMZN,2,0.5,0,0,0,0.2,none,"long-term returns, fund ownership"
+2027-01-01T12:37:12Z,XOM,4,0.3,0.25,0,0.2,0.2,none,Iran military strike tensions
+2027-01-01T12:37:12Z,QCOM,2,-0.2,0,0,0.3,0.1,none,China car ban retaliation
+2027-01-01T12:37:12Z,NVDA,3,0.2,0.33,0,0.2,0.4,none,"Earnings valuation, pullback entries"
