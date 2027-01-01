@@ -1,3 +1,6 @@
 end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T00:07:11Z,SMH,2,0.3,0.5,0,0.25,0.35,calls,"semis bear thesis, OpenAI bet"
 2027-01-01T00:07:11Z,SPY,1,0.0,0,0,0,0,none,
+2027-01-01T00:22:29Z,META,2,0.0,0,0,0.1,0.1,none,"court ruling, California kids law"
+2027-01-01T00:22:29Z,TSLA,2,-0.6,0,0.5,0.5,0.2,puts,Optimus robot fraud claims
+2027-01-01T00:22:29Z,NVDA,2,0.5,0.5,0,0,0.3,calls,"retail buying record, Samsung investment"
