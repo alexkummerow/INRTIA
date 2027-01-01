@@ -15,3 +15,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-01T04:07:12Z,MU,2,0.1,0,0,0,0.2,none,"dark pool volume, rotation into chips"
 2027-01-01T04:07:12Z,NVDA,2,-0.3,0,0,0.3,0,none,"down 28 year, rotation away"
 2027-01-01T05:22:12Z,GOOGL,2,0.0,0,0,0.05,0.05,none,dark pool volume data
+2027-01-01T05:52:13Z,NVDA,2,0.4,0.5,0,0.1,0.3,calls,NVDA drawdown rebound hopes
