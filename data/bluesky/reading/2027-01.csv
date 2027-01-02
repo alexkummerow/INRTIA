@@ -100,3 +100,5 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-02T08:22:14Z,TSLA,1,-0.6,0,0,0.5,0.1,none,Musk CEO control criticism
 2027-01-02T09:37:34Z,NVDA,2,-0.2,0,0.5,0.3,0.1,none,Blue Whale trims Nvidia
 2027-01-02T10:07:10Z,CL,3,-0.2,0,0,0.3,0.3,none,crude liquidation alerts
+2027-01-02T11:07:13Z,MU,2,-0.4,0,0,0.4,0.1,puts,"long liquidations, weekly drop"
+2027-01-02T11:07:13Z,CL,3,0.3,0,1,0.1,0.5,calls,crude short squeeze liquidations
