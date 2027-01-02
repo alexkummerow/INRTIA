@@ -95,3 +95,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-02T02:37:16Z,SPY,2,-0.7,0,0,0.7,0.1,none,"Iran strikes, market liquidations"
 2027-01-02T02:37:16Z,NVDA,3,0.3,0,0,0.1,0.3,none,Nvidia free AI models
 2027-01-02T03:07:15Z,CRWD,2,0.3,0,0,0.1,0.2,none,"valuation debate, AI security"
+2027-01-02T05:52:13Z,CL,3,0.0,0,0,0.3,0.3,none,crude liquidation alerts
