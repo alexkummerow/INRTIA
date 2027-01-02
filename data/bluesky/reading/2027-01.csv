@@ -111,3 +111,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-02T13:07:12Z,TSLA,3,-0.6,0,0,0.5,0.2,puts,"insider selling, SpaceX deal collapse"
 2027-01-02T13:22:14Z,CL,3,-0.6,0,0.33,0.3,0.1,puts,oil liquidations on OKXBitget
 2027-01-02T13:22:14Z,NVDA,3,-0.4,0,0.33,0.4,0,none,"AI chip selloff, politician sales"
+2027-01-02T13:52:35Z,SPY,2,0.0,0,0,0.3,0.2,none,Iran war escalation
