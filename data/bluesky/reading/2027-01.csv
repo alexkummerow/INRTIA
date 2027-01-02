@@ -104,3 +104,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-02T11:07:13Z,CL,3,0.3,0,1,0.1,0.5,calls,crude short squeeze liquidations
 2027-01-02T11:22:15Z,NVDA,3,-0.3,0,0,0.3,0.1,none,AI chip competition concerns
 2027-01-02T11:37:31Z,CL,3,0.0,0,0,0.3,0.35,none,oil liquidation cascade
+2027-01-02T12:22:13Z,CL,3,-0.4,0,0.33,0.3,0.3,puts,crude liquidations on Binance
