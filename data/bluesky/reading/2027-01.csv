@@ -96,3 +96,4 @@ end,ticker,n,mood,calls,puts,fear,excitement,lean,story
 2027-01-02T02:37:16Z,NVDA,3,0.3,0,0,0.1,0.3,none,Nvidia free AI models
 2027-01-02T03:07:15Z,CRWD,2,0.3,0,0,0.1,0.2,none,"valuation debate, AI security"
 2027-01-02T05:52:13Z,CL,3,0.0,0,0,0.3,0.3,none,crude liquidation alerts
+2027-01-02T07:07:12Z,NVDA,3,-0.6,0,0,0.3,0.1,none,NVDA long liquidations
